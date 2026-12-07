@@ -361,7 +361,7 @@ export default function CameraFeed({ title, initialMode = "local", cameraId }) {
             {mode === "local"
               ? meterEnabled
                 ? `Microphone: ${level}% · Audio meter only`
-                : "Local hardware preview · Microphone muted"
+                : "Local webcam preview · Microphone muted"
               : "Decoupled edge video capture with latest-frame-wins inference buffer"}
           </span>
           <span style={{ fontSize: "0.72rem", color: "#64748b" }}>

@@ -118,7 +118,7 @@ def run(port, backend, token, *, once=False):
 
 
 def main():
-    load_dotenv(Path(__file__).resolve().with_name(".env"))
+    load_dotenv(Path(__file__).resolve().parents[2] / ".env")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", default=os.getenv("HARDWARE_SERIAL_PORT", "COM7"))
     parser.add_argument("--once", action="store_true", help="Apply the current alert state once, then exit")
