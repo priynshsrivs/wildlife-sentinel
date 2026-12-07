@@ -110,8 +110,8 @@ What they do not support (state these as limitations):
 * The audio model is a small log-mel classifier (AUC 0.83, 22% false-positive
   rate at 0.5), not YAMNet; audio false positives are most of SAP's background
   compute and false alerts.
-* Latency figures are CPU numbers from the benchmark machine, not an edge
-  board.
+* Latency figures are CPU numbers from the benchmark machine (a laptop).
+  The project is a software study; edge boards are out of scope.
 
 ## Other checks
 

@@ -1,6 +1,6 @@
 # Suspicion-adaptive compute policy
 
-Compute is spent in proportion to suspicion. A camera node stays cheap while
+Compute is spent in proportion to suspicion. A simulated camera node stays cheap while
 the forest is quiet and escalates sensing and model size only as multimodal
 evidence and context accumulate. The output is a suspicion level for human
 review, never a guilt label.
