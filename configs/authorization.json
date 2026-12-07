@@ -1,0 +1,11 @@
+{
+  "_comment": "Example roster. Replace with the reserve's real patrol roster and permits. Zones are the geofence names the backend computes: CORE or BUFFER. Times are UTC.",
+  "tag_ttl_seconds": 120,
+  "rangers": [
+    {"ranger_id": "R-01", "name": "Patrol Team A", "tag_id": "TAG-A1", "zones": ["CORE", "BUFFER"], "shift_start": "06:00", "shift_end": "18:00", "vehicle": true},
+    {"ranger_id": "R-02", "name": "Night Patrol", "tag_id": "TAG-N1", "zones": ["CORE"], "shift_start": "18:00", "shift_end": "06:00", "vehicle": false}
+  ],
+  "permits": [
+    {"permit_id": "P-RES-001", "holder": "Field research group", "zones": ["BUFFER"], "start": "2026-12-01T00:00:00+00:00", "end": "2027-03-31T23:59:00+00:00", "max_people": 3, "tag_ids": ["TAG-RES1"], "vehicle": false}
+  ]
+}

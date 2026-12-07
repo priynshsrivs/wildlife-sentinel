@@ -1,5 +1,12 @@
 # Anti-Poaching Dataset Directory
 
+> **Status (Dec 2026): no dataset has been collected and no custom model has
+> been trained.** Classes 5 to 11 below (firearm, rifle, chainsaw,
+> hunting_equipment, snare, trap, suspicious_container) are planned only. The
+> running system uses COCO weights, which detect person and vehicle classes
+> but none of these. Do not claim visual weapon or snare detection until a
+> model is trained and evaluated on held-out data.
+
 This directory contains dataset structures and preparation instructions for fine-tuning compact edge models for Wildlife Sentinel.
 
 ## Recommended Structure
