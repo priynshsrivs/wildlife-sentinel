@@ -122,3 +122,9 @@ class RangerFeedbackPayload(StrictModel):
     ]
     ranger_id: str = Field(default="ranger_default", min_length=1, max_length=100)
     notes: str = Field(default="", max_length=500)
+
+
+class TagSightingPayload(StrictModel):
+    tag_id: str = Field(min_length=1, max_length=64, pattern=r"^[A-Za-z0-9_.:-]+$")
+    zone: Literal["CORE", "BUFFER"]
+    camera_id: str | None = Field(default=None, max_length=64)

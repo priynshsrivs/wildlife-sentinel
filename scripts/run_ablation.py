@@ -1,5 +1,12 @@
 """Automated Research Ablation Evaluation Suite for Wildlife Sentinel.
 
+DEPRECATED FOR RESULTS: this script feeds 30 synthetic noise frames (random
+background plus bright rectangles), so its false-positive and RAM numbers
+are not meaningful (every config shows the same 10% rejection, and RAM deltas
+read 0.0 MB). Keep it as a latency smoke test only. Paper and slide numbers
+come from ``python -m evaluation.benchmark`` on real camera-trap images and
+ESC-50 audio (see evaluation/README.md).
+
 Empirically benchmarks 7 system configurations on real edge hardware:
 - Config A: Fixed Single Detector (YOLO only, no cascade/motion filter)
 - Config B: Fixed Nano Only (yolo11n.pt)
