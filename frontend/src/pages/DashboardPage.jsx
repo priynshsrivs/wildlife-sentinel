@@ -20,9 +20,14 @@ import SectionHeader from "../components/SectionHeader";
 import AlertImage from "../components/AlertImage";
 import StatusBadge from "../components/StatusBadge";
 import SeverityBadge from "../components/SeverityBadge";
-
-const eventTime = (timestamp) =>
-  timestamp ? new Date(timestamp).toLocaleString() : "Recent event";
+import SuspicionMeter from "../components/SuspicionMeter";
+import SuspicionBoard from "../components/SuspicionBoard";
+import {
+  absoluteTime,
+  cameraName,
+  prettyLabel,
+  relativeTime,
+} from "../utils/display";
 
 export default function DashboardPage({
   activeSlide,
@@ -36,6 +41,8 @@ export default function DashboardPage({
   backendOnline,
   wsConnected,
   onNavigate,
+  cameras = [],
+  suspicionNodes = null,
 }) {
   const slide = slides[activeSlide];
   const unresolved = alerts.filter((alert) => !alert.resolved);
@@ -207,6 +214,8 @@ export default function DashboardPage({
         </section>
       </div>
 
+      <SuspicionBoard nodes={suspicionNodes} cameras={cameras} />
+
       <div className="quick-actions" aria-label="Workspace shortcuts">
         {[
           {
@@ -282,7 +291,7 @@ export default function DashboardPage({
                   {alert.image_url ? (
                     <AlertImage
                       path={alert.image_url}
-                      alt={`Detection at ${alert.camera_id || alert.cam || "camera node"}`}
+                      alt={`Detection at ${cameraName(alert.camera_id || alert.cam, cameras)}`}
                     />
                   ) : (
                     <div className="telemetry-placeholder">
@@ -296,13 +305,21 @@ export default function DashboardPage({
                   />
                 </div>
                 <div className="telemetry-copy">
-                  <strong>
-                    {alert.camera_id || alert.cam || "Unknown node"}
-                  </strong>
-                  <span>{eventTime(alert.timestamp)}</span>
+                  <span className="telemetry-title">
+                    <strong>{cameraName(alert.camera_id || alert.cam, cameras)}</strong>
+                    <SuspicionMeter alert={alert} compact reportedOnly />
+                  </span>
+                  {cameraName(alert.camera_id || alert.cam, cameras) !==
+                    (alert.camera_id || alert.cam) && (
+                    <small className="mono">{alert.camera_id || alert.cam}</small>
+                  )}
+                  <span title={absoluteTime(alert.timestamp)}>
+                    {relativeTime(alert.timestamp)}
+                    {alert.modality ? ` · ${alert.modality}` : ""}
+                  </span>
                   <div>
                     {(alert.detections || [])
-                      .map((d) => d.label)
+                      .map((d) => prettyLabel(d.label))
                       .filter(Boolean)
                       .join(" · ") || "View incident details"}
                     <ArrowUpRight size={15} />

@@ -12,6 +12,8 @@ const AnalyticsPage = lazy(() => import("./pages/AnalyticsPage"));
 import CamerasPage from "./pages/CamerasPage";
 import SettingsPage from "./pages/SettingsPage";
 import ClearLogsDialog from "./components/ClearLogsDialog";
+import IncidentDialog from "./components/IncidentDialog";
+import ComputeModeBadge from "./components/ComputeModeBadge";
 
 import LandingExperience from "./pages/LandingExperience";
 import StatusBadge from "./components/StatusBadge";
@@ -21,6 +23,7 @@ import GlobalStyles from "./components/GlobalStyles";
 import { DEFAULT_LOCATION, COLORS } from "./constants/theme";
 import {
   API_BASE,
+  HEALTH_URL,
   apiFetch,
   openAlertSocket,
   responseError,
@@ -52,8 +55,8 @@ import {
   ShieldAlert,
   RefreshCw,
   Trash2,
-  CheckCircle2,
   Server,
+  LogOut,
   X,
   Menu,
   ChevronRight,
@@ -85,7 +88,7 @@ ANIMATIONS
 GLOBAL CSS
 ========================================================= */
 
-export default function App({ role = "viewer" }) {
+export default function App({ role = "viewer", onSignOut }) {
   const canOperate = ["operator", "admin"].includes(role);
   const canAdmin = role === "admin";
   const [viewMode, setViewMode] = useState("landing");
@@ -107,6 +110,9 @@ export default function App({ role = "viewer" }) {
   });
 
   const [analytics, setAnalytics] = useState(null);
+  const [health, setHealth] = useState(null);
+  // null means the backend offers no /api/suspicion endpoint (yet).
+  const [suspicionNodes, setSuspicionNodes] = useState(null);
 
   const [cameras, setCameras] = useState([]);
 
@@ -239,6 +245,32 @@ TOAST
 FETCH ALL BACKEND DATA
 ===================================================== */
 
+  /*
+   * Optional telemetry: compute mode from /health and per-node suspicion from
+   * /api/suspicion. Older backends lack these, so failures only hide the data.
+   */
+  const loadOptionalTelemetry = useCallback(async () => {
+    const [healthRes, suspicionRes] = await Promise.allSettled([
+      apiFetch(HEALTH_URL),
+      apiFetch(`${API_BASE}/suspicion`),
+    ]);
+    if (healthRes.status === "fulfilled" && healthRes.value.ok) {
+      try {
+        setHealth(await healthRes.value.json());
+      } catch {
+        setHealth(null);
+      }
+    } else setHealth(null);
+    if (suspicionRes.status === "fulfilled" && suspicionRes.value.ok) {
+      try {
+        const data = await suspicionRes.value.json();
+        setSuspicionNodes(Array.isArray(data) ? data : null);
+      } catch {
+        setSuspicionNodes(null);
+      }
+    } else setSuspicionNodes(null);
+  }, []);
+
   const fetchAllData = useCallback(
     async (silent = false) => {
       const requestRevision = ++fetchRevision.current;
@@ -259,6 +291,7 @@ FETCH ALL BACKEND DATA
         if (requestRevision !== fetchRevision.current) return;
         const [alertsRes, statsRes, analyticsRes, camerasRes, settingsRes] =
           responses;
+        loadOptionalTelemetry();
 
         let successfulResponses = 0;
 
@@ -355,7 +388,7 @@ FETCH ALL BACKEND DATA
         }
       }
     },
-    [showToast],
+    [showToast, loadOptionalTelemetry],
   );
 
   /* =====================================================
@@ -893,6 +926,17 @@ NAVIGATION
 
   const currentTitle =
     navigation.find((item) => item.id === activeTab)?.label || "Dashboard";
+  const pageDescriptions = {
+    dashboard: "Live overview of incidents, sensors and response across the reserve",
+    camera: "Run the detector on the webcam, or analyze an image, video or audio clip",
+    monitoring: "Watch the camera feeds assigned to each edge node",
+    alert: "Review, explain and resolve incidents, and record ranger feedback",
+    map: "Incidents, risk grid and the protected core zone on the reserve map",
+    analytics: "Activity patterns, species and sensing modalities over time",
+    cameras: "Health and throughput of every registered sensor node",
+    settings: "Detection threshold, geofence and alert delivery",
+  };
+  const unresolvedCount = alerts.filter((alert) => !alert.resolved).length;
 
   /* =====================================================
 LANDING
@@ -1045,7 +1089,16 @@ MAIN DASHBOARD
 
                   <span className="sidebar-label">{item.label}</span>
 
-                  {active && (
+                  {item.id === "alert" && unresolvedCount > 0 && (
+                    <span
+                      className="nav-count sidebar-label"
+                      aria-label={`${unresolvedCount} unresolved`}
+                    >
+                      {unresolvedCount}
+                    </span>
+                  )}
+
+                  {active && item.id !== "alert" && (
                     <ChevronRight
                       className="sidebar-label"
                       size={15}
@@ -1060,34 +1113,27 @@ MAIN DASHBOARD
           </nav>
 
           {/* Bottom system status */}
-          <div
-            style={{
-              marginTop: "auto",
-              padding: "14px 9px 4px",
-            }}
-          >
-            <div
-              className="glass-panel sidebar-label"
-              style={{
-                padding: 12,
-              }}
-            >
-              <div
-                style={{
-                  fontSize: 10,
-                  color: COLORS.dim,
-                  letterSpacing: ".1em",
-                  marginBottom: 9,
-                }}
-              >
-                NETWORK
-              </div>
-
+          <div className="sidebar-footer sidebar-label">
+            <ComputeModeBadge
+              variant="panel"
+              mode={health?.compute_mode}
+              reason={health?.compute_mode_reason}
+            />
+            <div className="sidebar-status">
               <StatusBadge
                 status={wsConnected ? "CONNECTED" : "OFFLINE"}
-                label={wsConnected ? "Telemetry Live" : "Offline"}
+                label={wsConnected ? "Telemetry live" : "Stream offline"}
               />
+              <span className="role-chip" title="Your access level">
+                {role}
+              </span>
             </div>
+            {onSignOut && (
+              <button className="sidebar-signout" onClick={onSignOut}>
+                <LogOut size={14} />
+                Sign out
+              </button>
+            )}
           </div>
         </aside>
 
@@ -1185,7 +1231,7 @@ MAIN DASHBOARD
                     fontSize: 12,
                   }}
                 >
-                  Multimodal Edge Ingestion, Vision & Acoustic AI Surveillance
+                  {pageDescriptions[activeTab]}
                 </p>
               </div>
             </div>
@@ -1198,8 +1244,12 @@ MAIN DASHBOARD
                 gap: 8,
               }}
             >
+              <ComputeModeBadge
+                mode={health?.compute_mode}
+                reason={health?.compute_mode_reason}
+              />
               <span
-                className="glass-panel"
+                className="glass-panel header-stream"
                 style={{
                   padding: "8px 12px",
                   display: "flex",
@@ -1319,6 +1369,12 @@ MAIN DASHBOARD
                     {item.label}
                   </button>
                 ))}
+                {onSignOut && (
+                  <button className="sidebar-signout" onClick={onSignOut}>
+                    <LogOut size={14} />
+                    Sign out
+                  </button>
+                )}
               </motion.div>
             )}
           </AnimatePresence>
@@ -1368,6 +1424,8 @@ MAIN DASHBOARD
                   setSelectedAlert={setSelectedAlert}
                   slides={slides}
                   stats={stats}
+                  cameras={cameras}
+                  suspicionNodes={suspicionNodes}
                 />
               )}
 
@@ -1425,6 +1483,8 @@ MAIN DASHBOARD
                   filteredAlerts={filteredAlerts}
                   handleResolveAlert={handleResolveAlert}
                   setAlertFilter={setAlertFilter}
+                  alerts={alerts}
+                  cameras={cameras}
                 />
               )}
 
@@ -1436,6 +1496,7 @@ MAIN DASHBOARD
                 <Suspense fallback={<p>Loading view…</p>}>
                   <MapPage
                     alerts={alerts}
+                    cameras={cameras}
                     geofenceRadius={geofenceRadius}
                     location={location}
                     locationStatus={locationStatus}
@@ -1500,192 +1561,13 @@ MAIN DASHBOARD
 
       <AnimatePresence>
         {selectedAlert && (
-          <motion.div
-            initial={{
-              opacity: 0,
-            }}
-            animate={{
-              opacity: 1,
-            }}
-            exit={{
-              opacity: 0,
-            }}
-            onClick={() => setSelectedAlert(null)}
-            style={{
-              position: "fixed",
-              inset: 0,
-              background: "rgba(0,0,0,.72)",
-              backdropFilter: "blur(8px)",
-              zIndex: 1000,
-              display: "grid",
-              placeItems: "center",
-              padding: 20,
-            }}
-          >
-            <motion.div
-              initial={{
-                scale: 0.95,
-                y: 10,
-              }}
-              animate={{
-                scale: 1,
-                y: 0,
-              }}
-              onClick={(e) => e.stopPropagation()}
-              className="glass-panel"
-              style={{
-                width: "min(600px,100%)",
-                padding: 25,
-                background: "#07100b",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                }}
-              >
-                <div
-                  style={{
-                    fontWeight: 800,
-                    fontSize: 18,
-                  }}
-                >
-                  Incident Details
-                </div>
-
-                <button
-                  onClick={() => setSelectedAlert(null)}
-                  style={{
-                    background: "transparent",
-                    border: "none",
-                    color: COLORS.muted,
-                    cursor: "pointer",
-                  }}
-                >
-                  <X size={19} />
-                </button>
-              </div>
-
-              <div
-                style={{
-                  marginTop: 22,
-                  padding: 18,
-                  borderRadius: 12,
-                  background: "rgba(255,255,255,.025)",
-                }}
-              >
-                <div
-                  style={{
-                    color:
-                      selectedAlert.threat_level === "CRITICAL"
-                        ? "#ef4444"
-                        : "#f59e0b",
-                    fontSize: 22,
-                    fontWeight: 800,
-                  }}
-                >
-                  {selectedAlert.threat_level || "MONITORED"}
-                </div>
-
-                <div
-                  style={{
-                    color: COLORS.muted,
-                    marginTop: 7,
-                    fontSize: 13,
-                  }}
-                >
-                  Node:{" "}
-                  <strong
-                    style={{
-                      color: "#fff",
-                    }}
-                  >
-                    {selectedAlert.camera_id || selectedAlert.cam || "Unknown"}
-                  </strong>
-                </div>
-
-                <div
-                  style={{
-                    color: COLORS.dim,
-                    marginTop: 6,
-                    fontSize: 11,
-                  }}
-                >
-                  {selectedAlert.timestamp
-                    ? new Date(selectedAlert.timestamp).toLocaleString()
-                    : "Recent"}
-                </div>
-              </div>
-
-              {selectedAlert.detections?.length > 0 && (
-                <div
-                  style={{
-                    marginTop: 18,
-                  }}
-                >
-                  <div
-                    style={{
-                      fontSize: 11,
-                      color: COLORS.dim,
-                      marginBottom: 9,
-                    }}
-                  >
-                    DETECTIONS
-                  </div>
-
-                  <div
-                    style={{
-                      display: "flex",
-                      gap: 8,
-                      flexWrap: "wrap",
-                    }}
-                  >
-                    {selectedAlert.detections.map((detection, index) => (
-                      <span
-                        key={index}
-                        style={{
-                          padding: "7px 10px",
-                          background: "rgba(74,222,128,.06)",
-                          border: "1px solid rgba(74,222,128,.12)",
-                          borderRadius: 7,
-                          fontSize: 11,
-                        }}
-                      >
-                        {detection.label}{" "}
-                        <strong
-                          style={{
-                            color: "#4ade80",
-                          }}
-                        >
-                          {Math.round((detection.confidence || 0) * 100)}%
-                        </strong>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {!selectedAlert.resolved && (
-                <GlassButton
-                  success
-                  style={{
-                    width: "100%",
-                    marginTop: 22,
-                  }}
-                  disabled={!canOperate}
-                  onClick={async () => {
-                    if (await handleResolveAlert(selectedAlert.id))
-                      setSelectedAlert(null);
-                  }}
-                  icon={<CheckCircle2 size={15} />}
-                >
-                  Intercept & Resolve
-                </GlassButton>
-              )}
-            </motion.div>
-          </motion.div>
+          <IncidentDialog
+            alert={selectedAlert}
+            cameras={cameras}
+            canOperate={canOperate}
+            onClose={() => setSelectedAlert(null)}
+            onResolve={handleResolveAlert}
+          />
         )}
       </AnimatePresence>
 
@@ -1733,9 +1615,16 @@ MAIN DASHBOARD
               border: `1px solid ${
                 toast.type === "danger"
                   ? "rgba(239,68,68,.3)"
-                  : "rgba(74,222,128,.2)"
+                  : toast.type === "warning"
+                    ? "rgba(251,191,36,.3)"
+                    : "rgba(74,222,128,.2)"
               }`,
-              color: toast.type === "danger" ? "#f87171" : "#4ade80",
+              color:
+                toast.type === "danger"
+                  ? "#f87171"
+                  : toast.type === "warning"
+                    ? "#fbbf24"
+                    : "#4ade80",
               fontSize: 12,
               fontWeight: 700,
               boxShadow: "0 15px 45px rgba(0,0,0,.35)",

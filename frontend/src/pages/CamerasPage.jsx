@@ -4,209 +4,176 @@ import {
   Wifi,
   Radio,
   Map as MapIcon,
-  Battery,
   Server,
+  Gauge,
+  Timer,
+  Activity,
+  Battery,
+  Upload,
+  Mic,
+  Camera,
 } from "lucide-react";
-import { COLORS } from "../constants/theme";
 import StatusBadge from "../components/StatusBadge";
 
-export default function CamerasPage({ cameras, geofenceRadius }) {
+// Upload and browser endpoints are logical inputs, not field hardware.
+const VIRTUAL_INPUTS = new Set([
+  "LAPTOP_WEBCAM_EDGE",
+  "CAM_MANUAL_FEED",
+  "CAM_VIDEO_CCTV",
+  "ACOUSTIC_EDGE_SENSOR_01",
+]);
+
+const inputIcon = (id) =>
+  id.includes("ACOUSTIC") ? Mic : id.includes("WEBCAM") ? Camera : Upload;
+
+function Metric({ icon: Icon, label, value }) {
   return (
-    <div>
-      <div
-        className="dashboard-grid"
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(4,1fr)",
-          gap: 14,
-          marginBottom: 18,
-        }}
-      >
+    <div className="node-metric">
+      <small>{label}</small>
+      <span>
+        <Icon size={13} aria-hidden="true" />
+        {value}
+      </span>
+    </div>
+  );
+}
+
+function NodeCard({ camera }) {
+  const reported = camera.status === "ONLINE" || camera.status === "DEGRADED";
+  return (
+    <article className={`glass-panel node-card node-${String(camera.status || "unknown").toLowerCase()}`}>
+      <div className="node-card-top">
+        <div>
+          <strong>{camera.name || camera.id}</strong>
+          <small className="mono">{camera.id}</small>
+        </div>
+        <StatusBadge status={camera.status} />
+      </div>
+      <div className="node-metrics">
+        <Metric
+          icon={Gauge}
+          label="Frame rate"
+          value={reported ? `${Number(camera.fps || 0).toFixed(1)} fps` : "—"}
+        />
+        <Metric
+          icon={Timer}
+          label="Inference"
+          value={
+            reported && camera.inference_latency_ms
+              ? `${Math.round(camera.inference_latency_ms)} ms`
+              : "—"
+          }
+        />
+        <Metric
+          icon={Activity}
+          label="Activity"
+          value={reported ? camera.activity_mode || "IDLE" : "—"}
+        />
+        <Metric
+          icon={Video}
+          label="Dropped frames"
+          value={reported ? camera.dropped_frames ?? 0 : "—"}
+        />
+      </div>
+      {(camera.battery_pct != null || camera.signal_dbm != null) && (
+        <div className="node-metrics node-metrics-power">
+          <Metric
+            icon={Battery}
+            label="Battery"
+            value={camera.battery_pct == null ? "—" : `${camera.battery_pct}%`}
+          />
+          <Metric
+            icon={Wifi}
+            label="Signal"
+            value={camera.signal_dbm == null ? "—" : `${camera.signal_dbm} dBm`}
+          />
+        </div>
+      )}
+      {camera.location && (
+        <small className="node-location">
+          {camera.location.lat.toFixed(4)}, {camera.location.lng.toFixed(4)}
+          {camera.stream_configured ? " · stream provisioned" : ""}
+        </small>
+      )}
+    </article>
+  );
+}
+
+export default function CamerasPage({ cameras, geofenceRadius }) {
+  const fieldNodes = cameras.filter((camera) => !VIRTUAL_INPUTS.has(camera.id));
+  const inputs = cameras.filter((camera) => VIRTUAL_INPUTS.has(camera.id));
+  const online = cameras.filter((c) => c.status === "ONLINE").length;
+  const reporting = cameras.filter((c) =>
+    ["ONLINE", "DEGRADED"].includes(c.status),
+  ).length;
+  return (
+    <div className="cameras-page">
+      <div className="dashboard-grid metrics-grid">
         <StatCard
-          label="Registered Nodes"
+          label="Registered nodes"
           value={cameras.length}
-          icon={<Video size={38} color="#38bdf8" />}
-          color="#38bdf8"
+          icon={<Video />}
+          color="#7dd3fc"
         />
-
+        <StatCard label="Online nodes" value={online} icon={<Wifi />} />
         <StatCard
-          label="Online Nodes"
-          value={cameras.filter((c) => c.status === "ONLINE").length}
-          icon={<Wifi size={38} color="#4ade80" />}
+          label="Reporting telemetry"
+          value={
+            cameras.length ? Math.round((reporting / cameras.length) * 100) : "—"
+          }
+          suffix={cameras.length ? "%" : ""}
+          icon={<Radio />}
         />
-
         <StatCard
-          label="Telemetry Health"
-          value="—"
-          suffix="%"
-          icon={<Radio size={38} color="#4ade80" />}
-        />
-
-        <StatCard
-          label="Geofence"
+          label="Core geofence radius"
           value={geofenceRadius}
           suffix="m"
-          icon={<MapIcon size={38} color="#f59e0b" />}
-          color="#f59e0b"
+          icon={<MapIcon />}
+          color="#fbbf24"
         />
       </div>
 
-      {cameras.length > 0 ? (
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))",
-            gap: 15,
-          }}
-        >
-          {cameras.map((camera) => (
-            <div
-              key={camera.id}
-              className="glass-panel"
-              style={{
-                padding: 20,
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  gap: 10,
-                }}
-              >
-                <div>
-                  <div
-                    style={{
-                      fontWeight: 800,
-                      fontSize: 14,
-                    }}
-                  >
-                    {camera.id}
-                  </div>
-
-                  <div
-                    style={{
-                      color: COLORS.dim,
-                      fontSize: 11,
-                      marginTop: 4,
-                    }}
-                  >
-                    {camera.name || "Edge Camera Node"}
-                  </div>
-                </div>
-
-                <StatusBadge status={camera.status} />
-              </div>
-
-              <div
-                className="responsive-grid"
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "1fr 1fr",
-                  gap: 10,
-                  marginTop: 20,
-                }}
-              >
-                <div
-                  style={{
-                    padding: 12,
-                    borderRadius: 8,
-                    background: "rgba(255,255,255,.025)",
-                  }}
-                >
-                  <div
-                    style={{
-                      color: COLORS.dim,
-                      fontSize: 9,
-                    }}
-                  >
-                    BATTERY
-                  </div>
-
-                  <div
-                    style={{
-                      marginTop: 6,
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 6,
-                      fontSize: 13,
-                    }}
-                  >
-                    <Battery size={14} color="#fbbf24" />
-                    {camera.battery_pct == null
-                      ? "Unknown"
-                      : `${camera.battery_pct}%`}
-                  </div>
-                </div>
-
-                <div
-                  style={{
-                    padding: 12,
-                    borderRadius: 8,
-                    background: "rgba(255,255,255,.025)",
-                  }}
-                >
-                  <div
-                    style={{
-                      color: COLORS.dim,
-                      fontSize: 9,
-                    }}
-                  >
-                    SIGNAL
-                  </div>
-
-                  <div
-                    style={{
-                      marginTop: 6,
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 6,
-                      fontSize: 13,
-                    }}
-                  >
-                    <Wifi size={14} color="#38bdf8" />
-                    {camera.signal_dbm == null
-                      ? "Unknown"
-                      : `${camera.signal_dbm} dBm`}
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
+      {cameras.length === 0 ? (
+        <div className="glass-panel empty-state">
+          <Server size={30} />
+          <h3>No camera nodes returned by the backend</h3>
+          <p>Register nodes in the backend camera configuration.</p>
         </div>
       ) : (
-        <div
-          className="glass-panel"
-          style={{
-            padding: 50,
-            textAlign: "center",
-            color: COLORS.dim,
-          }}
-        >
-          <Server
-            size={42}
-            style={{
-              opacity: 0.35,
-            }}
-          />
-
-          <div
-            style={{
-              marginTop: 12,
-            }}
-          >
-            No camera nodes returned by the backend.
-          </div>
-
-          <div
-            style={{
-              marginTop: 6,
-              fontSize: 11,
-            }}
-          >
-            Configure your backend `/api/cameras` endpoint.
-          </div>
-        </div>
+        <>
+          {fieldNodes.length > 0 && (
+            <>
+              <h2 className="group-title">Field nodes</h2>
+              <div className="node-grid">
+                {fieldNodes.map((camera) => (
+                  <NodeCard key={camera.id} camera={camera} />
+                ))}
+              </div>
+            </>
+          )}
+          {inputs.length > 0 && (
+            <>
+              <h2 className="group-title">Ingestion inputs</h2>
+              <div className="input-grid">
+                {inputs.map((camera) => {
+                  const Icon = inputIcon(camera.id);
+                  return (
+                    <div key={camera.id} className="glass-panel input-card">
+                      <span className="quick-action-icon">
+                        <Icon size={18} />
+                      </span>
+                      <span>
+                        <strong>{camera.name || camera.id}</strong>
+                        <small className="mono">{camera.id}</small>
+                      </span>
+                      <StatusBadge status={camera.status} />
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          )}
+        </>
       )}
     </div>
   );

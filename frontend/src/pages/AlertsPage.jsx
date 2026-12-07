@@ -11,7 +11,14 @@ import {
 import SectionHeader from "../components/SectionHeader";
 import SeverityBadge from "../components/SeverityBadge";
 import GlassButton from "../components/GlassButton";
+import SuspicionMeter, { AuthorizationChip } from "../components/SuspicionMeter";
 import { API_BASE, apiFetch, responseError } from "../api/client";
+import {
+  absoluteTime,
+  cameraName,
+  prettyLabel,
+  relativeTime,
+} from "../utils/display";
 
 const feedbackOptions = [
   ["TRUE_THREAT", "Threat"],
@@ -26,7 +33,18 @@ export default function AlertsPage({
   handleResolveAlert,
   setAlertFilter,
   canOperate = false,
+  alerts = [],
+  cameras = [],
 }) {
+  const counts = alerts.reduce(
+    (total, alert) => {
+      total.ALL += 1;
+      total[alert.threat_level] = (total[alert.threat_level] || 0) + 1;
+      if (!alert.resolved) total.OPEN += 1;
+      return total;
+    },
+    { ALL: 0, OPEN: 0 },
+  );
   const [selectedXai, setSelectedXai] = useState(null);
   const [feedbackState, setFeedbackState] = useState({});
   const [resolving, setResolving] = useState({});
@@ -114,7 +132,7 @@ export default function AlertsPage({
       <div className="panel-heading">
         <SectionHeader
           title="Incident Security Log"
-          subtitle="Threat events requiring field response and ranger audit."
+          subtitle={`${counts.OPEN} open of ${counts.ALL} recorded incidents. Ranger feedback is saved for retraining.`}
           icon={<TriangleAlert size={18} />}
         />
         <div className="alert-filters">
@@ -125,6 +143,7 @@ export default function AlertsPage({
               onClick={() => setAlertFilter(filter)}
             >
               {filter}
+              <span className="filter-count">{counts[filter] || 0}</span>
             </GlassButton>
           ))}
         </div>
@@ -153,18 +172,22 @@ export default function AlertsPage({
             >
               <div>
                 <div className="incident-heading">
-                  <strong>{alert.camera_id || "Unknown node"}</strong>
+                  <strong>{cameraName(alert.camera_id, cameras)}</strong>
                   <SeverityBadge level={alert.threat_level} />
+                  <SuspicionMeter alert={alert} reportedOnly />
+                  <AuthorizationChip status={alert.authorization_status} />
                 </div>
                 <small className="incident-time">
-                  {alert.timestamp
-                    ? new Date(alert.timestamp).toLocaleString()
-                    : "Time unavailable"}
+                  <span className="mono">{alert.camera_id || "Unknown node"}</span>
+                  <span title={absoluteTime(alert.timestamp)}>
+                    {relativeTime(alert.timestamp)}
+                  </span>
+                  {alert.modality && <span>{alert.modality}</span>}
                 </small>
                 <div className="detection-chips">
                   {(alert.detections || []).map((d, index) => (
                     <span key={index}>
-                      {d.label}{" "}
+                      {prettyLabel(d.label)}{" "}
                       <strong>
                         {Number.isFinite(d.confidence)
                           ? `${Math.round(d.confidence * 100)}%`
@@ -251,7 +274,7 @@ export default function AlertsPage({
               <div className="panel-heading">
                 <SectionHeader
                   title="Incident evidence audit"
-                  subtitle={selectedXai.alert.camera_id}
+                  subtitle={`${cameraName(selectedXai.alert.camera_id, cameras)} · ${selectedXai.alert.camera_id || "Unknown node"}`}
                   icon={<Brain size={20} />}
                 />
                 <button

@@ -1,0 +1,3389 @@
+{
+"summary": {
+"model": "log-mel statistics + logistic regression, ESC-50 5-fold out-of-fold",
+"clips": 560,
+"auc": 0.834,
+"accuracy_at_0.5": 0.7714,
+"recall_at_0.5": 0.755,
+"false_positive_rate_at_0.5": 0.2194,
+"feature_ms_per_5s_clip": 13.42,
+"positive_rate_by_class": {
+"car_horn": 0.825,
+"chainsaw": 0.9,
+"chirping_birds": 0.075,
+"crickets": 0.15,
+"crow": 0.1,
+"engine": 0.5,
+"footsteps": 0.55,
+"frog": 0.225,
+"hand_saw": 1.0,
+"insects": 0.35,
+"rain": 0.45,
+"thunderstorm": 0.2,
+"water_drops": 0.3,
+"wind": 0.125
+}
+},
+"clips": {
+"1-100038-A-14.wav": {
+"category": "chirping_birds",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0158
+},
+"1-101296-A-19.wav": {
+"category": "thunderstorm",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0172
+},
+"1-101296-B-19.wav": {
+"category": "thunderstorm",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0271
+},
+"1-103298-A-9.wav": {
+"category": "crow",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0885
+},
+"1-115521-A-19.wav": {
+"category": "thunderstorm",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0017
+},
+"1-116765-A-41.wav": {
+"category": "chainsaw",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.957
+},
+"1-12653-A-15.wav": {
+"category": "water_drops",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.5552
+},
+"1-12654-A-15.wav": {
+"category": "water_drops",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0132
+},
+"1-12654-B-15.wav": {
+"category": "water_drops",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0127
+},
+"1-137296-A-16.wav": {
+"category": "wind",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.3161
+},
+"1-155858-A-25.wav": {
+"category": "footsteps",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.9577
+},
+"1-155858-B-25.wav": {
+"category": "footsteps",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.911
+},
+"1-155858-C-25.wav": {
+"category": "footsteps",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.8849
+},
+"1-155858-D-25.wav": {
+"category": "footsteps",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.9673
+},
+"1-155858-E-25.wav": {
+"category": "footsteps",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.9468
+},
+"1-155858-F-25.wav": {
+"category": "footsteps",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.7522
+},
+"1-15689-A-4.wav": {
+"category": "frog",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0003
+},
+"1-15689-B-4.wav": {
+"category": "frog",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0001
+},
+"1-16746-A-15.wav": {
+"category": "water_drops",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0007
+},
+"1-17124-A-43.wav": {
+"category": "car_horn",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.9786
+},
+"1-17367-A-10.wav": {
+"category": "rain",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.9664
+},
+"1-17585-A-7.wav": {
+"category": "insects",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0005
+},
+"1-17970-A-4.wav": {
+"category": "frog",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.452
+},
+"1-18527-A-44.wav": {
+"category": "engine",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.3927
+},
+"1-18527-B-44.wav": {
+"category": "engine",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.6022
+},
+"1-18755-A-4.wav": {
+"category": "frog",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.9792
+},
+"1-18755-B-4.wav": {
+"category": "frog",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.9948
+},
+"1-18757-A-4.wav": {
+"category": "frog",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.9751
+},
+"1-18810-A-49.wav": {
+"category": "hand_saw",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.9966
+},
+"1-19026-A-43.wav": {
+"category": "car_horn",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.999
+},
+"1-19501-A-7.wav": {
+"category": "insects",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.2269
+},
+"1-19898-A-41.wav": {
+"category": "chainsaw",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.9493
+},
+"1-19898-B-41.wav": {
+"category": "chainsaw",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.7345
+},
+"1-19898-C-41.wav": {
+"category": "chainsaw",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.9999
+},
+"1-21189-A-10.wav": {
+"category": "rain",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.9965
+},
+"1-223162-A-25.wav": {
+"category": "footsteps",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.9992
+},
+"1-22882-A-44.wav": {
+"category": "engine",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.9158
+},
+"1-23094-A-15.wav": {
+"category": "water_drops",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0001
+},
+"1-23094-B-15.wav": {
+"category": "water_drops",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0007
+},
+"1-23222-A-19.wav": {
+"category": "thunderstorm",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.2885
+},
+"1-23222-B-19.wav": {
+"category": "thunderstorm",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0701
+},
+"1-23706-A-49.wav": {
+"category": "hand_saw",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.5016
+},
+"1-24074-A-43.wav": {
+"category": "car_horn",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.7406
+},
+"1-24076-A-43.wav": {
+"category": "car_horn",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.9753
+},
+"1-24524-A-19.wav": {
+"category": "thunderstorm",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0037
+},
+"1-24524-B-19.wav": {
+"category": "thunderstorm",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.1348
+},
+"1-24524-C-19.wav": {
+"category": "thunderstorm",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.162
+},
+"1-254507-A-43.wav": {
+"category": "car_horn",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.9974
+},
+"1-26176-A-43.wav": {
+"category": "car_horn",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 1.0
+},
+"1-26177-A-43.wav": {
+"category": "car_horn",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.6049
+},
+"1-26222-A-10.wav": {
+"category": "rain",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0393
+},
+"1-28808-A-43.wav": {
+"category": "car_horn",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.9925
+},
+"1-29532-A-16.wav": {
+"category": "wind",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.9267
+},
+"1-29561-A-10.wav": {
+"category": "rain",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.7153
+},
+"1-31836-A-4.wav": {
+"category": "frog",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.006
+},
+"1-31836-B-4.wav": {
+"category": "frog",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.1495
+},
+"1-34495-A-14.wav": {
+"category": "chirping_birds",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0179
+},
+"1-34497-A-14.wav": {
+"category": "chirping_birds",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0164
+},
+"1-38559-A-14.wav": {
+"category": "chirping_birds",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0032
+},
+"1-38560-A-14.wav": {
+"category": "chirping_birds",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0001
+},
+"1-39835-A-9.wav": {
+"category": "crow",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.9349
+},
+"1-39835-B-9.wav": {
+"category": "crow",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.6795
+},
+"1-46040-A-14.wav": {
+"category": "chirping_birds",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.016
+},
+"1-46353-A-49.wav": {
+"category": "hand_saw",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.7446
+},
+"1-46938-A-7.wav": {
+"category": "insects",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.1765
+},
+"1-46938-B-7.wav": {
+"category": "insects",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.4189
+},
+"1-47250-A-41.wav": {
+"category": "chainsaw",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.3954
+},
+"1-47250-B-41.wav": {
+"category": "chainsaw",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.8599
+},
+"1-47709-A-16.wav": {
+"category": "wind",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.9295
+},
+"1-47714-A-16.wav": {
+"category": "wind",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.8102
+},
+"1-50060-A-10.wav": {
+"category": "rain",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.94
+},
+"1-50454-A-44.wav": {
+"category": "engine",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.6041
+},
+"1-50455-A-44.wav": {
+"category": "engine",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.2948
+},
+"1-50623-A-15.wav": {
+"category": "water_drops",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.2976
+},
+"1-50661-A-44.wav": {
+"category": "engine",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.9938
+},
+"1-51035-A-16.wav": {
+"category": "wind",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0277
+},
+"1-51036-A-16.wav": {
+"category": "wind",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0414
+},
+"1-51037-A-16.wav": {
+"category": "wind",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.1432
+},
+"1-51147-A-25.wav": {
+"category": "footsteps",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.7113
+},
+"1-54918-A-14.wav": {
+"category": "chirping_birds",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0716
+},
+"1-54918-B-14.wav": {
+"category": "chirping_birds",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0778
+},
+"1-54958-A-10.wav": {
+"category": "rain",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.936
+},
+"1-56233-A-9.wav": {
+"category": "crow",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.3552
+},
+"1-56234-A-9.wav": {
+"category": "crow",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.4605
+},
+"1-56311-A-10.wav": {
+"category": "rain",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.8393
+},
+"1-57316-A-13.wav": {
+"category": "crickets",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0901
+},
+"1-57318-A-13.wav": {
+"category": "crickets",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0378
+},
+"1-59102-A-13.wav": {
+"category": "crickets",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.3976
+},
+"1-61261-A-44.wav": {
+"category": "engine",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.9352
+},
+"1-62565-A-44.wav": {
+"category": "engine",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.234
+},
+"1-63871-A-10.wav": {
+"category": "rain",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.7728
+},
+"1-64398-A-41.wav": {
+"category": "chainsaw",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.9127
+},
+"1-64398-B-41.wav": {
+"category": "chainsaw",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.6917
+},
+"1-65483-A-13.wav": {
+"category": "crickets",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.9668
+},
+"1-69760-A-16.wav": {
+"category": "wind",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.9724
+},
+"1-73585-A-7.wav": {
+"category": "insects",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.5032
+},
+"1-7456-A-13.wav": {
+"category": "crickets",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.815
+},
+"1-75162-A-9.wav": {
+"category": "crow",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0002
+},
+"1-75189-A-7.wav": {
+"category": "insects",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0391
+},
+"1-7973-A-7.wav": {
+"category": "insects",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.3295
+},
+"1-7974-A-49.wav": {
+"category": "hand_saw",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.9342
+},
+"1-7974-B-49.wav": {
+"category": "hand_saw",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.8236
+},
+"1-80785-A-7.wav": {
+"category": "insects",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.621
+},
+"1-80840-A-13.wav": {
+"category": "crickets",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0014
+},
+"1-80841-A-13.wav": {
+"category": "crickets",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0015
+},
+"1-90797-A-15.wav": {
+"category": "water_drops",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.9981
+},
+"1-96950-A-9.wav": {
+"category": "crow",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0968
+},
+"1-96950-B-9.wav": {
+"category": "crow",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.002
+},
+"1-9841-A-13.wav": {
+"category": "crickets",
+"fold": 1,
+"suspicious": false,
+"p_suspicious": 0.0254
+},
+"1-9886-A-49.wav": {
+"category": "hand_saw",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.9935
+},
+"1-9887-A-49.wav": {
+"category": "hand_saw",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.9786
+},
+"1-9887-B-49.wav": {
+"category": "hand_saw",
+"fold": 1,
+"suspicious": true,
+"p_suspicious": 0.5424
+},
+"2-100648-A-43.wav": {
+"category": "car_horn",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.0359
+},
+"2-101676-A-10.wav": {
+"category": "rain",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.3269
+},
+"2-104105-A-19.wav": {
+"category": "thunderstorm",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.2417
+},
+"2-104105-B-19.wav": {
+"category": "thunderstorm",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.3931
+},
+"2-104952-A-16.wav": {
+"category": "wind",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0307
+},
+"2-104952-B-16.wav": {
+"category": "wind",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0522
+},
+"2-106014-A-44.wav": {
+"category": "engine",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.8983
+},
+"2-106015-A-44.wav": {
+"category": "engine",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.9835
+},
+"2-106015-B-44.wav": {
+"category": "engine",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.7661
+},
+"2-106019-A-13.wav": {
+"category": "crickets",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0552
+},
+"2-106486-A-44.wav": {
+"category": "engine",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.126
+},
+"2-106487-A-44.wav": {
+"category": "engine",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.1917
+},
+"2-107228-A-44.wav": {
+"category": "engine",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.9291
+},
+"2-107228-B-44.wav": {
+"category": "engine",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.9212
+},
+"2-108760-A-14.wav": {
+"category": "chirping_birds",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0044
+},
+"2-108760-B-14.wav": {
+"category": "chirping_birds",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0028
+},
+"2-108761-A-14.wav": {
+"category": "chirping_birds",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0305
+},
+"2-108763-A-9.wav": {
+"category": "crow",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0003
+},
+"2-108766-A-9.wav": {
+"category": "crow",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0033
+},
+"2-108767-A-9.wav": {
+"category": "crow",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0007
+},
+"2-108767-B-9.wav": {
+"category": "crow",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0004
+},
+"2-108767-C-9.wav": {
+"category": "crow",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0008
+},
+"2-109231-A-9.wav": {
+"category": "crow",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0046
+},
+"2-109231-B-9.wav": {
+"category": "crow",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.3239
+},
+"2-109231-C-9.wav": {
+"category": "crow",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0068
+},
+"2-109371-A-16.wav": {
+"category": "wind",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.1443
+},
+"2-109371-B-16.wav": {
+"category": "wind",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.1562
+},
+"2-109371-C-16.wav": {
+"category": "wind",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0739
+},
+"2-109371-D-16.wav": {
+"category": "wind",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.158
+},
+"2-109374-A-16.wav": {
+"category": "wind",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0372
+},
+"2-110613-A-13.wav": {
+"category": "crickets",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.919
+},
+"2-117625-A-10.wav": {
+"category": "rain",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.5205
+},
+"2-122616-A-14.wav": {
+"category": "chirping_birds",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0479
+},
+"2-124564-A-15.wav": {
+"category": "water_drops",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0505
+},
+"2-125520-A-43.wav": {
+"category": "car_horn",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.5132
+},
+"2-125821-A-13.wav": {
+"category": "crickets",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.1504
+},
+"2-125875-A-13.wav": {
+"category": "crickets",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0051
+},
+"2-128465-A-43.wav": {
+"category": "car_horn",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.8819
+},
+"2-128465-B-43.wav": {
+"category": "car_horn",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.8925
+},
+"2-135860-A-49.wav": {
+"category": "hand_saw",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.9497
+},
+"2-138465-A-43.wav": {
+"category": "car_horn",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.3321
+},
+"2-139748-A-15.wav": {
+"category": "water_drops",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.2135
+},
+"2-139748-B-15.wav": {
+"category": "water_drops",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.399
+},
+"2-139749-A-15.wav": {
+"category": "water_drops",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0284
+},
+"2-144137-A-43.wav": {
+"category": "car_horn",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.1608
+},
+"2-160128-A-7.wav": {
+"category": "insects",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.1611
+},
+"2-184077-A-49.wav": {
+"category": "hand_saw",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.7402
+},
+"2-205966-A-16.wav": {
+"category": "wind",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.3995
+},
+"2-209471-A-25.wav": {
+"category": "footsteps",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.1712
+},
+"2-209472-A-25.wav": {
+"category": "footsteps",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.2859
+},
+"2-209473-A-25.wav": {
+"category": "footsteps",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.3614
+},
+"2-209474-A-25.wav": {
+"category": "footsteps",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.3509
+},
+"2-209475-A-25.wav": {
+"category": "footsteps",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.1404
+},
+"2-209476-A-25.wav": {
+"category": "footsteps",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.3191
+},
+"2-209477-A-25.wav": {
+"category": "footsteps",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.5444
+},
+"2-209478-A-25.wav": {
+"category": "footsteps",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.6987
+},
+"2-32515-A-4.wav": {
+"category": "frog",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.508
+},
+"2-32515-B-4.wav": {
+"category": "frog",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0178
+},
+"2-32515-C-4.wav": {
+"category": "frog",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0185
+},
+"2-32515-D-4.wav": {
+"category": "frog",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.2096
+},
+"2-32834-A-4.wav": {
+"category": "frog",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0139
+},
+"2-39441-A-19.wav": {
+"category": "thunderstorm",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.2694
+},
+"2-39443-A-19.wav": {
+"category": "thunderstorm",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0703
+},
+"2-39443-B-19.wav": {
+"category": "thunderstorm",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.6052
+},
+"2-39945-A-19.wav": {
+"category": "thunderstorm",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.1737
+},
+"2-39945-B-19.wav": {
+"category": "thunderstorm",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0353
+},
+"2-39945-C-19.wav": {
+"category": "thunderstorm",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.1968
+},
+"2-42101-A-43.wav": {
+"category": "car_horn",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.7224
+},
+"2-50667-A-41.wav": {
+"category": "chainsaw",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.8753
+},
+"2-50667-B-41.wav": {
+"category": "chainsaw",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.9894
+},
+"2-50668-A-41.wav": {
+"category": "chainsaw",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.9473
+},
+"2-50668-B-41.wav": {
+"category": "chainsaw",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.7977
+},
+"2-51630-A-49.wav": {
+"category": "hand_saw",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.9554
+},
+"2-51630-B-49.wav": {
+"category": "hand_saw",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.6119
+},
+"2-52085-A-4.wav": {
+"category": "frog",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.1871
+},
+"2-52085-B-4.wav": {
+"category": "frog",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.1646
+},
+"2-52789-A-4.wav": {
+"category": "frog",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.1874
+},
+"2-54086-A-43.wav": {
+"category": "car_horn",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.6352
+},
+"2-59321-A-49.wav": {
+"category": "hand_saw",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.9833
+},
+"2-60180-A-49.wav": {
+"category": "hand_saw",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.9512
+},
+"2-60180-B-49.wav": {
+"category": "hand_saw",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.9799
+},
+"2-64962-A-15.wav": {
+"category": "water_drops",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0972
+},
+"2-64963-A-15.wav": {
+"category": "water_drops",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.1098
+},
+"2-68391-A-41.wav": {
+"category": "chainsaw",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.1256
+},
+"2-68391-B-41.wav": {
+"category": "chainsaw",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.8895
+},
+"2-68595-A-15.wav": {
+"category": "water_drops",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.7109
+},
+"2-68595-B-15.wav": {
+"category": "water_drops",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.1789
+},
+"2-72547-A-14.wav": {
+"category": "chirping_birds",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.7088
+},
+"2-72547-B-14.wav": {
+"category": "chirping_birds",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.002
+},
+"2-72547-C-14.wav": {
+"category": "chirping_birds",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0716
+},
+"2-72547-D-14.wav": {
+"category": "chirping_birds",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.1041
+},
+"2-72970-A-10.wav": {
+"category": "rain",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.5747
+},
+"2-73027-A-10.wav": {
+"category": "rain",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0329
+},
+"2-73260-A-10.wav": {
+"category": "rain",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.9727
+},
+"2-77945-A-41.wav": {
+"category": "chainsaw",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.9924
+},
+"2-77945-B-41.wav": {
+"category": "chainsaw",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.9001
+},
+"2-78651-A-44.wav": {
+"category": "engine",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.3845
+},
+"2-80844-A-13.wav": {
+"category": "crickets",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0332
+},
+"2-81731-A-10.wav": {
+"category": "rain",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0292
+},
+"2-81970-A-7.wav": {
+"category": "insects",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.4018
+},
+"2-81970-B-7.wav": {
+"category": "insects",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.3512
+},
+"2-81970-C-7.wav": {
+"category": "insects",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.5674
+},
+"2-82077-A-7.wav": {
+"category": "insects",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.5872
+},
+"2-82367-A-10.wav": {
+"category": "rain",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.2273
+},
+"2-83270-A-13.wav": {
+"category": "crickets",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.4862
+},
+"2-84693-A-49.wav": {
+"category": "hand_saw",
+"fold": 2,
+"suspicious": true,
+"p_suspicious": 0.9586
+},
+"2-85139-A-13.wav": {
+"category": "crickets",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.0311
+},
+"2-87781-A-10.wav": {
+"category": "rain",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.8147
+},
+"2-96033-A-13.wav": {
+"category": "crickets",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.1862
+},
+"2-99955-A-7.wav": {
+"category": "insects",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.8984
+},
+"2-99955-B-7.wav": {
+"category": "insects",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.7667
+},
+"2-99955-C-7.wav": {
+"category": "insects",
+"fold": 2,
+"suspicious": false,
+"p_suspicious": 0.1348
+},
+"3-102583-A-49.wav": {
+"category": "hand_saw",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.9206
+},
+"3-102583-B-49.wav": {
+"category": "hand_saw",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.9607
+},
+"3-102583-C-49.wav": {
+"category": "hand_saw",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.8992
+},
+"3-102908-A-4.wav": {
+"category": "frog",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.7579
+},
+"3-103050-A-19.wav": {
+"category": "thunderstorm",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0201
+},
+"3-103051-A-19.wav": {
+"category": "thunderstorm",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.2474
+},
+"3-103051-B-19.wav": {
+"category": "thunderstorm",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.3086
+},
+"3-103051-C-19.wav": {
+"category": "thunderstorm",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0619
+},
+"3-103597-A-25.wav": {
+"category": "footsteps",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.4054
+},
+"3-103598-A-25.wav": {
+"category": "footsteps",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.6058
+},
+"3-103599-A-25.wav": {
+"category": "footsteps",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.7236
+},
+"3-103599-B-25.wav": {
+"category": "footsteps",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.8426
+},
+"3-104761-A-7.wav": {
+"category": "insects",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0978
+},
+"3-104761-B-7.wav": {
+"category": "insects",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.2729
+},
+"3-105235-A-7.wav": {
+"category": "insects",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.2952
+},
+"3-105236-A-7.wav": {
+"category": "insects",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.1248
+},
+"3-110913-A-7.wav": {
+"category": "insects",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.738
+},
+"3-110913-B-7.wav": {
+"category": "insects",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.4751
+},
+"3-110913-C-7.wav": {
+"category": "insects",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.7771
+},
+"3-110913-D-7.wav": {
+"category": "insects",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.85
+},
+"3-112397-A-9.wav": {
+"category": "crow",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0805
+},
+"3-115382-A-44.wav": {
+"category": "engine",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.3873
+},
+"3-117293-A-9.wav": {
+"category": "crow",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0016
+},
+"3-117504-A-16.wav": {
+"category": "wind",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.1266
+},
+"3-117504-B-16.wav": {
+"category": "wind",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0734
+},
+"3-118656-A-41.wav": {
+"category": "chainsaw",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.9944
+},
+"3-118657-A-41.wav": {
+"category": "chainsaw",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.9536
+},
+"3-118657-B-41.wav": {
+"category": "chainsaw",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.9704
+},
+"3-118658-A-41.wav": {
+"category": "chainsaw",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.9891
+},
+"3-118658-B-41.wav": {
+"category": "chainsaw",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.7832
+},
+"3-118972-A-41.wav": {
+"category": "chainsaw",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.9367
+},
+"3-118972-B-41.wav": {
+"category": "chainsaw",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.9196
+},
+"3-119455-A-44.wav": {
+"category": "engine",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.3334
+},
+"3-121348-A-9.wav": {
+"category": "crow",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.1574
+},
+"3-123224-A-19.wav": {
+"category": "thunderstorm",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.5229
+},
+"3-124600-A-19.wav": {
+"category": "thunderstorm",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0878
+},
+"3-124925-A-9.wav": {
+"category": "crow",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.9991
+},
+"3-127890-A-9.wav": {
+"category": "crow",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.1567
+},
+"3-127890-B-9.wav": {
+"category": "crow",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.16
+},
+"3-127890-C-9.wav": {
+"category": "crow",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.3139
+},
+"3-128160-A-44.wav": {
+"category": "engine",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.1057
+},
+"3-129264-A-9.wav": {
+"category": "crow",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0202
+},
+"3-129338-A-13.wav": {
+"category": "crickets",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0048
+},
+"3-129678-A-13.wav": {
+"category": "crickets",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.6558
+},
+"3-132852-A-10.wav": {
+"category": "rain",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.6564
+},
+"3-134699-A-16.wav": {
+"category": "wind",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.2115
+},
+"3-134699-B-16.wav": {
+"category": "wind",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.692
+},
+"3-134699-C-16.wav": {
+"category": "wind",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0962
+},
+"3-134802-A-13.wav": {
+"category": "crickets",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0054
+},
+"3-136608-A-16.wav": {
+"category": "wind",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.3637
+},
+"3-140774-A-10.wav": {
+"category": "rain",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.7382
+},
+"3-141240-A-44.wav": {
+"category": "engine",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.7772
+},
+"3-141240-B-44.wav": {
+"category": "engine",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.1367
+},
+"3-142005-A-10.wav": {
+"category": "rain",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.7041
+},
+"3-142006-A-10.wav": {
+"category": "rain",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.1457
+},
+"3-143929-A-10.wav": {
+"category": "rain",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.353
+},
+"3-144891-A-19.wav": {
+"category": "thunderstorm",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0976
+},
+"3-144891-B-19.wav": {
+"category": "thunderstorm",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0266
+},
+"3-145577-A-43.wav": {
+"category": "car_horn",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.9741
+},
+"3-146033-A-13.wav": {
+"category": "crickets",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0017
+},
+"3-146186-A-44.wav": {
+"category": "engine",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.9398
+},
+"3-146697-A-43.wav": {
+"category": "car_horn",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.5499
+},
+"3-153057-A-43.wav": {
+"category": "car_horn",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 1.0
+},
+"3-154758-A-44.wav": {
+"category": "engine",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.1765
+},
+"3-155130-A-43.wav": {
+"category": "car_horn",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.9751
+},
+"3-155234-A-43.wav": {
+"category": "car_horn",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.1615
+},
+"3-155577-A-14.wav": {
+"category": "chirping_birds",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0861
+},
+"3-155578-A-14.wav": {
+"category": "chirping_birds",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0726
+},
+"3-155579-A-14.wav": {
+"category": "chirping_birds",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0192
+},
+"3-155583-A-14.wav": {
+"category": "chirping_birds",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0417
+},
+"3-155584-A-14.wav": {
+"category": "chirping_birds",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0787
+},
+"3-155766-A-13.wav": {
+"category": "crickets",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0
+},
+"3-156581-A-14.wav": {
+"category": "chirping_birds",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0987
+},
+"3-156581-B-14.wav": {
+"category": "chirping_birds",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0645
+},
+"3-156907-A-15.wav": {
+"category": "water_drops",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.9996
+},
+"3-157149-A-10.wav": {
+"category": "rain",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0208
+},
+"3-157487-A-10.wav": {
+"category": "rain",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.1052
+},
+"3-157615-A-10.wav": {
+"category": "rain",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0604
+},
+"3-160119-A-15.wav": {
+"category": "water_drops",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.5705
+},
+"3-161010-A-43.wav": {
+"category": "car_horn",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.2431
+},
+"3-162786-A-13.wav": {
+"category": "crickets",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.4956
+},
+"3-163607-A-13.wav": {
+"category": "crickets",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0129
+},
+"3-163607-B-13.wav": {
+"category": "crickets",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0021
+},
+"3-164592-A-15.wav": {
+"category": "water_drops",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0045
+},
+"3-164593-A-15.wav": {
+"category": "water_drops",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.998
+},
+"3-164594-A-15.wav": {
+"category": "water_drops",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 1.0
+},
+"3-164595-A-15.wav": {
+"category": "water_drops",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0805
+},
+"3-165856-A-41.wav": {
+"category": "chainsaw",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.8546
+},
+"3-166324-A-15.wav": {
+"category": "water_drops",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.9956
+},
+"3-166326-A-15.wav": {
+"category": "water_drops",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.779
+},
+"3-174840-A-43.wav": {
+"category": "car_horn",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.9996
+},
+"3-181132-A-14.wav": {
+"category": "chirping_birds",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0061
+},
+"3-208820-A-49.wav": {
+"category": "hand_saw",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.7905
+},
+"3-243726-A-43.wav": {
+"category": "car_horn",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.0209
+},
+"3-246513-A-16.wav": {
+"category": "wind",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.4629
+},
+"3-246513-B-16.wav": {
+"category": "wind",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.4366
+},
+"3-249913-A-25.wav": {
+"category": "footsteps",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.0104
+},
+"3-259622-A-44.wav": {
+"category": "engine",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.3045
+},
+"3-70962-A-4.wav": {
+"category": "frog",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.9851
+},
+"3-70962-B-4.wav": {
+"category": "frog",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0691
+},
+"3-70962-C-4.wav": {
+"category": "frog",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.1177
+},
+"3-71964-A-4.wav": {
+"category": "frog",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0022
+},
+"3-71964-B-4.wav": {
+"category": "frog",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0173
+},
+"3-71964-C-4.wav": {
+"category": "frog",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.0294
+},
+"3-83527-A-4.wav": {
+"category": "frog",
+"fold": 3,
+"suspicious": false,
+"p_suspicious": 0.82
+},
+"3-94342-A-25.wav": {
+"category": "footsteps",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.8996
+},
+"3-94343-A-25.wav": {
+"category": "footsteps",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.4506
+},
+"3-94344-A-25.wav": {
+"category": "footsteps",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.15
+},
+"3-96606-A-49.wav": {
+"category": "hand_saw",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.6961
+},
+"3-96606-B-49.wav": {
+"category": "hand_saw",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.9349
+},
+"3-97909-A-49.wav": {
+"category": "hand_saw",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.9135
+},
+"3-97909-B-49.wav": {
+"category": "hand_saw",
+"fold": 3,
+"suspicious": true,
+"p_suspicious": 0.8453
+},
+"4-102844-A-49.wav": {
+"category": "hand_saw",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.9537
+},
+"4-102844-B-49.wav": {
+"category": "hand_saw",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.986
+},
+"4-102844-C-49.wav": {
+"category": "hand_saw",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.9711
+},
+"4-117627-A-25.wav": {
+"category": "footsteps",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.7853
+},
+"4-117630-A-25.wav": {
+"category": "footsteps",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.8606
+},
+"4-125070-A-19.wav": {
+"category": "thunderstorm",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0766
+},
+"4-125071-A-19.wav": {
+"category": "thunderstorm",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0045
+},
+"4-125072-A-19.wav": {
+"category": "thunderstorm",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.1285
+},
+"4-125072-B-19.wav": {
+"category": "thunderstorm",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.7255
+},
+"4-130584-A-4.wav": {
+"category": "frog",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0257
+},
+"4-130891-A-7.wav": {
+"category": "insects",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.827
+},
+"4-133895-A-7.wav": {
+"category": "insects",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.7687
+},
+"4-136381-A-9.wav": {
+"category": "crow",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.9205
+},
+"4-138344-A-9.wav": {
+"category": "crow",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0811
+},
+"4-143118-A-7.wav": {
+"category": "insects",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.2694
+},
+"4-143118-B-7.wav": {
+"category": "insects",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0322
+},
+"4-144083-A-16.wav": {
+"category": "wind",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.3577
+},
+"4-144083-B-16.wav": {
+"category": "wind",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.1075
+},
+"4-144083-C-16.wav": {
+"category": "wind",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0947
+},
+"4-144085-A-16.wav": {
+"category": "wind",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0264
+},
+"4-145081-A-9.wav": {
+"category": "crow",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.1117
+},
+"4-149294-A-41.wav": {
+"category": "chainsaw",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.8469
+},
+"4-149294-B-41.wav": {
+"category": "chainsaw",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.9623
+},
+"4-154793-A-4.wav": {
+"category": "frog",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.1362
+},
+"4-156227-A-9.wav": {
+"category": "crow",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0148
+},
+"4-156993-A-19.wav": {
+"category": "thunderstorm",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.3383
+},
+"4-157611-A-41.wav": {
+"category": "chainsaw",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.782
+},
+"4-157611-B-41.wav": {
+"category": "chainsaw",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.2382
+},
+"4-159426-A-9.wav": {
+"category": "crow",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.4795
+},
+"4-159609-A-14.wav": {
+"category": "chirping_birds",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0037
+},
+"4-159609-B-14.wav": {
+"category": "chirping_birds",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.1176
+},
+"4-160999-A-10.wav": {
+"category": "rain",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.7223
+},
+"4-161127-A-10.wav": {
+"category": "rain",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.581
+},
+"4-161519-A-19.wav": {
+"category": "thunderstorm",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0253
+},
+"4-163264-A-10.wav": {
+"category": "rain",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.1853
+},
+"4-163606-A-16.wav": {
+"category": "wind",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0216
+},
+"4-163608-B-16.wav": {
+"category": "wind",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.1733
+},
+"4-163609-A-16.wav": {
+"category": "wind",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0228
+},
+"4-163609-B-16.wav": {
+"category": "wind",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0195
+},
+"4-163697-A-13.wav": {
+"category": "crickets",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0656
+},
+"4-164206-A-10.wav": {
+"category": "rain",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.2199
+},
+"4-165813-A-19.wav": {
+"category": "thunderstorm",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0321
+},
+"4-165813-B-19.wav": {
+"category": "thunderstorm",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0157
+},
+"4-165823-A-41.wav": {
+"category": "chainsaw",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.8458
+},
+"4-165823-B-41.wav": {
+"category": "chainsaw",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.9456
+},
+"4-166661-A-10.wav": {
+"category": "rain",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.4144
+},
+"4-168155-A-15.wav": {
+"category": "water_drops",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.9011
+},
+"4-169127-A-41.wav": {
+"category": "chainsaw",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.8196
+},
+"4-169127-B-41.wav": {
+"category": "chainsaw",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.831
+},
+"4-171652-A-44.wav": {
+"category": "engine",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.0992
+},
+"4-171823-A-13.wav": {
+"category": "crickets",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0024
+},
+"4-172143-A-13.wav": {
+"category": "crickets",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0363
+},
+"4-173865-A-9.wav": {
+"category": "crow",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.2222
+},
+"4-173865-B-9.wav": {
+"category": "crow",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0007
+},
+"4-174797-A-15.wav": {
+"category": "water_drops",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.905
+},
+"4-175845-A-43.wav": {
+"category": "car_horn",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.7663
+},
+"4-175846-A-43.wav": {
+"category": "car_horn",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.9244
+},
+"4-175855-A-43.wav": {
+"category": "car_horn",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.9827
+},
+"4-175856-A-43.wav": {
+"category": "car_horn",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.8188
+},
+"4-176631-A-43.wav": {
+"category": "car_horn",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.9822
+},
+"4-176638-A-43.wav": {
+"category": "car_horn",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.9906
+},
+"4-177250-A-10.wav": {
+"category": "rain",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.1852
+},
+"4-178402-A-43.wav": {
+"category": "car_horn",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.996
+},
+"4-180380-A-10.wav": {
+"category": "rain",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.1585
+},
+"4-181286-A-10.wav": {
+"category": "rain",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.4663
+},
+"4-181362-A-13.wav": {
+"category": "crickets",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.1807
+},
+"4-182314-A-7.wav": {
+"category": "insects",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0581
+},
+"4-182314-B-7.wav": {
+"category": "insects",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0425
+},
+"4-182795-A-14.wav": {
+"category": "chirping_birds",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0008
+},
+"4-186935-A-44.wav": {
+"category": "engine",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.8214
+},
+"4-186936-A-44.wav": {
+"category": "engine",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.1726
+},
+"4-186938-A-44.wav": {
+"category": "engine",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.6287
+},
+"4-186940-A-44.wav": {
+"category": "engine",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.882
+},
+"4-186962-A-44.wav": {
+"category": "engine",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.3004
+},
+"4-187769-A-14.wav": {
+"category": "chirping_birds",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0344
+},
+"4-187769-B-14.wav": {
+"category": "chirping_birds",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0182
+},
+"4-188287-A-9.wav": {
+"category": "crow",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.4545
+},
+"4-188293-A-15.wav": {
+"category": "water_drops",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.005
+},
+"4-188293-B-15.wav": {
+"category": "water_drops",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0055
+},
+"4-191015-A-43.wav": {
+"category": "car_horn",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.859
+},
+"4-191246-A-7.wav": {
+"category": "insects",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.8468
+},
+"4-191246-B-7.wav": {
+"category": "insects",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.03
+},
+"4-194246-A-13.wav": {
+"category": "crickets",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0549
+},
+"4-194979-A-25.wav": {
+"category": "footsteps",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.5883
+},
+"4-194981-A-25.wav": {
+"category": "footsteps",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.937
+},
+"4-195451-A-44.wav": {
+"category": "engine",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.7023
+},
+"4-195707-A-13.wav": {
+"category": "crickets",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0062
+},
+"4-195805-A-13.wav": {
+"category": "crickets",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.3433
+},
+"4-197871-A-15.wav": {
+"category": "water_drops",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0801
+},
+"4-198360-A-49.wav": {
+"category": "hand_saw",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.7989
+},
+"4-198360-B-49.wav": {
+"category": "hand_saw",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.9827
+},
+"4-198360-C-49.wav": {
+"category": "hand_saw",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.9618
+},
+"4-198962-A-25.wav": {
+"category": "footsteps",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.042
+},
+"4-198962-B-25.wav": {
+"category": "footsteps",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.0194
+},
+"4-201988-A-44.wav": {
+"category": "engine",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.508
+},
+"4-202749-A-13.wav": {
+"category": "crickets",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0365
+},
+"4-212604-A-15.wav": {
+"category": "water_drops",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0181
+},
+"4-212604-B-15.wav": {
+"category": "water_drops",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.1162
+},
+"4-212604-C-15.wav": {
+"category": "water_drops",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.1304
+},
+"4-216211-A-14.wav": {
+"category": "chirping_birds",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0083
+},
+"4-218304-A-25.wav": {
+"category": "footsteps",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.2931
+},
+"4-218304-B-25.wav": {
+"category": "footsteps",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.9795
+},
+"4-223125-A-14.wav": {
+"category": "chirping_birds",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.7733
+},
+"4-223127-A-14.wav": {
+"category": "chirping_birds",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0155
+},
+"4-251645-A-49.wav": {
+"category": "hand_saw",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.5927
+},
+"4-251645-B-49.wav": {
+"category": "hand_saw",
+"fold": 4,
+"suspicious": true,
+"p_suspicious": 0.8341
+},
+"4-99193-A-4.wav": {
+"category": "frog",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0167
+},
+"4-99193-B-4.wav": {
+"category": "frog",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0056
+},
+"4-99644-A-4.wav": {
+"category": "frog",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.006
+},
+"4-99644-B-4.wav": {
+"category": "frog",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0398
+},
+"4-99644-C-4.wav": {
+"category": "frog",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0571
+},
+"4-99644-D-4.wav": {
+"category": "frog",
+"fold": 4,
+"suspicious": false,
+"p_suspicious": 0.0004
+},
+"5-117773-A-16.wav": {
+"category": "wind",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.1183
+},
+"5-156026-A-4.wav": {
+"category": "frog",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.0725
+},
+"5-156026-B-4.wav": {
+"category": "frog",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.0137
+},
+"5-156026-C-4.wav": {
+"category": "frog",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.0127
+},
+"5-156026-D-4.wav": {
+"category": "frog",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.157
+},
+"5-156999-A-19.wav": {
+"category": "thunderstorm",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.5407
+},
+"5-156999-B-19.wav": {
+"category": "thunderstorm",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.8514
+},
+"5-156999-C-19.wav": {
+"category": "thunderstorm",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.9717
+},
+"5-156999-D-19.wav": {
+"category": "thunderstorm",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.7949
+},
+"5-156999-E-19.wav": {
+"category": "thunderstorm",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.9809
+},
+"5-157204-A-16.wav": {
+"category": "wind",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.4387
+},
+"5-157204-B-16.wav": {
+"category": "wind",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.454
+},
+"5-170338-A-41.wav": {
+"category": "chainsaw",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.678
+},
+"5-170338-B-41.wav": {
+"category": "chainsaw",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.8263
+},
+"5-171653-A-41.wav": {
+"category": "chainsaw",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.9816
+},
+"5-179496-A-16.wav": {
+"category": "wind",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.0968
+},
+"5-179496-B-16.wav": {
+"category": "wind",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.2178
+},
+"5-179860-A-43.wav": {
+"category": "car_horn",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.5179
+},
+"5-179863-A-43.wav": {
+"category": "car_horn",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.8536
+},
+"5-179865-A-43.wav": {
+"category": "car_horn",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.8527
+},
+"5-179866-A-43.wav": {
+"category": "car_horn",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.1194
+},
+"5-179868-A-43.wav": {
+"category": "car_horn",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.8843
+},
+"5-180156-A-43.wav": {
+"category": "car_horn",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.9176
+},
+"5-180156-B-43.wav": {
+"category": "car_horn",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.9822
+},
+"5-180156-C-43.wav": {
+"category": "car_horn",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.8067
+},
+"5-181766-A-10.wav": {
+"category": "rain",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.0459
+},
+"5-185579-A-41.wav": {
+"category": "chainsaw",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.9878
+},
+"5-185579-B-41.wav": {
+"category": "chainsaw",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.9822
+},
+"5-187201-A-4.wav": {
+"category": "frog",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.9773
+},
+"5-187201-B-4.wav": {
+"category": "frog",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.9777
+},
+"5-188495-A-19.wav": {
+"category": "thunderstorm",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.0189
+},
+"5-188655-A-10.wav": {
+"category": "rain",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.3665
+},
+"5-189795-A-4.wav": {
+"category": "frog",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.056
+},
+"5-192191-A-19.wav": {
+"category": "thunderstorm",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.3151
+},
+"5-193339-A-10.wav": {
+"category": "rain",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.3379
+},
+"5-194892-A-10.wav": {
+"category": "rain",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.9158
+},
+"5-194932-A-7.wav": {
+"category": "insects",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.022
+},
+"5-195517-A-7.wav": {
+"category": "insects",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.118
+},
+"5-195518-A-7.wav": {
+"category": "insects",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.8316
+},
+"5-195557-A-19.wav": {
+"category": "thunderstorm",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.1734
+},
+"5-195710-A-10.wav": {
+"category": "rain",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.4196
+},
+"5-197446-A-7.wav": {
+"category": "insects",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.4772
+},
+"5-198278-A-7.wav": {
+"category": "insects",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.355
+},
+"5-198278-B-7.wav": {
+"category": "insects",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.2302
+},
+"5-198278-C-7.wav": {
+"category": "insects",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.4424
+},
+"5-198321-A-10.wav": {
+"category": "rain",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.3168
+},
+"5-202898-A-10.wav": {
+"category": "rain",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.6322
+},
+"5-203739-A-10.wav": {
+"category": "rain",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.3382
+},
+"5-204352-A-13.wav": {
+"category": "crickets",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.5142
+},
+"5-204352-B-13.wav": {
+"category": "crickets",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.7565
+},
+"5-209992-A-44.wav": {
+"category": "engine",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.3787
+},
+"5-209992-B-44.wav": {
+"category": "engine",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.8896
+},
+"5-210540-A-13.wav": {
+"category": "crickets",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.4072
+},
+"5-213836-A-9.wav": {
+"category": "crow",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.0085
+},
+"5-213836-B-9.wav": {
+"category": "crow",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.0285
+},
+"5-213836-C-9.wav": {
+"category": "crow",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.4229
+},
+"5-213836-D-9.wav": {
+"category": "crow",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.4862
+},
+"5-214869-A-9.wav": {
+"category": "crow",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.0423
+},
+"5-215172-A-13.wav": {
+"category": "crickets",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.0
+},
+"5-215179-A-13.wav": {
+"category": "crickets",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.4132
+},
+"5-216213-A-13.wav": {
+"category": "crickets",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.0002
+},
+"5-216214-A-13.wav": {
+"category": "crickets",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.0675
+},
+"5-216216-A-13.wav": {
+"category": "crickets",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.0152
+},
+"5-216370-A-41.wav": {
+"category": "chainsaw",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.3996
+},
+"5-216370-B-41.wav": {
+"category": "chainsaw",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.7709
+},
+"5-217186-A-16.wav": {
+"category": "wind",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.0359
+},
+"5-217186-B-16.wav": {
+"category": "wind",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.1113
+},
+"5-217186-C-16.wav": {
+"category": "wind",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.1132
+},
+"5-222041-A-9.wav": {
+"category": "crow",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.3889
+},
+"5-222524-A-41.wav": {
+"category": "chainsaw",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.7089
+},
+"5-232272-A-44.wav": {
+"category": "engine",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.8199
+},
+"5-233787-A-7.wav": {
+"category": "insects",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.6233
+},
+"5-234263-A-25.wav": {
+"category": "footsteps",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.9957
+},
+"5-234855-A-25.wav": {
+"category": "footsteps",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.4037
+},
+"5-235507-A-44.wav": {
+"category": "engine",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.2831
+},
+"5-237499-A-4.wav": {
+"category": "frog",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.0288
+},
+"5-240671-A-44.wav": {
+"category": "engine",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.2394
+},
+"5-241846-A-15.wav": {
+"category": "water_drops",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.0111
+},
+"5-242490-A-14.wav": {
+"category": "chirping_birds",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.001
+},
+"5-242491-A-14.wav": {
+"category": "chirping_birds",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.0035
+},
+"5-242711-A-9.wav": {
+"category": "crow",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.004
+},
+"5-243025-A-25.wav": {
+"category": "footsteps",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.3819
+},
+"5-243448-A-14.wav": {
+"category": "chirping_birds",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.0058
+},
+"5-243449-A-14.wav": {
+"category": "chirping_birds",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.0034
+},
+"5-243450-A-14.wav": {
+"category": "chirping_birds",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.001
+},
+"5-243459-A-14.wav": {
+"category": "chirping_birds",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.052
+},
+"5-243459-B-14.wav": {
+"category": "chirping_birds",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.0202
+},
+"5-243773-A-44.wav": {
+"category": "engine",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.187
+},
+"5-243773-B-44.wav": {
+"category": "engine",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.6364
+},
+"5-243783-A-44.wav": {
+"category": "engine",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.2253
+},
+"5-244310-A-25.wav": {
+"category": "footsteps",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.3872
+},
+"5-250258-A-49.wav": {
+"category": "hand_saw",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.7649
+},
+"5-253094-A-49.wav": {
+"category": "hand_saw",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.9374
+},
+"5-253094-B-49.wav": {
+"category": "hand_saw",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.8826
+},
+"5-253094-C-49.wav": {
+"category": "hand_saw",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.9148
+},
+"5-253094-D-49.wav": {
+"category": "hand_saw",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.7622
+},
+"5-253101-A-49.wav": {
+"category": "hand_saw",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.9694
+},
+"5-253101-B-49.wav": {
+"category": "hand_saw",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.9644
+},
+"5-253101-C-49.wav": {
+"category": "hand_saw",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.8076
+},
+"5-254832-A-15.wav": {
+"category": "water_drops",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.011
+},
+"5-254832-B-15.wav": {
+"category": "water_drops",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.0101
+},
+"5-257349-A-15.wav": {
+"category": "water_drops",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.0494
+},
+"5-257839-A-14.wav": {
+"category": "chirping_birds",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.6858
+},
+"5-259180-A-15.wav": {
+"category": "water_drops",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.8987
+},
+"5-261325-A-9.wav": {
+"category": "crow",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.0651
+},
+"5-261433-A-15.wav": {
+"category": "water_drops",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.1601
+},
+"5-261439-A-15.wav": {
+"category": "water_drops",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.0156
+},
+"5-262641-A-15.wav": {
+"category": "water_drops",
+"fold": 5,
+"suspicious": false,
+"p_suspicious": 0.0464
+},
+"5-263490-A-25.wav": {
+"category": "footsteps",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.1131
+},
+"5-263491-A-25.wav": {
+"category": "footsteps",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.4862
+},
+"5-263501-A-25.wav": {
+"category": "footsteps",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.5777
+},
+"5-51149-A-25.wav": {
+"category": "footsteps",
+"fold": 5,
+"suspicious": true,
+"p_suspicious": 0.7937
+}
+}
+}
