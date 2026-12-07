@@ -37,6 +37,7 @@ from ai_service.heatmap import RiskHeatmapEngine
 from ai_service.multi_camera import MultiCameraCorrelator
 from ai_service.evidence import EvidenceTimeline
 from backend.hard_negatives import HardNegativeManager
+from backend import suspicion
 from backend.database import store, utcnow
 from backend.schemas import (
     SensorInput,
@@ -44,6 +45,7 @@ from backend.schemas import (
     SettingsPayload,
     Risk,
     RangerFeedbackPayload,
+    TagSightingPayload,
 )
 from backend.security import require, identity, issue_ticket, consume_ticket, rate_key
 from backend.media import image_upload, read_upload, temporary_file
@@ -124,10 +126,30 @@ def jpeg(image, detections):
     return buffer.getvalue()
 
 
+def suspicion_fields(payload):
+    """Feed the camera's suspicion engine; never let it block an alert."""
+    try:
+        from backend.dispatch import evaluate_geofence
+
+        zone = evaluate_geofence(payload.latitude, payload.longitude, store.settings())
+        return suspicion.observe(
+            payload.camera_id,
+            payload.modality,
+            [d.model_dump() for d in payload.detections],
+            zone,
+        )
+    except Exception:
+        log.exception("suspicion_update_failed camera=%s", payload.camera_id)
+        return {}
+
+
 async def ingest(payload, image=None, event_time=None):
     alert, created, publish = await run_in_threadpool(
         store.ingest, payload, image, event_time
     )
+    annotation = await run_in_threadpool(suspicion_fields, payload)
+    if alert and annotation:
+        alert = {**alert, **annotation}
     heartbeat(
         payload.camera_id,
         "DEGRADED"
@@ -144,6 +166,7 @@ async def ingest(payload, image=None, event_time=None):
         "frontend_notified": False,
         "dispatch_status": "not_required",
         "alert": alert,
+        **annotation,
     }
     if alert and alert["threat_level"] in {"HIGH", "CRITICAL"}:
         receipt["dispatch_status"] = (
@@ -191,6 +214,7 @@ async def process_camera(camera, image):
 
 @app.get("/health")
 def health():
+    mode, reason = suspicion.compute_mode([c["id"] for c in config.CAMERAS])
     return {
         "status": "ready" if vision.ready else "degraded",
         "vision_ready": vision.ready,
@@ -200,6 +224,8 @@ def health():
         "vision_mode": config.VISION_MODE,
         "hardware_backend": vision.hardware_backend,
         "service": "backend",
+        "compute_mode": mode,
+        "compute_mode_reason": reason,
     }
 
 
@@ -664,6 +690,26 @@ def get_governor_state():
         "cpu_utilization_pct": cpu,
         "rationale": decision.rationale,
     }
+
+
+@app.get("/api/suspicion", dependencies=[read_access])
+def get_suspicion_state():
+    """Suspicion level, authorization, audio wake and compute level per camera."""
+    return suspicion.snapshots([c["id"] for c in config.CAMERAS])
+
+
+@app.get("/api/authorization", dependencies=[read_access])
+def get_authorization_roster():
+    return suspicion.registry.to_dict()
+
+
+@app.post("/api/authorization/tags", dependencies=[operate])
+def record_tag_sighting(payload: TagSightingPayload):
+    """A ranger GPS collar or BLE tag was seen in a zone (field gateway)."""
+    sighting = suspicion.registry.record_sighting(
+        payload.tag_id, payload.zone, payload.camera_id
+    )
+    return {"accepted": True, "tag_id": sighting.tag_id, "zone": sighting.zone}
 
 
 @app.get("/api/heatmap", dependencies=[read_access])
