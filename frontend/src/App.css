@@ -663,22 +663,6 @@
 .skip-link:focus {
   top: 12px;
 }
-.signout-button {
-  position: fixed;
-  right: 18px;
-  bottom: 16px;
-  z-index: 1500;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  border: 1px solid #ffffff25;
-  background: #101e16ee;
-  color: #bbd3c4;
-  border-radius: 30px;
-  padding: 8px 13px;
-  font-size: 11px;
-  box-shadow: 0 4px 18px #0003;
-}
 .sentinel-toast {
   bottom: 65px !important;
   max-width: calc(100vw - 40px);

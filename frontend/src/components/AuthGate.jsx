@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ArrowRight, ShieldCheck, LogOut, Leaf } from "lucide-react";
+import { ArrowRight, ShieldCheck, Leaf } from "lucide-react";
 import forest from "../assets/dashboard-bg.webp";
 import { API_BASE, apiFetch, setToken } from "../api/client";
 export default function AuthGate({ children }) {
@@ -45,22 +45,13 @@ export default function AuthGate({ children }) {
       setBusy(false);
     }
   }
-  if (authenticated)
-    return (
-      <>
-        <button
-          className="signout-button"
-          onClick={() => {
-            setToken("");
-            setAuthenticated(false);
-          }}
-        >
-          <LogOut size={14} />
-          Sign out
-        </button>
-        {typeof children === "function" ? children(role) : children}
-      </>
-    );
+  if (authenticated) {
+    const signOut = () => {
+      setToken("");
+      setAuthenticated(false);
+    };
+    return typeof children === "function" ? children(role, signOut) : children;
+  }
   return (
     <main className="auth-page">
       <div
