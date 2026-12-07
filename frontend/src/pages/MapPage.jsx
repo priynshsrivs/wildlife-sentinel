@@ -8,8 +8,17 @@ import {
   Marker,
   Popup,
   Circle,
+  CircleMarker,
   Rectangle,
+  Tooltip,
 } from "react-leaflet";
+import {
+  SEVERITY_COLORS,
+  absoluteTime,
+  cameraName,
+  prettyLabel,
+  severityColor,
+} from "../utils/display";
 import MapRecenter from "../components/MapRecenter";
 import { API_BASE, apiFetch } from "../api/client";
 
@@ -20,7 +29,13 @@ export default function MapPage({
   locationStatus,
   rangerHQ,
   requestLocation,
+  cameras = [],
 }) {
+  const fieldNodes = cameras.filter(
+    (camera) =>
+      Number.isFinite(camera.location?.lat) &&
+      Number.isFinite(camera.location?.lng),
+  );
   const [showHeatmap, setShowHeatmap] = useState(true);
   const [heatmapCells, setHeatmapCells] = useState([]);
 
@@ -99,6 +114,7 @@ export default function MapPage({
         className="glass-panel"
         style={{
           overflow: "hidden",
+          position: "relative",
           height: "calc(100vh - 220px)",
           minHeight: 550,
           padding: 4,
@@ -118,10 +134,10 @@ export default function MapPage({
           }}
         >
           <TileLayer
-            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-            attribution="&copy; OpenStreetMap contributors"
+            url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
+            subdomains="abcd"
             maxZoom={19}
-            detectRetina={true}
           />
 
           <MapRecenter position={[location.lat, location.lng]} />
@@ -206,6 +222,25 @@ export default function MapPage({
               );
             })}
 
+          {/* Sensor nodes, drawn under the incident markers */}
+          {fieldNodes.map((camera) => (
+            <CircleMarker
+              key={`node-${camera.id}`}
+              center={[camera.location.lat, camera.location.lng]}
+              radius={6}
+              pathOptions={{
+                color: camera.status === "ONLINE" ? "#4ade80" : "#94a3b8",
+                weight: 2,
+                fillColor: "#0b130f",
+                fillOpacity: 1,
+              }}
+            >
+              <Tooltip direction="top" offset={[0, -6]} permanent>
+                {camera.name || camera.id}
+              </Tooltip>
+            </CircleMarker>
+          ))}
+
           {/* Alert markers */}
           {alerts.map((alert) => {
             const lat = alert.location?.lat ?? alert.latitude;
@@ -218,29 +253,61 @@ export default function MapPage({
             )
               return null;
 
-            const critical = alert.threat_level === "CRITICAL";
+            const color = alert.resolved
+              ? "#94a3b8"
+              : severityColor(alert.threat_level);
 
             return (
-              <Marker key={`map-${alert.id}`} position={[lat, lng]}>
+              <CircleMarker
+                key={`map-${alert.id}`}
+                center={[lat, lng]}
+                radius={alert.threat_level === "CRITICAL" ? 9 : 7}
+                pathOptions={{
+                  color: "#0b130f",
+                  weight: 2,
+                  fillColor: color,
+                  fillOpacity: alert.resolved ? 0.45 : 0.95,
+                }}
+              >
                 <Popup>
-                  <strong>{alert.camera_id || "Unknown Node"}</strong>
+                  <strong>{cameraName(alert.camera_id, cameras)}</strong>
                   <br />
-                  <span
-                    style={{
-                      color: critical ? "#ef4444" : "#f59e0b",
-                      fontWeight: 800,
-                    }}
-                  >
-                    {alert.threat_level || "MONITORED"}
+                  <span style={{ color, fontWeight: 800 }}>
+                    {alert.resolved
+                      ? "RESOLVED"
+                      : alert.threat_level || "MONITORED"}
                   </span>
+                  {" · "}
+                  {(alert.detections || [])
+                    .map((d) => prettyLabel(d.label))
+                    .join(", ")}
                   <br />
-                  {alert.timestamp &&
-                    new Date(alert.timestamp).toLocaleString()}
+                  {absoluteTime(alert.timestamp)}
                 </Popup>
-              </Marker>
+              </CircleMarker>
             );
           })}
         </MapContainer>
+        <div className="map-legend" aria-label="Map legend">
+          {["CRITICAL", "HIGH", "MEDIUM", "MONITORED"].map((level) => (
+            <span key={level}>
+              <i style={{ background: SEVERITY_COLORS[level] }} />
+              {level.charAt(0) + level.slice(1).toLowerCase()}
+            </span>
+          ))}
+          <span>
+            <i style={{ background: "#94a3b8" }} />
+            Resolved
+          </span>
+          <span>
+            <i className="legend-ring" />
+            Sensor node
+          </span>
+          <span>
+            <i className="legend-zone" />
+            Core geofence
+          </span>
+        </div>
       </div>
     </div>
   );

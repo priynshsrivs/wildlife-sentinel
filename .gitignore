@@ -19,3 +19,4 @@ data/
 models/
 *.log
 data-audit.json
+bench_data/

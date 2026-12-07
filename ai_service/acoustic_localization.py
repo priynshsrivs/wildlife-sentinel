@@ -5,6 +5,12 @@ Provides software abstraction and mathematical solvers for:
 2. Multi-sensor cross-camera triangulation: Multilateration solving event coordinates (x, y)
    from acoustic arrival times across distributed camera nodes.
 Does not claim single-mic localization; provides physically grounded multi-channel architecture.
+
+Status: simulation only. Multilateration needs at least three nodes whose
+clocks are synchronized to well under a millisecond (GPS-disciplined), which
+the current hardware does not provide, and it has not been tested on field
+recordings. ``evaluation/localization_check.py`` measures the solver on
+synthetic arrivals; keep it out of headline claims until field data exists.
 """
 
 from dataclasses import dataclass
@@ -87,34 +93,33 @@ class AcousticTriangulationSolver:
         x0, y0 = coords[ref_idx]
         t0 = t_arr[ref_idx]
 
-        # Optimization objective: minimize squared residuals of theoretical vs observed TDOA
-        def cost_func(point):
-            px, py = point
-            r0 = np.hypot(px - x0, py - y0)
-            res = 0.0
-            for i in range(len(coords)):
-                if i == ref_idx:
-                    continue
-                ri = np.hypot(px - coords[i][0], py - coords[i][1])
-                expected_delta_t = (ri - r0) / SPEED_OF_SOUND_MPS
-                actual_delta_t = t_arr[i] - t0
-                res += (expected_delta_t - actual_delta_t) ** 2
-            return res
+        # TDOA residuals in metres: (|p - n_i| - |p - n_ref|) - c (t_i - t_ref).
+        others = [i for i in range(len(coords)) if i != ref_idx]
+        measured = SPEED_OF_SOUND_MPS * (t_arr[others] - t0)
 
-        # Grid search initialization around the centroid of nodes
+        def residuals(point):
+            r0 = np.hypot(point[0] - x0, point[1] - y0)
+            ri = np.hypot(point[0] - coords[others, 0], point[1] - coords[others, 1])
+            return (ri - r0) - measured
+
+        # Multi-start nonlinear least squares. The TDOA surface has local
+        # minima behind each node, so start from the centroid, every node and
+        # a ring around the array, and keep the best solution.
+        from scipy.optimize import least_squares
+
         centroid = np.mean(coords, axis=0)
-        best_point = centroid
-        min_cost = cost_func(centroid)
-
-        # Multi-scale grid search
-        for step in [200.0, 50.0, 10.0, 2.0]:
-            for dx in np.linspace(-3 * step, 3 * step, 7):
-                for dy in np.linspace(-3 * step, 3 * step, 7):
-                    candidate = best_point + np.array([dx, dy])
-                    c = cost_func(candidate)
-                    if c < min_cost:
-                        min_cost = c
-                        best_point = candidate
+        span = max(100.0, float(np.max(np.linalg.norm(coords - centroid, axis=1))))
+        starts = [centroid, *coords]
+        for radius in (span, 3 * span):
+            for angle in np.linspace(0, 2 * np.pi, 8, endpoint=False):
+                starts.append(centroid + radius * np.array([np.cos(angle), np.sin(angle)]))
+        best_point, best_cost = centroid, float("inf")
+        for start in starts:
+            fit = least_squares(residuals, start, method="lm")
+            if fit.cost < best_cost:
+                best_point, best_cost = fit.x, float(fit.cost)
+        # Mean squared residual in seconds^2, the quantity the old solver used.
+        min_cost = 2 * best_cost / max(1, len(others)) / SPEED_OF_SOUND_MPS**2
 
         est_x, est_y = best_point
         est_lat = ref_lat + (est_y / meters_per_deg_lat)

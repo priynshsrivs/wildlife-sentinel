@@ -156,6 +156,29 @@ Measured on Intel/AMD x86_64 CPU (PyTorch 2.14 / Ultralytics 8.4):
 - **Static Filter Savings**: Pre-YOLO motion filter skips neural inference on static scenes, saving **~33.3ms per frame** (95% idle compute savings).
 - **Decoupled Capture Buffer**: Latest-frame-wins circular ring buffer prevents camera lag and video stalling.
 
+### Suspicion-Adaptive Compute Policy
+
+The node spends compute in proportion to suspicion: it skips or scans with
+YOLO11n at 320 px while the forest is quiet, watches at 640 px when audio or
+evidence rises, and escalates to YOLO11s only when there is a visual candidate
+to verify. Audio events wake the camera, visual evidence lowers the audio
+threshold, and evidence from tagged rangers on shift or permit holders is
+discounted, so the output is a suspicion level for human review rather than a
+guilt label. Details and equations: `docs/suspicion-adaptive-policy.md`.
+
+Benchmark on public ENA24 camera-trap frames and ESC-50 audio (5 seeds,
+31.7 h of episodes; method and limitations in `evaluation/README.md`):
+
+| Policy | Event recall | False alerts / h | Vision GFLOPs / h |
+| :--- | :--- | :--- | :--- |
+| Always YOLO11n, vision only | 0.647 | 3.42 | 48,046 |
+| Existing rule governor, vision only | 0.647 | 3.42 | 200,589 |
+| Always YOLO11n, audio + vision | 0.902 | 5.64 | 48,046 |
+| **Suspicion-adaptive (full)** | **0.902** | **4.68** | **26,467** |
+| Suspicion-adaptive without authorization | 0.902 | 9.30 | 30,929 |
+
+Reproduce with `python -m evaluation.benchmark`.
+
 ---
 
 ## 4. Threat Levels & Policy
