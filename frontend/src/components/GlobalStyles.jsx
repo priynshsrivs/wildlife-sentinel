@@ -15,6 +15,7 @@ box-sizing: border-box;
 
   body {
     font-family:
+      "Inter Variable",
       Inter,
       ui-sans-serif,
       system-ui,
