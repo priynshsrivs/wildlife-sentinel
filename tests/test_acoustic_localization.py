@@ -40,3 +40,10 @@ def test_multi_sensor_triangulation():
     assert result.method == "TDOA_HYPERBOLIC_MULTILATERATION"
     assert len(result.participating_nodes) == 3
 
+
+
+def test_multilateration_accuracy_on_synthetic_arrivals():
+    from evaluation.localization_check import run
+
+    result = run(trials=40, clock_sigma_s=0.001)
+    assert result["mean_error_m"] < 5.0

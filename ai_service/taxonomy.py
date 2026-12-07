@@ -16,7 +16,13 @@ COCO_THREAT_CLASSES = {
     "boat",
 }
 
-# Custom anti-poaching target classes (supported via custom fine-tuned models)
+# Custom anti-poaching target classes.
+# NOT TRAINED: no model in this repository can emit these labels. The COCO
+# weights (YOLO11n/s, YOLOv8x) know none of them, and no fine-tuned weights or
+# labelled dataset exist yet (see dataset/README.md). They are placeholders for
+# a future fine-tuned detector. Do not report weapon, snare or chainsaw
+# *visual* detection results. Chainsaw and gunshot evidence today comes from
+# the audio branch only.
 CUSTOM_THREAT_CLASSES = {
     "firearm",
     "rifle",
@@ -27,6 +33,7 @@ CUSTOM_THREAT_CLASSES = {
     "suspicious_container",
 }
 
+UNTRAINED_CLASSES = frozenset(CUSTOM_THREAT_CLASSES)
 ALL_THREAT_CLASSES = COCO_THREAT_CLASSES | CUSTOM_THREAT_CLASSES
 
 # Pretrained COCO wildlife / animal classes

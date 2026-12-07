@@ -261,3 +261,40 @@ def test_camera_status_not_config_count(client, auth):
         c["status"] == "UNKNOWN"
         for c in client.get("/api/cameras", headers=auth).json()
     )
+
+
+def test_suspicion_and_authorization_endpoints(client, auth):
+    from backend import suspicion
+
+    suspicion.reset()
+    viewer = {"Authorization": "Bearer test-viewer"}
+    roster = client.get("/api/authorization", headers=viewer).json()
+    assert {"rangers", "permits", "tag_ttl_seconds"} <= roster.keys()
+    assert client.post(
+        "/api/authorization/tags", headers=viewer, json={"tag_id": "T1", "zone": "CORE"}
+    ).status_code == 403
+    assert client.post(
+        "/api/authorization/tags", headers=auth, json={"tag_id": "bad id!", "zone": "CORE"}
+    ).status_code == 422
+    assert client.post(
+        "/api/authorization/tags", headers=auth, json={"tag_id": "TAG-A1", "zone": "CORE"}
+    ).json()["accepted"]
+
+    receipt = client.post(
+        "/api/edge/telemetry", headers=auth, json=event().model_dump(mode="json")
+    ).json()
+    assert receipt["suspicion_level"] in {"LOW", "MEDIUM", "HIGH", "CRITICAL"}
+    assert 0 <= receipt["suspicion_score"] <= 1
+    assert receipt["authorization_status"] in {
+        "NO_HUMANS", "AUTHORIZED", "PARTIAL", "UNAUTHORIZED"
+    }
+    assert receipt["alert"]["suspicion_level"] == receipt["suspicion_level"]
+
+    cams = client.get("/api/suspicion", headers=viewer).json()
+    cam = next(c for c in cams if c["sensor_id"] == "COMPUTER_1")
+    assert cam["policy"]["level"] in {"SKIP", "SCAN", "WATCH", "ESCALATE"}
+    assert cam["audio_wake"]["awake"] is False
+    health = client.get("/health").json()
+    assert health["compute_mode"] in {"SKIP", "SCAN", "WATCH", "ESCALATE"}
+    assert health["compute_mode_reason"]
+    suspicion.reset()

@@ -1,0 +1,23 @@
+[
+ {
+  "trials": 300,
+  "clock_sigma_ms": 0.1,
+  "mean_error_m": 0.46,
+  "median_error_m": 0.47,
+  "p90_error_m": 0.69
+ },
+ {
+  "trials": 300,
+  "clock_sigma_ms": 1.0,
+  "mean_error_m": 1.28,
+  "median_error_m": 0.89,
+  "p90_error_m": 2.75
+ },
+ {
+  "trials": 300,
+  "clock_sigma_ms": 5.0,
+  "mean_error_m": 5.88,
+  "median_error_m": 3.38,
+  "p90_error_m": 13.97
+ }
+]
