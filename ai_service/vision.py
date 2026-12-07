@@ -1,7 +1,7 @@
 """Cascaded Edge AI Vision Classifier with Adaptive Escalation and Context.
 
-Stage 1: Nano model (YOLO11n, ~44ms on edge CPU) runs as default.
-Stage 2: Escalation model (YOLO11s) invoked only on ambiguous or high-threat visual cues.
+Live streams use a nano model with adaptive escalation. Uploads use the stronger
+available model directly, avoiding both nano blind spots and duplicate inference.
 Integrates motion filtering, multi-target tracking, temporal confirmation, and diurnal/ROI context.
 """
 
@@ -85,6 +85,7 @@ class CascadedVisionEngine:
                 self.hardware_backend = "Apple MPS"
             else:
                 self.hardware_backend = "CPU"
+                torch.set_num_threads(config.INFERENCE_CPU_THREADS)
 
             # Stage 1: Nano Model
             nano_path = (
@@ -117,6 +118,14 @@ class CascadedVisionEngine:
             self.nano_model(dummy, verbose=False)
             if self.escalation_model is not None:
                 self.escalation_model(dummy, verbose=False)
+                if config.VISION_DETAIL_INPUT_SIZE != config.INPUT_SIZE:
+                    detail_dummy = np.zeros(
+                        (config.VISION_DETAIL_INPUT_SIZE, config.VISION_DETAIL_INPUT_SIZE, 3),
+                        dtype=np.uint8,
+                    )
+                    self.escalation_model(
+                        detail_dummy, imgsz=config.VISION_DETAIL_INPUT_SIZE, verbose=False
+                    )
 
             self.ready = True
             log.info(
@@ -144,6 +153,58 @@ class CascadedVisionEngine:
         with self.processing_lock:
             return self._predict(*args, **kwargs)
 
+    def _detect(self, model, image, threshold, target_classes, input_size=None):
+        with self.lock:
+            result = model(
+                image, conf=threshold, imgsz=input_size or config.INPUT_SIZE, verbose=False
+            )[0]
+        detections = []
+        for box in result.boxes:
+            label = model.names[int(box.cls[0].item())]
+            confidence = float(box.conf[0].item())
+            if label in target_classes and confidence >= threshold:
+                detections.append({
+                    "label": label,
+                    "confidence": confidence,
+                    "bbox": [float(v) for v in box.xyxy[0].tolist()],
+                    "kind": "species" if label in WILDLIFE_CLASSES else "object",
+                })
+        return detections
+
+    def _detect_with_detail(self, model, image, threshold, target_classes, input_size):
+        base = self._detect(model, image, threshold, target_classes,
+                            input_size=config.INPUT_SIZE)
+        if input_size <= config.INPUT_SIZE:
+            return base
+        detailed = self._detect(model, image, threshold, target_classes,
+                                input_size=input_size)
+        # A closer view can miss a target that the full-view detector recognized.
+        # Keep independent detections from both scales, without duplicate boxes.
+        return self._merge_detections(base, detailed)
+
+    @staticmethod
+    def _merge_detections(first, second, iou_threshold=0.6):
+        """Preserve independent targets while suppressing same-class duplicates."""
+        kept = []
+        for detection in sorted(first + second, key=lambda d: -d["confidence"]):
+            a = detection["bbox"]
+            duplicate = False
+            for previous in kept:
+                if previous["label"] != detection["label"]:
+                    continue
+                b = previous["bbox"]
+                intersection = max(0, min(a[2], b[2]) - max(a[0], b[0])) * max(
+                    0, min(a[3], b[3]) - max(a[1], b[1])
+                )
+                union = ((a[2]-a[0])*(a[3]-a[1]) +
+                         (b[2]-b[0])*(b[3]-b[1]) - intersection)
+                if union > 0 and intersection / union >= iou_threshold:
+                    duplicate = True
+                    break
+            if not duplicate:
+                kept.append(detection)
+        return kept
+
     def _predict(
         self,
         image: Image.Image | np.ndarray,
@@ -154,6 +215,7 @@ class CascadedVisionEngine:
         skip_motion_check: bool = False,
         force_escalation: bool = False,
         timestamp: float | None = None,
+        high_detail: bool | None = None,
     ) -> dict:
         """Run cascaded anti-poaching inference on an input frame."""
         if not self.ready or self.nano_model is None:
@@ -164,6 +226,10 @@ class CascadedVisionEngine:
             if threshold is not None
             else config.DEFAULT_SETTINGS["confidence_threshold"]
         )
+        # Independent image uploads favour small-object recall. Video callers
+        # explicitly opt out so every sampled frame does not pay this CPU cost.
+        detail = skip_motion_check if high_detail is None else high_detail
+        input_size = config.VISION_DETAIL_INPUT_SIZE if detail else config.INPUT_SIZE
         now = time.monotonic() if timestamp is None else timestamp
         timings = {}
         if camera_id not in self.camera_states:
@@ -216,92 +282,58 @@ class CascadedVisionEngine:
         else:
             timings["motion_ms"] = 0.0
 
-        # Step 3: Stage 1 Nano Model Inference
+        # Uploads need one strong pass even when the nano model would see nothing.
         t0 = time.perf_counter()
         target_classes = get_active_classes(config.VISION_MODE)
-        with self.lock:
-            nano_res = self.nano_model(
-                processed_image,
-                conf=config.NANO_CONFIDENCE_LOW,
-                imgsz=config.INPUT_SIZE,
-                verbose=False,
-            )[0]
-        timings["nano_ms"] = round((time.perf_counter() - t0) * 1000, 2)
-
-        raw_detections = []
-        for box in nano_res.boxes:
-            cls_idx = int(box.cls[0].item())
-            label = self.nano_model.names[cls_idx]
-            conf = float(box.conf[0].item())
-            if label not in target_classes:
-                continue
-            raw_detections.append(
-                {
-                    "label": label,
-                    "confidence": conf,
-                    "bbox": [float(v) for v in box.xyxy[0].tolist()],
-                    "kind": "species" if label in WILDLIFE_CLASSES else "object",
-                }
-            )
-
-        # Step 4: Adaptive Escalation Decider
-        # Evaluate whether Stage 2 (small/medium) model is needed
-        t0 = time.perf_counter()
         escalated = False
         active_model_version = self.nano_version
         stage_name = "STAGE_1_NANO"
-
         last_esc = self.last_escalation_time.get(camera_id, 0.0)
         cooldown_ok = (now - last_esc) >= config.ESCALATION_COOLDOWN_SECONDS
-
-        should_escalate = force_escalation
-        if not should_escalate and self.escalation_model is not None and cooldown_ok:
-            for det in raw_detections:
-                c = det["confidence"]
-                # Ambiguous detection or uncertain threat cue warrants escalation
-                if (
-                    config.NANO_CONFIDENCE_LOW <= c < config.NANO_CONFIDENCE_HIGH
-                    and det["kind"] == "object"
-                ):
-                    should_escalate = True
-                    break
-
-        if should_escalate and self.escalation_model is not None:
-            with self.lock:
-                esc_res = self.escalation_model(
-                    processed_image,
-                    conf=conf_threshold,
-                    imgsz=config.INPUT_SIZE,
-                    verbose=False,
-                )[0]
+        direct = self.escalation_model is not None and (
+            force_escalation
+            or (skip_motion_check and config.VISION_ACCURATE_UPLOADS)
+            or (camera_id in self.last_escalation_time and not cooldown_ok
+                and tracker.get_active_tracks())
+        )
+        if direct:
+            raw_detections = self._detect_with_detail(
+                self.escalation_model, processed_image, conf_threshold, target_classes,
+                input_size=input_size,
+            )
+            timings["nano_ms"] = 0.0
             timings["escalation_ms"] = round((time.perf_counter() - t0) * 1000, 2)
             escalated = True
             active_model_version = self.escalation_version
-            stage_name = "STAGE_2_ESCALATION"
-            self.last_escalation_time[camera_id] = now
-
-            # Replace raw detections with higher-capacity Stage 2 detections
-            raw_detections = []
-            for box in esc_res.boxes:
-                cls_idx = int(box.cls[0].item())
-                label = self.escalation_model.names[cls_idx]
-                conf = float(box.conf[0].item())
-                if label not in target_classes or conf < conf_threshold:
-                    continue
-                raw_detections.append(
-                    {
-                        "label": label,
-                        "confidence": conf,
-                        "bbox": [float(v) for v in box.xyxy[0].tolist()],
-                        "kind": "species" if label in WILDLIFE_CLASSES else "object",
-                    }
-                )
+            stage_name = "STAGE_2_DIRECT"
+            # Do not extend the live-stream cooldown forever on every direct pass.
+            if cooldown_ok or skip_motion_check or force_escalation:
+                self.last_escalation_time[camera_id] = now
         else:
+            raw = self._detect_with_detail(
+                self.nano_model, processed_image,
+                min(conf_threshold, config.NANO_CONFIDENCE_LOW), target_classes,
+                input_size=input_size,
+            )
+            timings["nano_ms"] = round((time.perf_counter() - t0) * 1000, 2)
             timings["escalation_ms"] = 0.0
-            # Filter nano detections by final confidence threshold
-            raw_detections = [
-                d for d in raw_detections if d["confidence"] >= conf_threshold
-            ]
+            raw_detections = [d for d in raw if d["confidence"] >= conf_threshold]
+            uncertain = not raw_detections or any(
+                d["confidence"] < config.NANO_CONFIDENCE_HIGH and d["kind"] == "object"
+                for d in raw
+            )
+            if self.escalation_model is not None and cooldown_ok and uncertain:
+                t0 = time.perf_counter()
+                stronger = self._detect_with_detail(
+                    self.escalation_model, processed_image, conf_threshold, target_classes,
+                    input_size=input_size,
+                )
+                raw_detections = self._merge_detections(raw_detections, stronger)
+                timings["escalation_ms"] = round((time.perf_counter() - t0) * 1000, 2)
+                escalated = True
+                active_model_version = f"{self.nano_version}+{self.escalation_version}"
+                stage_name = "STAGE_2_ESCALATION"
+                self.last_escalation_time[camera_id] = now
 
         # Step 5: Object Tracking
         t0 = time.perf_counter()
@@ -355,6 +387,9 @@ class CascadedVisionEngine:
             "time_of_day": tod,
             "low_light_enhanced": low_light_enhanced,
             "hardware_backend": self.hardware_backend,
+            "inference_input_size": input_size,
+            "inference_scales": ([config.INPUT_SIZE, input_size]
+                                 if input_size > config.INPUT_SIZE else [config.INPUT_SIZE]),
             "timings": timings,
         }
 
