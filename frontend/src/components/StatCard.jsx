@@ -9,6 +9,7 @@ export default function StatCard({
   color = COLORS.green,
   danger = false,
   suffix,
+  caption,
 }) {
   return (
     <motion.div
@@ -25,7 +26,8 @@ export default function StatCard({
         <span>{suffix}</span>
       </div>
       <div className="stat-caption">
-        {danger ? "Review recorded incidents" : "Reported by reserve telemetry"}
+        {caption ||
+          (danger ? "Review recorded incidents" : "Reported by reserve telemetry")}
       </div>
     </motion.div>
   );
