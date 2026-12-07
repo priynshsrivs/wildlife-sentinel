@@ -55,3 +55,14 @@ Additional headless Edge checks used simulated API responses at desktop (1440 px
 These checks validate the UI and request contracts. A live camera, microphone, model server, ESP32 buzzer and Discord delivery were not available for an end-to-end field test. Verify those against your running services using the existing project setup.
 
 The subsequent [reliability/security audit](audit-fixes.md) adds real-backend browser integration tests and fixes feedback, evidence, permissions, session cleanup, camera buffering and proxy validation. Its verification notes supersede the initial four-test and simulated-API coverage above.
+
+## Presentation refresh (December 2026)
+
+- Nodes are shown by name (North Outpost) with the node id beneath, on every page.
+- Incident dialog shows evidence, suspicion, authorization, modality and per-detection confidence.
+- Dashboard "Adaptive surveillance" panel reads `GET /api/suspicion` (suspicion, authorization, audio wake, compute policy per node). Without that endpoint it shows an explanatory empty state.
+- Compute mode (`compute_mode`, `compute_mode_reason` from `GET /health`) appears in the header and sidebar; "Not reported" on older backends.
+- Alerts show `suspicion_level`/`suspicion_score`/`authorization_status` only when the backend reports them; the dialog labels a level derived from the threat level as "derived".
+- Analytics uses ranked bars with counts instead of a donut; camera network shows FPS, latency, activity and dropped frames; map uses dark tiles, severity-coloured markers and a legend.
+- Inter is bundled (`@fontsource-variable/inter`) so the UI looks the same offline.
+- `npm run screenshots` renders every page against a mocked API (no backend needed). Set `CHROMIUM_PATH` if Playwright's own browser is not installed, and `LEGACY=1` to check the fallbacks.

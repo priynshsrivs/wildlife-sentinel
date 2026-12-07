@@ -3,13 +3,14 @@ export const DEFAULT_LOCATION = {
   lng: 79.1559,
 };
 
+// Categorical order validated for CVD separation on the dark chart surface.
 export const PIE_COLORS = [
-  "#4ade80",
-  "#2dd4bf",
-  "#38bdf8",
-  "#818cf8",
-  "#f472b6",
-  "#fbbf24",
+  "#338ced",
+  "#e76624",
+  "#00a888",
+  "#d28e05",
+  "#e24d8b",
+  "#0aac23",
 ];
 
 export const COLORS = {
