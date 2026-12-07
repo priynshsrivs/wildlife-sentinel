@@ -531,6 +531,7 @@ WEBCAM AI CAPTURE
       formData.append("image", blob, "webcam_frame.jpg");
 
       formData.append("camera_id", "LAPTOP_WEBCAM_EDGE");
+      formData.append("high_detail", "false");
 
       formData.append("latitude", location.lat);
 
@@ -595,6 +596,7 @@ FILE INGESTION
     const formData = new FormData();
 
     formData.append(type, file);
+    if (type === "image") formData.append("high_detail", "true");
 
     const cameraId =
       type === "video"

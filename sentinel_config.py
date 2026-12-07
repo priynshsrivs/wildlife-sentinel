@@ -35,6 +35,11 @@ TEMPORAL_CONFIRMATION_WINDOW_SECONDS = float(
     os.getenv("TEMPORAL_CONFIRMATION_WINDOW_SECONDS", "5.0")
 )
 INPUT_SIZE = int(os.getenv("INPUT_SIZE", "640"))
+VISION_DETAIL_INPUT_SIZE = max(
+    INPUT_SIZE, min(1536, int(os.getenv("VISION_DETAIL_INPUT_SIZE", "1280")))
+)
+VISION_ACCURATE_UPLOADS = os.getenv("VISION_ACCURATE_UPLOADS", "true").lower() == "true"
+INFERENCE_CPU_THREADS = max(1, min(16, int(os.getenv("INFERENCE_CPU_THREADS", "4"))))
 LOW_LIGHT_ENHANCEMENT = os.getenv("LOW_LIGHT_ENHANCEMENT", "true").lower() == "true"
 DEBUG_TIMING = os.getenv("DEBUG_TIMING", "false").lower() == "true"
 CAMERA_ROIS = json.loads(os.getenv("CAMERA_ROIS_JSON", "{}"))

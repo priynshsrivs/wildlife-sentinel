@@ -1,0 +1,65 @@
+{
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.5",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "logical_cpus": 16
+  },
+  "queue": {
+    "attempts": 2000,
+    "unique": 1000,
+    "recovered": 1000,
+    "payload_equality": true,
+    "concurrency": 8,
+    "elapsed_s": 7.594728099997155,
+    "journal_mode": "delete",
+    "scope": "asynchronous callers, thread-offloaded synchronous SQLite writes; clean object reopen only"
+  },
+  "streams": {
+    "observations": 200,
+    "paired_events": 100,
+    "outcomes": {
+      "CRITICAL": 50,
+      "LOW": 50
+    },
+    "scope": "synthetic risk records, not media inference or false-positive estimation"
+  },
+  "api": [
+    {
+      "concurrency": 1,
+      "http_200": 200,
+      "n": 200,
+      "mean_ms": 8.170082997821737,
+      "p50_ms": 7.913149980595335,
+      "p95_ms": 10.39915002183988,
+      "max_ms": 15.269899973645806
+    },
+    {
+      "concurrency": 8,
+      "http_200": 200,
+      "n": 200,
+      "mean_ms": 72.61279300117167,
+      "p50_ms": 49.20239999773912,
+      "p95_ms": 202.3143149883253,
+      "max_ms": 556.8445000099018
+    }
+  ],
+  "websocket": {
+    "n": 30,
+    "mean_ms": 7.697006668119381,
+    "p50_ms": 7.642249984201044,
+    "p95_ms": 9.167394976248033,
+    "max_ms": 10.310099984053522,
+    "acknowledged": 30,
+    "scope": "in-process TestClient receive; excludes browser rendering, TCP and real inference"
+  },
+  "limitations": [
+    "one local run",
+    "rate limiter disabled",
+    "ASGI in process; no network",
+    "synthetic telemetry bypasses inference",
+    "no React paint timing",
+    "no crash/power-loss/elapsed-blackout test",
+    "production files untouched"
+  ]
+}

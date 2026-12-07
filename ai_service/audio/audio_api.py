@@ -58,6 +58,9 @@ def health_check():
         "status": "ready" if classifier.model is not None else "degraded",
         "audio_ready": classifier.model is not None,
         "audio_model_version": classifier.version,
+        "environment_classifier_ready": (
+            classifier.model is not None and classifier.environment_head is not None
+        ),
     }
 
 

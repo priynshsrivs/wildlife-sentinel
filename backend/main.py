@@ -265,6 +265,7 @@ async def detect_feed(
     longitude: float = Form(79.1559),
     persist: bool = Form(True),
     force_escalation: bool = Form(False),
+    high_detail: bool = Form(True),
 ):
     node = sensor(camera_id, latitude, longitude)
     async with inference_slots:
@@ -281,6 +282,7 @@ async def detect_feed(
             geofence_status=geofence_status,
             skip_motion_check=True,
             force_escalation=force_escalation,
+            high_detail=high_detail,
         )
         payload = Telemetry(
             **node.model_dump(),
@@ -350,6 +352,7 @@ def process_video(
                         camera_id=camera_id,
                         geofence_status=geofence_status,
                         skip_motion_check=True,
+                        high_detail=False,
                     )
                     results.append(
                         (

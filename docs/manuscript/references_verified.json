@@ -1,0 +1,5296 @@
+[
+  {
+    "title": "An IoT System Using Deep Learning to Classify Camera Trap Images on the Edge",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-1048-5633",
+        "authenticated-orcid": false,
+        "given": "Imran",
+        "family": "Zualkernan",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Computer Science and Engineering Department, American University of Sharjah, Sharjah 26666, United Arab Emirates"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-8143-6417",
+        "authenticated-orcid": false,
+        "given": "Salam",
+        "family": "Dhou",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Computer Science and Engineering Department, American University of Sharjah, Sharjah 26666, United Arab Emirates"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Jacky",
+        "family": "Judas",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Conservation Unit, Emirates Nature\u2014WWF, Dubai 454891, United Arab Emirates"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-1270-3005",
+        "authenticated-orcid": false,
+        "given": "Ali Reza",
+        "family": "Sajun",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Computer Science and Engineering Department, American University of Sharjah, Sharjah 26666, United Arab Emirates"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Brylle Ryan",
+        "family": "Gomez",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Computer Science and Engineering Department, American University of Sharjah, Sharjah 26666, United Arab Emirates"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Lana Alhaj",
+        "family": "Hussain",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Computer Science and Engineering Department, American University of Sharjah, Sharjah 26666, United Arab Emirates"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "Computers",
+    "volume": "11",
+    "issue": "1",
+    "pages": "13",
+    "article": "",
+    "doi": "10.3390/computers11010013",
+    "type": "journal-article",
+    "theme": "vision",
+    "source": "https://api.crossref.org/works/10.3390/computers11010013"
+  },
+  {
+    "title": "Being confident in confidence scores: calibration in deep learning models for camera trap image sequences",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-3833-8093",
+        "authenticated-orcid": false,
+        "given": "Gaspard",
+        "family": "Dussert",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Universit\u00e9 Lyon 1, CNRS, UMR 5558, Laboratoire de Biom\u00e9trie et Biologie Evolutive  Villeurbanne France"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-0505-6620",
+        "authenticated-orcid": false,
+        "given": "Simon",
+        "family": "Chamaill\u00e9\u2010Jammes",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "CEFE, Universit\u00e9 de Montpellier, CNRS, EPHE, IRD  Montpellier France"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-0153-1105",
+        "authenticated-orcid": false,
+        "given": "St\u00e9phane",
+        "family": "Dray",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Universit\u00e9 Lyon 1, CNRS, UMR 5558, Laboratoire de Biom\u00e9trie et Biologie Evolutive  Villeurbanne France"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-7584-0088",
+        "authenticated-orcid": false,
+        "given": "Vincent",
+        "family": "Miele",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Universit\u00e9 Lyon 1, CNRS, UMR 5558, Laboratoire de Biom\u00e9trie et Biologie Evolutive  Villeurbanne France"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2025,
+    "venue": "Remote Sensing in Ecology and Conservation",
+    "volume": "11",
+    "issue": "1",
+    "pages": "88-99",
+    "article": "",
+    "doi": "10.1002/rse2.412",
+    "type": "journal-article",
+    "theme": "vision",
+    "source": "https://api.crossref.org/works/10.1002/rse2.412"
+  },
+  {
+    "title": "Automated visitor and wildlife monitoring with camera traps and machine learning",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-9535-0171",
+        "authenticated-orcid": false,
+        "given": "Veronika",
+        "family": "Mitterwallner",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Sport Ecology, Bayreuth Center of Ecology and Environmental Research (BayCEER) and Bayreuth Center of Sport Science (BaySpo) University of Bayreuth  Bayreuth Germany"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Anne",
+        "family": "Peters",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of National Park Monitoring and Animal Management Bavarian Forest National Park  Grafenau Germany"
+          },
+          {
+            "name": "Chair of Wildlife Ecology and Management, Faculty of Environment and Natural Resources University of Freiburg  Tennenbacher Stra\u00dfe 4 79106 Freiburg Germany"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Hendrik",
+        "family": "Edelhoff",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Research Unit Wildlife Biology and Management Bavarian State Institute for Forestry  Hans\u2010Carl von Carlowitz Platz 1 85354 Freising Germany"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Gregor",
+        "family": "Mathes",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Paleontological Institute and Museum University of Zurich  Zurich Switzerland"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Hien",
+        "family": "Nguyen",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Research Unit Wildlife Biology and Management Bavarian State Institute for Forestry  Hans\u2010Carl von Carlowitz Platz 1 85354 Freising Germany"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Wibke",
+        "family": "Peters",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Research Unit Wildlife Biology and Management Bavarian State Institute for Forestry  Hans\u2010Carl von Carlowitz Platz 1 85354 Freising Germany"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Marco",
+        "family": "Heurich",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of National Park Monitoring and Animal Management Bavarian Forest National Park  Grafenau Germany"
+          },
+          {
+            "name": "Chair of Wildlife Ecology and Management, Faculty of Environment and Natural Resources University of Freiburg  Tennenbacher Stra\u00dfe 4 79106 Freiburg Germany"
+          },
+          {
+            "name": "Institute for Forestry and Wildlife Management, Campus Evenstad Inland Norway University for Applied Science  2480 Koppang Norway"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Manuel J.",
+        "family": "Steinbauer",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Sport Ecology, Bayreuth Center of Ecology and Environmental Research (BayCEER) and Bayreuth Center of Sport Science (BaySpo) University of Bayreuth  Bayreuth Germany"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2024,
+    "venue": "Remote Sensing in Ecology and Conservation",
+    "volume": "10",
+    "issue": "2",
+    "pages": "236-247",
+    "article": "",
+    "doi": "10.1002/rse2.367",
+    "type": "journal-article",
+    "theme": "vision",
+    "source": "https://api.crossref.org/works/10.1002/rse2.367"
+  },
+  {
+    "title": "Human vs. machine: Detecting wildlife in camera trap images",
+    "authors": [
+      {
+        "given": "Scott",
+        "family": "Leorna",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Todd",
+        "family": "Brinkman",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "Ecological Informatics",
+    "volume": "72",
+    "issue": "",
+    "pages": "101876",
+    "article": "101876",
+    "doi": "10.1016/j.ecoinf.2022.101876",
+    "type": "journal-article",
+    "theme": "vision",
+    "source": "https://api.crossref.org/works/10.1016/j.ecoinf.2022.101876"
+  },
+  {
+    "title": "Animal Detection and Classification from Camera Trap Images Using Different Mainstream Object Detection Architectures",
+    "authors": [
+      {
+        "given": "Mengyu",
+        "family": "Tan",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Ministry of Education Key Laboratory for Biodiversity Science and Engineering, National Forestry and Grassland Administration Key Laboratory for Conservation Ecology of Northeast Tiger and Leopard National Park, Northeast Tiger and Leopard Biodiversity National Observation and Research Station, National Forestry and Grassland Administration Amur Tiger and Amur Leopard Monitoring and Research Center, College of Life Sciences, Beijing Normal University, Beijing 100875, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-4261-4089",
+        "authenticated-orcid": false,
+        "given": "Wentao",
+        "family": "Chao",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Artificial Intelligence, Beijing Normal University, Beijing 100875, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Jo-Ku",
+        "family": "Cheng",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Mathematical Sciences, Beijing Normal University, Beijing 100875, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Mo",
+        "family": "Zhou",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Mathematical Sciences, Beijing Normal University, Beijing 100875, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Yiwen",
+        "family": "Ma",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Ministry of Education Key Laboratory for Biodiversity Science and Engineering, National Forestry and Grassland Administration Key Laboratory for Conservation Ecology of Northeast Tiger and Leopard National Park, Northeast Tiger and Leopard Biodiversity National Observation and Research Station, National Forestry and Grassland Administration Amur Tiger and Amur Leopard Monitoring and Research Center, College of Life Sciences, Beijing Normal University, Beijing 100875, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Xinyi",
+        "family": "Jiang",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Mathematical Sciences, Beijing Normal University, Beijing 100875, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Jianping",
+        "family": "Ge",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Ministry of Education Key Laboratory for Biodiversity Science and Engineering, National Forestry and Grassland Administration Key Laboratory for Conservation Ecology of Northeast Tiger and Leopard National Park, Northeast Tiger and Leopard Biodiversity National Observation and Research Station, National Forestry and Grassland Administration Amur Tiger and Amur Leopard Monitoring and Research Center, College of Life Sciences, Beijing Normal University, Beijing 100875, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Lian",
+        "family": "Yu",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Mathematical Sciences, Beijing Normal University, Beijing 100875, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-9526-1681",
+        "authenticated-orcid": false,
+        "given": "Limin",
+        "family": "Feng",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Ministry of Education Key Laboratory for Biodiversity Science and Engineering, National Forestry and Grassland Administration Key Laboratory for Conservation Ecology of Northeast Tiger and Leopard National Park, Northeast Tiger and Leopard Biodiversity National Observation and Research Station, National Forestry and Grassland Administration Amur Tiger and Amur Leopard Monitoring and Research Center, College of Life Sciences, Beijing Normal University, Beijing 100875, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "Animals",
+    "volume": "12",
+    "issue": "15",
+    "pages": "1976",
+    "article": "",
+    "doi": "10.3390/ani12151976",
+    "type": "journal-article",
+    "theme": "vision",
+    "source": "https://api.crossref.org/works/10.3390/ani12151976"
+  },
+  {
+    "title": "Computational bioacoustics with deep learning: a review and roadmap",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-8068-3769",
+        "authenticated-orcid": true,
+        "given": "Dan",
+        "family": "Stowell",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Cognitive Science and Artificial Intelligence, Tilburg University, Tilburg, The Netherlands"
+          },
+          {
+            "name": "Naturalis Biodiversity Center, Leiden, The Netherlands"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "PeerJ",
+    "volume": "10",
+    "issue": "",
+    "pages": "e13152",
+    "article": "e13152",
+    "doi": "10.7717/peerj.13152",
+    "type": "journal-article",
+    "theme": "audio",
+    "source": "https://api.crossref.org/works/10.7717/peerj.13152"
+  },
+  {
+    "title": "Automated detection of gunshots in tropical forests using convolutional neural networks",
+    "authors": [
+      {
+        "given": "Lydia K.D.",
+        "family": "Katsis",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Andrew P.",
+        "family": "Hill",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Evelyn",
+        "family": "Pi\u00f1a-Covarrubias",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Peter",
+        "family": "Prince",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Alex",
+        "family": "Rogers",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "C.",
+        "family": "Patrick Doncaster",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Jake L.",
+        "family": "Snaddon",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "Ecological Indicators",
+    "volume": "141",
+    "issue": "",
+    "pages": "109128",
+    "article": "109128",
+    "doi": "10.1016/j.ecolind.2022.109128",
+    "type": "journal-article",
+    "theme": "audio",
+    "source": "https://api.crossref.org/works/10.1016/j.ecolind.2022.109128"
+  },
+  {
+    "title": "Drone Audition: Sound Source Localization Using On-Board Microphones",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-5864-4154",
+        "authenticated-orcid": false,
+        "given": "Wageesha",
+        "family": "Manamperi",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-6937-7218",
+        "authenticated-orcid": false,
+        "given": "Thushara D.",
+        "family": "Abhayapala",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-6817-139X",
+        "authenticated-orcid": false,
+        "given": "Jihui",
+        "family": "Zhang",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-5589-4203",
+        "authenticated-orcid": false,
+        "given": "Prasanga N.",
+        "family": "Samarasinghe",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "IEEE/ACM Transactions on Audio, Speech, and Language Processing",
+    "volume": "30",
+    "issue": "",
+    "pages": "508-519",
+    "article": "",
+    "doi": "10.1109/taslp.2022.3140550",
+    "type": "journal-article",
+    "theme": "audio",
+    "source": "https://api.crossref.org/works/10.1109/taslp.2022.3140550"
+  },
+  {
+    "title": "Sound source localization using multiple ad hoc distributed microphone arrays",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-7325-3584",
+        "authenticated-orcid": false,
+        "given": "Manuel",
+        "family": "Hahmann",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Noiselab, Marine Physical Laboratory, University of California San Diego 1 , La Jolla, California 92037, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-8900-183X",
+        "authenticated-orcid": false,
+        "given": "Efren",
+        "family": "Fernandez-Grande",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Acoustic Technology, Department of Electrical and Photonics Engineering, Technical University of Denmark 2 , Lyngby DK-2800, Denmark \u2008 manha@dtu.dk , efgr@dtu.dk , hegunawa@ucsd.edu , pgerstoft@ucsd.edu"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Henrry",
+        "family": "Gunawan",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Noiselab, Marine Physical Laboratory, University of California San Diego 1 , La Jolla, California 92037, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-0471-062X",
+        "authenticated-orcid": false,
+        "given": "Peter",
+        "family": "Gerstoft",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Noiselab, Marine Physical Laboratory, University of California San Diego 1 , La Jolla, California 92037, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "JASA Express Letters",
+    "volume": "2",
+    "issue": "7",
+    "pages": "",
+    "article": "074801",
+    "doi": "10.1121/10.0011811",
+    "type": "journal-article",
+    "theme": "audio",
+    "source": "https://api.crossref.org/works/10.1121/10.0011811"
+  },
+  {
+    "title": "SLAM-Based Joint Calibration of Multiple Asynchronous Microphone Arrays and Sound Source Localization",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0009-0004-6438-1700",
+        "authenticated-orcid": false,
+        "given": "Jiang",
+        "family": "Wang",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Shenzhen Key Laboratory of Control Theory and Intelligent Systems, Southern University of Science and Technology, Shenzhen, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0009-0002-3806-6200",
+        "authenticated-orcid": false,
+        "given": "Yuanzheng",
+        "family": "He",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Shenzhen Key Laboratory of Control Theory and Intelligent Systems, Southern University of Science and Technology, Shenzhen, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-7395-5367",
+        "authenticated-orcid": false,
+        "given": "Daobilige",
+        "family": "Su",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "College of Engineering, China Agricultural University, Beijing, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-7098-3896",
+        "authenticated-orcid": false,
+        "given": "Katsutoshi",
+        "family": "Itoyama",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Systems and Control Engineering, Tokyo Institute of Technology, Tokyo, Japan"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-6134-4558",
+        "authenticated-orcid": false,
+        "given": "Kazuhiro",
+        "family": "Nakadai",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Systems and Control Engineering, Tokyo Institute of Technology, Tokyo, Japan"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-7125-3748",
+        "authenticated-orcid": false,
+        "given": "Junfeng",
+        "family": "Wu",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Data Science, The Chinese University of Hong Kong, Shenzhen, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-6124-4178",
+        "authenticated-orcid": false,
+        "given": "Shoudong",
+        "family": "Huang",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Robotics Institute, University of Technology Sydney, Sydney, NSW, Australia"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-5227-1326",
+        "authenticated-orcid": false,
+        "given": "Youfu",
+        "family": "Li",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Mechanical Engineering, City University of Hong Kong, Hong Kong"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-1382-4186",
+        "authenticated-orcid": false,
+        "given": "He",
+        "family": "Kong",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Shenzhen Key Laboratory of Control Theory and Intelligent Systems, Southern University of Science and Technology, Shenzhen, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2024,
+    "venue": "IEEE Transactions on Robotics",
+    "volume": "40",
+    "issue": "",
+    "pages": "4024-4044",
+    "article": "",
+    "doi": "10.1109/tro.2024.3410456",
+    "type": "journal-article",
+    "theme": "audio",
+    "source": "https://api.crossref.org/works/10.1109/tro.2024.3410456"
+  },
+  {
+    "title": "Perspectives in machine learning for wildlife conservation",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-0374-2459",
+        "authenticated-orcid": false,
+        "given": "Devis",
+        "family": "Tuia",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Benjamin",
+        "family": "Kellenberger",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Sara",
+        "family": "Beery",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-5291-788X",
+        "authenticated-orcid": false,
+        "given": "Blair R.",
+        "family": "Costelloe",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-1358-0828",
+        "authenticated-orcid": false,
+        "given": "Silvia",
+        "family": "Zuffi",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-5691-4029",
+        "authenticated-orcid": false,
+        "given": "Benjamin",
+        "family": "Risse",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-3777-2202",
+        "authenticated-orcid": false,
+        "given": "Alexander",
+        "family": "Mathis",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-7368-4456",
+        "authenticated-orcid": false,
+        "given": "Mackenzie W.",
+        "family": "Mathis",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-8870-0797",
+        "authenticated-orcid": false,
+        "given": "Frank",
+        "family": "van Langevelde",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Tilo",
+        "family": "Burghardt",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-2947-6665",
+        "authenticated-orcid": false,
+        "given": "Roland",
+        "family": "Kays",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Holger",
+        "family": "Klinck",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-9790-7025",
+        "authenticated-orcid": false,
+        "given": "Martin",
+        "family": "Wikelski",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-8556-4558",
+        "authenticated-orcid": false,
+        "given": "Iain D.",
+        "family": "Couzin",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Grant",
+        "family": "van Horn",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Margaret C.",
+        "family": "Crofoot",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Charles V.",
+        "family": "Stewart",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-7610-1412",
+        "authenticated-orcid": false,
+        "given": "Tanya",
+        "family": "Berger-Wolf",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "Nature Communications",
+    "volume": "13",
+    "issue": "1",
+    "pages": "",
+    "article": "792",
+    "doi": "10.1038/s41467-022-27980-y",
+    "type": "journal-article",
+    "theme": "vision",
+    "source": "https://api.crossref.org/works/10.1038/s41467-022-27980-y"
+  },
+  {
+    "title": "Advancements in preprocessing, detection and classification techniques for ecoacoustic data: A comprehensive review for large-scale Passive Acoustic Monitoring",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-4218-6731",
+        "authenticated-orcid": false,
+        "given": "Thomas",
+        "family": "Napier",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-7027-067X",
+        "authenticated-orcid": false,
+        "given": "Euijoon",
+        "family": "Ahn",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-7902-0455",
+        "authenticated-orcid": false,
+        "given": "Slade",
+        "family": "Allen-Ankins",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-1009-670X",
+        "authenticated-orcid": false,
+        "given": "Lin",
+        "family": "Schwarzkopf",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Ickjai",
+        "family": "Lee",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2024,
+    "venue": "Expert Systems with Applications",
+    "volume": "252",
+    "issue": "",
+    "pages": "124220",
+    "article": "124220",
+    "doi": "10.1016/j.eswa.2024.124220",
+    "type": "journal-article",
+    "theme": "audio",
+    "source": "https://api.crossref.org/works/10.1016/j.eswa.2024.124220"
+  },
+  {
+    "title": "A Comprehensive Survey on TinyML",
+    "authors": [
+      {
+        "given": "Youssef",
+        "family": "Abadade",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "System Engineering Laboratory, National School of Applied Sciences, Ibn Tofail University, Kenitra, Morocco"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0009-0004-7218-1557",
+        "authenticated-orcid": false,
+        "given": "Anas",
+        "family": "Temouden",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Sciences and Engineering, Al Akhawayn University, Ifrane, Morocco"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Hatim",
+        "family": "Bamoumen",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Sciences and Engineering, Al Akhawayn University, Ifrane, Morocco"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-1804-6977",
+        "authenticated-orcid": false,
+        "given": "Nabil",
+        "family": "Benamar",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Sciences and Engineering, Al Akhawayn University, Ifrane, Morocco"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Yousra",
+        "family": "Chtouki",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Sciences and Engineering, Al Akhawayn University, Ifrane, Morocco"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-8597-7344",
+        "authenticated-orcid": false,
+        "given": "Abdelhakim Senhaji",
+        "family": "Hafid",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "University of Montreal, Montreal, Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2023,
+    "venue": "IEEE Access",
+    "volume": "11",
+    "issue": "",
+    "pages": "96892-96922",
+    "article": "",
+    "doi": "10.1109/access.2023.3294111",
+    "type": "journal-article",
+    "theme": "edge",
+    "source": "https://api.crossref.org/works/10.1109/access.2023.3294111"
+  },
+  {
+    "title": "OTA-TinyML: Over the Air Deployment of TinyML Models and Execution on IoT Devices",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-5906-113X",
+        "authenticated-orcid": false,
+        "given": "Bharath",
+        "family": "Sudharsan",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Data Science Institute, NUI Galway, Galway, Ireland"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-5790-050X",
+        "authenticated-orcid": false,
+        "given": "John G.",
+        "family": "Breslin",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Data Science Institute, NUI Galway, Galway, Ireland"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-4479-3447",
+        "authenticated-orcid": false,
+        "given": "Mehreen",
+        "family": "Tahir",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "SFI Center for Research Training, Dublin City University, 9 Dublin, Ireland"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-0674-2131",
+        "authenticated-orcid": false,
+        "given": "Muhammad",
+        "family": "Intizar Ali",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Electronic Engineering, Dublin City University, 9 Dublin, Ireland"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-3597-2646",
+        "authenticated-orcid": false,
+        "given": "Omer",
+        "family": "Rana",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Cardiff University, Cardiff, U.K."
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-6872-8821",
+        "authenticated-orcid": false,
+        "given": "Schahram",
+        "family": "Dustdar",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "TU Wien, Vienna, Austria"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-6610-1328",
+        "authenticated-orcid": false,
+        "given": "Rajiv",
+        "family": "Ranjan",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Newcastle University, Newcastle upon Tyne, U.K."
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "IEEE Internet Computing",
+    "volume": "26",
+    "issue": "3",
+    "pages": "69-78",
+    "article": "",
+    "doi": "10.1109/mic.2021.3133552",
+    "type": "journal-article",
+    "theme": "edge",
+    "source": "https://api.crossref.org/works/10.1109/mic.2021.3133552"
+  },
+  {
+    "title": "Fuzzy Controlled Wavelet-Based Edge Computing Method for Energy-Harvesting IoT Sensors",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-0496-2915",
+        "authenticated-orcid": false,
+        "given": "Jaromir",
+        "family": "Konecny",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Cybernetics and Biomedical Engineering, VSB&#x2013;Technical University of Ostrava, Ostrava, Czech Republic"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-1348-1328",
+        "authenticated-orcid": false,
+        "given": "Michal",
+        "family": "Prauzek",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Cybernetics and Biomedical Engineering, VSB&#x2013;Technical University of Ostrava, Ostrava, Czech Republic"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-3982-7665",
+        "authenticated-orcid": false,
+        "given": "Monika",
+        "family": "Borova",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Cybernetics and Biomedical Engineering, VSB&#x2013;Technical University of Ostrava, Ostrava, Czech Republic"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2023,
+    "venue": "IEEE Internet of Things Journal",
+    "volume": "10",
+    "issue": "21",
+    "pages": "18909-18918",
+    "article": "",
+    "doi": "10.1109/jiot.2023.3292915",
+    "type": "journal-article",
+    "theme": "edge",
+    "source": "https://api.crossref.org/works/10.1109/jiot.2023.3292915"
+  },
+  {
+    "title": "Benchmarking and Configuring Security Levels in Intermittent Computing",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-9233-7310",
+        "authenticated-orcid": false,
+        "given": "Archanaa S.",
+        "family": "Krishnan",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Virginia Tech, Blacksburg, Virginia, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Patrick",
+        "family": "Schaumont",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Worcester Polytechnic University, Worcester, Massachusetts, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "ACM Transactions on Embedded Computing Systems",
+    "volume": "21",
+    "issue": "4",
+    "pages": "1-22",
+    "article": "",
+    "doi": "10.1145/3522748",
+    "type": "journal-article",
+    "theme": "edge",
+    "source": "https://api.crossref.org/works/10.1145/3522748"
+  },
+  {
+    "title": "MPI: Memory Protection for Intermittent Computing",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-8284-6290",
+        "authenticated-orcid": false,
+        "given": "Michele",
+        "family": "Grisafi",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Computer Science and Information Engineering (DISI), University of Trento, Trento, Italy"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-4963-5854",
+        "authenticated-orcid": false,
+        "given": "Mahmoud",
+        "family": "Ammar",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Huawei Research, Munich, Germany"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Kasim Sinan",
+        "family": "Yildirim",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Computer Science and Information Engineering (DISI), University of Trento, Trento, Italy"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-1252-8465",
+        "authenticated-orcid": false,
+        "given": "Bruno",
+        "family": "Crispo",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Computer Science and Information Engineering (DISI), University of Trento, Trento, Italy"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "IEEE Transactions on Information Forensics and Security",
+    "volume": "17",
+    "issue": "",
+    "pages": "3597-3610",
+    "article": "",
+    "doi": "10.1109/tifs.2022.3210866",
+    "type": "journal-article",
+    "theme": "edge",
+    "source": "https://api.crossref.org/works/10.1109/tifs.2022.3210866"
+  },
+  {
+    "title": "A Type System for Safe Intermittent Computing",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0009-0004-6948-6683",
+        "authenticated-orcid": false,
+        "given": "Milijana",
+        "family": "Surbatovich",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Carnegie Mellon University, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0009-0001-1479-1574",
+        "authenticated-orcid": false,
+        "given": "Naomi",
+        "family": "Spargo",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Carnegie Mellon University, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-8160-349X",
+        "authenticated-orcid": false,
+        "given": "Limin",
+        "family": "Jia",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Carnegie Mellon University, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-4130-1099",
+        "authenticated-orcid": false,
+        "given": "Brandon",
+        "family": "Lucia",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Carnegie Mellon University, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2023,
+    "venue": "Proceedings of the ACM on Programming Languages",
+    "volume": "7",
+    "issue": "PLDI",
+    "pages": "736-760",
+    "article": "",
+    "doi": "10.1145/3591250",
+    "type": "journal-article",
+    "theme": "edge",
+    "source": "https://api.crossref.org/works/10.1145/3591250"
+  },
+  {
+    "title": "Edge Computing for Internet of Everything: A Survey",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-2698-3319",
+        "authenticated-orcid": false,
+        "given": "Xiangjie",
+        "family": "Kong",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "College of Computer Science and Technology, Zhejiang University of Technology, Hangzhou, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Yuhan",
+        "family": "Wu",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Software, Dalian University of Technology, Dalian, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-0498-2462",
+        "authenticated-orcid": false,
+        "given": "Hui",
+        "family": "Wang",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Software, Dalian University of Technology, Dalian, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-8324-1859",
+        "authenticated-orcid": false,
+        "given": "Feng",
+        "family": "Xia",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Institute of Innovation, Science and Sustainability, Federation University Australia, Ballarat, VIC, Australia"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "IEEE Internet of Things Journal",
+    "volume": "9",
+    "issue": "23",
+    "pages": "23472-23485",
+    "article": "",
+    "doi": "10.1109/jiot.2022.3200431",
+    "type": "journal-article",
+    "theme": "edge",
+    "source": "https://api.crossref.org/works/10.1109/jiot.2022.3200431"
+  },
+  {
+    "title": "Pervasive AI for IoT Applications: A Survey on Resource-Efficient Distributed Artificial Intelligence",
+    "authors": [
+      {
+        "given": "Emna",
+        "family": "Baccour",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Division of Information and Computing Technology, College of Science and Engineering, Hamad Bin Khalifa University, Qatar Foundation, Doha, Qatar"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-0211-2666",
+        "authenticated-orcid": false,
+        "given": "Naram",
+        "family": "Mhaisen",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Machine Learning Department, Qatar University, Doha, Qatar"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-3887-2520",
+        "authenticated-orcid": false,
+        "given": "Alaa Awad",
+        "family": "Abdellatif",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Computer Science and Engineering, College of Engineering, Qatar University, Doha, Qatar"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-7565-5253",
+        "authenticated-orcid": false,
+        "given": "Aiman",
+        "family": "Erbad",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Division of Information and Computing Technology, College of Science and Engineering, Hamad Bin Khalifa University, Qatar Foundation, Doha, Qatar"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-1583-7503",
+        "authenticated-orcid": false,
+        "given": "Amr",
+        "family": "Mohamed",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Computer Science and Engineering, College of Engineering, Qatar University, Doha, Qatar"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-9766-0085",
+        "authenticated-orcid": false,
+        "given": "Mounir",
+        "family": "Hamdi",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Division of Information and Computing Technology, College of Science and Engineering, Hamad Bin Khalifa University, Qatar Foundation, Doha, Qatar"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-8972-8094",
+        "authenticated-orcid": false,
+        "given": "Mohsen",
+        "family": "Guizani",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Machine Learning Department, Mohamed Bin Zayed University of Artificial Intelligence, Abu Dhabi, UAE"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "IEEE Communications Surveys & Tutorials",
+    "volume": "24",
+    "issue": "4",
+    "pages": "2366-2418",
+    "article": "",
+    "doi": "10.1109/comst.2022.3200740",
+    "type": "journal-article",
+    "theme": "edge",
+    "source": "https://api.crossref.org/works/10.1109/comst.2022.3200740"
+  },
+  {
+    "title": "Deep Learning on Energy Harvesting IoT Devices: Survey and Future Challenges",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-4489-745X",
+        "authenticated-orcid": false,
+        "given": "Mingsong",
+        "family": "Lv",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "International Laboratory for Smart Systems, Northeastern University, Shenyang, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Enyu",
+        "family": "Xu",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "International Laboratory for Smart Systems, Northeastern University, Shenyang, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "IEEE Access",
+    "volume": "10",
+    "issue": "",
+    "pages": "124999-125014",
+    "article": "",
+    "doi": "10.1109/access.2022.3225092",
+    "type": "journal-article",
+    "theme": "edge",
+    "source": "https://api.crossref.org/works/10.1109/access.2022.3225092"
+  },
+  {
+    "title": "Key Distribution and Authentication Protocols in Wireless Sensor Networks: A Survey",
+    "authors": [
+      {
+        "given": "Sabina",
+        "family": "Szymoniak",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Czestochowa University of Technology, Poland"
+          }
+        ],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      }
+    ],
+    "year": 2024,
+    "venue": "ACM Computing Surveys",
+    "volume": "56",
+    "issue": "6",
+    "pages": "1-31",
+    "article": "",
+    "doi": "10.1145/3638043",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.1145/3638043"
+  },
+  {
+    "title": "All about Delay-Tolerant Networking (DTN) Contributions to Future Internet",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0009-0005-0116-7296",
+        "authenticated-orcid": false,
+        "given": "Georgios",
+        "family": "Koukis",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Electrical and Computer Engineering, Democritus University of Thrace, 67100 Xanthi, Greece"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Konstantina",
+        "family": "Safouri",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Electrical and Computer Engineering, Democritus University of Thrace, 67100 Xanthi, Greece"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-0783-043X",
+        "authenticated-orcid": false,
+        "given": "Vassilis",
+        "family": "Tsaoussidis",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Electrical and Computer Engineering, Democritus University of Thrace, 67100 Xanthi, Greece"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2024,
+    "venue": "Future Internet",
+    "volume": "16",
+    "issue": "4",
+    "pages": "129",
+    "article": "",
+    "doi": "10.3390/fi16040129",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.3390/fi16040129"
+  },
+  {
+    "title": "An Intelligent Fault Tolerant Data Routing Scheme for Wireless Sensor Network-Assisted Industrial Internet of Things",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-5045-9691",
+        "authenticated-orcid": false,
+        "given": "Gagandeep",
+        "family": "Kaur",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "School of Computer Science Engineering and Technology, Bennett University, Greater Noida, UP, India"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-2455-3921",
+        "authenticated-orcid": false,
+        "given": "Prasenjit",
+        "family": "Chanak",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Computer Science and Engineering, Indian Institute of Technology (BHU), Varanasi, UP, India"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2023,
+    "venue": "IEEE Transactions on Industrial Informatics",
+    "volume": "19",
+    "issue": "4",
+    "pages": "5543-5553",
+    "article": "",
+    "doi": "10.1109/tii.2022.3204560",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.1109/tii.2022.3204560"
+  },
+  {
+    "title": "FloatingBlue: A Delay Tolerant Networks-Enabled Internet of Things Architecture for Remote Areas Combining Data Mules and Low Power Communications",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-9882-3969",
+        "authenticated-orcid": false,
+        "given": "Ruan C. M.",
+        "family": "Teixeira",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Postgraduate Program in Electrical Engineering, Federal University of Amazonas, Manaus 69080-900, Brazil"
+          },
+          {
+            "name": "Embedded Systems Laboratory, State University of Amazonas, Manaus 69050-020, Brazil"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-7378-8893",
+        "authenticated-orcid": false,
+        "given": "Celso B.",
+        "family": "Carvalho",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Postgraduate Program in Electrical Engineering, Federal University of Amazonas, Manaus 69080-900, Brazil"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-5729-3041",
+        "authenticated-orcid": false,
+        "given": "Carlos T.",
+        "family": "Calafate",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Universitat Polit\u00e8cnica de Val\u00e8ncia, 46022 Val\u00e8ncia, Spain"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-7411-0673",
+        "authenticated-orcid": false,
+        "given": "Edjair",
+        "family": "Mota",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Institute of Computing, Federal University of Amazonas, Manaus 69080-900, Brazil"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-2974-069X",
+        "authenticated-orcid": false,
+        "given": "Rubens A.",
+        "family": "Fernandes",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Embedded Systems Laboratory, State University of Amazonas, Manaus 69050-020, Brazil"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-7915-283X",
+        "authenticated-orcid": false,
+        "given": "Andre L.",
+        "family": "Printes",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Embedded Systems Laboratory, State University of Amazonas, Manaus 69050-020, Brazil"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-0528-0641",
+        "authenticated-orcid": false,
+        "given": "Lennon B. F.",
+        "family": "Nascimento",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Embedded Systems Laboratory, State University of Amazonas, Manaus 69050-020, Brazil"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2024,
+    "venue": "Sensors",
+    "volume": "24",
+    "issue": "19",
+    "pages": "6218",
+    "article": "",
+    "doi": "10.3390/s24196218",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.3390/s24196218"
+  },
+  {
+    "title": "An Authentication-Based Secure Data Aggregation Method in Internet of Things",
+    "authors": [
+      {
+        "given": "Maryam",
+        "family": "Ataei Nezhad",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-0028-3568",
+        "authenticated-orcid": false,
+        "given": "Hamid",
+        "family": "Barati",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Ali",
+        "family": "Barati",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "Journal of Grid Computing",
+    "volume": "20",
+    "issue": "3",
+    "pages": "",
+    "article": "29",
+    "doi": "10.1007/s10723-022-09619-w",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.1007/s10723-022-09619-w"
+  },
+  {
+    "title": "LoRaSync: Energy efficient synchronization for scalable LoRaWAN",
+    "authors": [
+      {
+        "given": "Laurent",
+        "family": "Chasserat",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "LAAS\u2010CNRS, Universit\u00e9 de Toulouse, CNRS, UPS  Toulouse France"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-6334-2185",
+        "authenticated-orcid": false,
+        "given": "Nicola",
+        "family": "Accettura",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "LAAS\u2010CNRS, Universit\u00e9 de Toulouse, CNRS, UPS  Toulouse France"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Pascal",
+        "family": "Berthou",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "LAAS\u2010CNRS, Universit\u00e9 de Toulouse, CNRS, UPS  Toulouse France"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2024,
+    "venue": "Transactions on Emerging Telecommunications Technologies",
+    "volume": "35",
+    "issue": "2",
+    "pages": "",
+    "article": "e4940",
+    "doi": "10.1002/ett.4940",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.1002/ett.4940"
+  },
+  {
+    "title": "LoRaHop: Multihop Support for LoRaWAN Uplink and Downlink Messaging",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-8344-5835",
+        "authenticated-orcid": false,
+        "given": "Pei",
+        "family": "Tian",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Shanghai Advanced Research Institute, Chinese Academy of Sciences, Shanghai, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-7647-3734",
+        "authenticated-orcid": false,
+        "given": "Carlo Alberto",
+        "family": "Boano",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Institute of Technical Informatics, Graz University of Technology, Graz, Austria"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-6655-3001",
+        "authenticated-orcid": false,
+        "given": "Xiaoyuan",
+        "family": "Ma",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Digital Technology, Svenska Kullagerfabriken Group, Shanghai, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-2444-1260",
+        "authenticated-orcid": false,
+        "given": "Jianming",
+        "family": "Wei",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Shanghai Advanced Research Institute, Chinese Academy of Sciences, Shanghai, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2023,
+    "venue": "IEEE Internet of Things Journal",
+    "volume": "10",
+    "issue": "17",
+    "pages": "15376-15392",
+    "article": "",
+    "doi": "10.1109/jiot.2023.3263630",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.1109/jiot.2023.3263630"
+  },
+  {
+    "title": "Blockchain meets Internet of Things (IoT) forensics: A unified framework for IoT ecosystems",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-6053-7980",
+        "authenticated-orcid": false,
+        "given": "Sotirios",
+        "family": "Brotsis",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-7128-7585",
+        "authenticated-orcid": false,
+        "given": "Konstantinos P.",
+        "family": "Grammatikakis",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-2677-6347",
+        "authenticated-orcid": false,
+        "given": "Dimitrios",
+        "family": "Kavallieros",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0009-0006-2768-4934",
+        "authenticated-orcid": false,
+        "given": "Antonio I.",
+        "family": "Mazilu",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-0660-8431",
+        "authenticated-orcid": false,
+        "given": "Nicholas",
+        "family": "Kolokotronis",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-7663-7169",
+        "authenticated-orcid": false,
+        "given": "Konstantinos",
+        "family": "Limniotis",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-9940-1821",
+        "authenticated-orcid": false,
+        "given": "Costas",
+        "family": "Vassilakis",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2023,
+    "venue": "Internet of Things",
+    "volume": "24",
+    "issue": "",
+    "pages": "100968",
+    "article": "100968",
+    "doi": "10.1016/j.iot.2023.100968",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.1016/j.iot.2023.100968"
+  },
+  {
+    "title": "A secure digital evidence preservation system for an iot-enabled smart environment using ipfs, blockchain, and smart contracts",
+    "authors": [
+      {
+        "given": "Deepti",
+        "family": "Rani",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Nasib Singh",
+        "family": "Gill",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Preeti",
+        "family": "Gulia",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-9686-3385",
+        "authenticated-orcid": false,
+        "given": "Mohammad",
+        "family": "Yahya",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Tariq Ahamed",
+        "family": "Ahanger",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Mohamed M.",
+        "family": "Hassan",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Fethi Ben",
+        "family": "Abdallah",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Piyush Kumar",
+        "family": "Shukla",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2025,
+    "venue": "Peer-to-Peer Networking and Applications",
+    "volume": "18",
+    "issue": "2",
+    "pages": "",
+    "article": "5",
+    "doi": "10.1007/s12083-024-01855-z",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.1007/s12083-024-01855-z"
+  },
+  {
+    "title": "Digital Twin and 3D Digital Twin: Concepts, Applications, and Challenges in Industry 4.0 for Digital Twin",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-4583-9742",
+        "authenticated-orcid": false,
+        "given": "April Lia",
+        "family": "Hananto",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Faculty of Engineering and Computer Science, Universitas Buana Perjuangan Karawang, Karawang 41361, Indonesia"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Andy",
+        "family": "Tirta",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Graduate School of Renewable Energy, Darma Persada University, East Jakarta 13450, Indonesia"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-5725-8075",
+        "authenticated-orcid": false,
+        "given": "Safarudin Gazali",
+        "family": "Herawan",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Industrial Engineering Department, Faculty of Engineering, Bina Nusantara University, Jakarta 11480, Indonesia"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-5771-224X",
+        "authenticated-orcid": false,
+        "given": "Muhammad",
+        "family": "Idris",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Environmental Science, University of Indonesia, Jakarta 10430, Indonesia"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-0935-2040",
+        "authenticated-orcid": false,
+        "given": "Manzoore Elahi M.",
+        "family": "Soudagar",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Mechanical Engineering and University Centre for Research & Development, Chandigarh University, Mohali 140413, Punjab, India"
+          },
+          {
+            "name": "Department of Mechanical Engineering, Graphic Era (Deemed to be University), Dehradun 248002, Uttarakhand, India"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-7624-5512",
+        "authenticated-orcid": false,
+        "given": "Djati Wibowo",
+        "family": "Djamari",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Mechanical Engineering Study Program, Sampoerna University, Jakarta 12760, Indonesia"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-1674-4798",
+        "authenticated-orcid": false,
+        "given": "Ibham",
+        "family": "Veza",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Mechanical Engineering, Universiti Teknologi PETRONAS, Seri Iskandar 32610, Perak, Malaysia"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2024,
+    "venue": "Computers",
+    "volume": "13",
+    "issue": "4",
+    "pages": "100",
+    "article": "",
+    "doi": "10.3390/computers13040100",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.3390/computers13040100"
+  },
+  {
+    "title": "IoT-Based Framework for Digital Twins in the Industry 5.0 Era",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-6079-0919",
+        "authenticated-orcid": false,
+        "given": "Ahmed",
+        "family": "Awouda",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Management and Production Engineering, Politecnico di Torino, 10129 Turin, Italy"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Emiliano",
+        "family": "Traini",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Management and Production Engineering, Politecnico di Torino, 10129 Turin, Italy"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-5585-647X",
+        "authenticated-orcid": false,
+        "given": "Giulia",
+        "family": "Bruno",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Management and Production Engineering, Politecnico di Torino, 10129 Turin, Italy"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Paolo",
+        "family": "Chiabert",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Management and Production Engineering, Politecnico di Torino, 10129 Turin, Italy"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2024,
+    "venue": "Sensors",
+    "volume": "24",
+    "issue": "2",
+    "pages": "594",
+    "article": "",
+    "doi": "10.3390/s24020594",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.3390/s24020594"
+  },
+  {
+    "title": "Digital-Twins-Driven Semi-Physical Simulation for Testing and Evaluation of Industrial Software in a Smart Manufacturing System",
+    "authors": [
+      {
+        "given": "Keqiang",
+        "family": "Cheng",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "School of Information Engineering, Guangdong University of Technology, Guangzhou 510006, China"
+          },
+          {
+            "name": "China Electronic Product Reliability and Environmental Testing Research Institute, Guangzhou 510610, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Qiang",
+        "family": "Wang",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "China Electronic Product Reliability and Environmental Testing Research Institute, Guangzhou 510610, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Dongyu",
+        "family": "Yang",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "China Electronic Product Reliability and Environmental Testing Research Institute, Guangzhou 510610, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Qingyun",
+        "family": "Dai",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Electronics and Information, Guangdong Polytechnic Normal University, Guangzhou 510665, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-8667-2267",
+        "authenticated-orcid": false,
+        "given": "Meilin",
+        "family": "Wang",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Information Engineering, Guangdong University of Technology, Guangzhou 510006, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "Machines",
+    "volume": "10",
+    "issue": "5",
+    "pages": "388",
+    "article": "",
+    "doi": "10.3390/machines10050388",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.3390/machines10050388"
+  },
+  {
+    "title": "makeTwin: A reference architecture for digital twin software platform",
+    "authors": [
+      {
+        "given": "Fei",
+        "family": "TAO",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Xuemin",
+        "family": "SUN",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Jiangfeng",
+        "family": "CHENG",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Yonghuai",
+        "family": "ZHU",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Weiran",
+        "family": "LIU",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Yong",
+        "family": "WANG",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Hui",
+        "family": "XU",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Tianliang",
+        "family": "HU",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Xiaojun",
+        "family": "LIU",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Tingyu",
+        "family": "LIU",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Zheng",
+        "family": "SUN",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Jun",
+        "family": "XU",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Jinsong",
+        "family": "BAO",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Feng",
+        "family": "XIANG",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Xiaohui",
+        "family": "JIN",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2024,
+    "venue": "Chinese Journal of Aeronautics",
+    "volume": "37",
+    "issue": "1",
+    "pages": "1-18",
+    "article": "",
+    "doi": "10.1016/j.cja.2023.05.002",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.1016/j.cja.2023.05.002"
+  },
+  {
+    "title": "A Digital Twin Approach for Spacecraft On-Board Software Development and Testing",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-5687-1639",
+        "authenticated-orcid": false,
+        "given": "Andrea",
+        "family": "Colagrossi",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Aerospace Science and Technology, Politecnico di Milano, Via La Masa 34, 20156 Milan, Italy"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-2664-443X",
+        "authenticated-orcid": false,
+        "given": "Stefano",
+        "family": "Silvestrini",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Aerospace Science and Technology, Politecnico di Milano, Via La Masa 34, 20156 Milan, Italy"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-8203-1879",
+        "authenticated-orcid": false,
+        "given": "Andrea",
+        "family": "Brandonisio",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Aerospace Science and Technology, Politecnico di Milano, Via La Masa 34, 20156 Milan, Italy"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-4361-1437",
+        "authenticated-orcid": false,
+        "given": "Mich\u00e8le",
+        "family": "Lavagna",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Aerospace Science and Technology, Politecnico di Milano, Via La Masa 34, 20156 Milan, Italy"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2026,
+    "venue": "Aerospace",
+    "volume": "13",
+    "issue": "1",
+    "pages": "55",
+    "article": "",
+    "doi": "10.3390/aerospace13010055",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.3390/aerospace13010055"
+  },
+  {
+    "title": "Digital Twin Technology Challenges and Applications: A Comprehensive Review",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-3391-9131",
+        "authenticated-orcid": false,
+        "given": "Diego M.",
+        "family": "Bot\u00edn-Sanabria",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Mechatronics Department, School of Engineering and Sciences, Tecnol\u00f3gico de Monterrey, Eugenio Garza Sada 2501 Sur, Monterrey 64849, Mexico"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-7670-5777",
+        "authenticated-orcid": false,
+        "given": "Adriana-Simona",
+        "family": "Mihaita",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Faculty of Engineering and IT, University of Technology Sydney, Ultimo, NSW 2007, Australia"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-9472-4509",
+        "authenticated-orcid": false,
+        "given": "Rodrigo E.",
+        "family": "Peimbert-Garc\u00eda",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Mechatronics Department, School of Engineering and Sciences, Tecnol\u00f3gico de Monterrey, Eugenio Garza Sada 2501 Sur, Monterrey 64849, Mexico"
+          },
+          {
+            "name": "School of Engineering, Macquarie University, Sydney, NSW 2109, Australia"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-0306-2971",
+        "authenticated-orcid": false,
+        "given": "Mauricio A.",
+        "family": "Ram\u00edrez-Moreno",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Mechatronics Department, School of Engineering and Sciences, Tecnol\u00f3gico de Monterrey, Eugenio Garza Sada 2501 Sur, Monterrey 64849, Mexico"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-5122-507X",
+        "authenticated-orcid": false,
+        "given": "Ricardo A.",
+        "family": "Ram\u00edrez-Mendoza",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Mechatronics Department, School of Engineering and Sciences, Tecnol\u00f3gico de Monterrey, Eugenio Garza Sada 2501 Sur, Monterrey 64849, Mexico"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-5536-1426",
+        "authenticated-orcid": false,
+        "given": "Jorge de J.",
+        "family": "Lozoya-Santos",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Mechatronics Department, School of Engineering and Sciences, Tecnol\u00f3gico de Monterrey, Eugenio Garza Sada 2501 Sur, Monterrey 64849, Mexico"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "Remote Sensing",
+    "volume": "14",
+    "issue": "6",
+    "pages": "1335",
+    "article": "",
+    "doi": "10.3390/rs14061335",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.3390/rs14061335"
+  },
+  {
+    "title": "ARCHES PiCar-X: Software for Digital Twin Research",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-5352-6039",
+        "authenticated-orcid": false,
+        "given": "Alexander",
+        "family": "Barbie",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-6625-4335",
+        "authenticated-orcid": false,
+        "given": "Wilhelm",
+        "family": "Hasselbring",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "role": "author",
+            "vocabulary": "crossref"
+          }
+        ]
+      }
+    ],
+    "year": 2024,
+    "venue": "Journal of Open Source Software",
+    "volume": "9",
+    "issue": "102",
+    "pages": "7179",
+    "article": "",
+    "doi": "10.21105/joss.07179",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.21105/joss.07179"
+  },
+  {
+    "title": "Toward the Next Generation of Digitalization in Agriculture Based on Digital Twin Paradigm",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-9163-2799",
+        "authenticated-orcid": false,
+        "given": "Abozar",
+        "family": "Nasirahmadi",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Agricultural and Biosystems Engineering, University of Kassel, 37213 Witzenhausen, Germany"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-7732-0278",
+        "authenticated-orcid": false,
+        "given": "Oliver",
+        "family": "Hensel",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Agricultural and Biosystems Engineering, University of Kassel, 37213 Witzenhausen, Germany"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "Sensors",
+    "volume": "22",
+    "issue": "2",
+    "pages": "498",
+    "article": "",
+    "doi": "10.3390/s22020498",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.3390/s22020498"
+  },
+  {
+    "title": "Architecting Digital Twins",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-3683-8174",
+        "authenticated-orcid": false,
+        "given": "Enxhi",
+        "family": "Ferko",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Division of Product Realisation, M&#x00E4;lardalen University, Eskilstuna, Sweden"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Alessio",
+        "family": "Bucaioni",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Division of Product Realisation, M&#x00E4;lardalen University, Eskilstuna, Sweden"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Moris",
+        "family": "Behnam",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Division of Product Realisation, M&#x00E4;lardalen University, Eskilstuna, Sweden"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "IEEE Access",
+    "volume": "10",
+    "issue": "",
+    "pages": "50335-50350",
+    "article": "",
+    "doi": "10.1109/access.2022.3172964",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.1109/access.2022.3172964"
+  },
+  {
+    "title": "Fault Tolerance Mechanism for Software Application Through Fog Computing as Middleware",
+    "authors": [
+      {
+        "given": "Mohd Hariz",
+        "family": "Naim",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Jasni Mohamad",
+        "family": "Zain",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Kamarularifin",
+        "family": "Abd Jalil",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "International Journal of Computing and Digital Systems",
+    "volume": "12",
+    "issue": "1",
+    "pages": "45-54",
+    "article": "",
+    "doi": "10.12785/ijcds/120105",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.12785/ijcds/120105"
+  },
+  {
+    "title": "Exploiting microservices and serverless for Digital Twins in the cloud-to-edge continuum",
+    "authors": [
+      {
+        "given": "Paolo",
+        "family": "Bellavista",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Nicola",
+        "family": "Bicocchi",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Mattia",
+        "family": "Fogli",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-2394-1191",
+        "authenticated-orcid": false,
+        "given": "Carlo",
+        "family": "Giannelli",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Marco",
+        "family": "Mamei",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Marco",
+        "family": "Picone",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2024,
+    "venue": "Future Generation Computer Systems",
+    "volume": "157",
+    "issue": "",
+    "pages": "275-287",
+    "article": "",
+    "doi": "10.1016/j.future.2024.03.052",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.1016/j.future.2024.03.052"
+  },
+  {
+    "title": "Utilizing Microservices Architecture for Enhanced Service Sharing in IoT Edge Environments",
+    "authors": [
+      {
+        "given": "Khaled",
+        "family": "Alanezi",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Computing, College of Basic Education, PAAET, Safat, Kuwait"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Shivakant",
+        "family": "Mishra",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Computer Science Department, University of Colorado, Boulder, CO, USA"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "IEEE Access",
+    "volume": "10",
+    "issue": "",
+    "pages": "90034-90044",
+    "article": "",
+    "doi": "10.1109/access.2022.3200666",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.1109/access.2022.3200666"
+  },
+  {
+    "title": "Rice-Fusion: A Multimodality Data Fusion Framework for Rice Disease Diagnosis",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-9555-1475",
+        "authenticated-orcid": false,
+        "given": "Rutuja R.",
+        "family": "Patil",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-6332-2870",
+        "authenticated-orcid": false,
+        "given": "Sumit",
+        "family": "Kumar",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "IEEE Access",
+    "volume": "10",
+    "issue": "",
+    "pages": "5207-5222",
+    "article": "",
+    "doi": "10.1109/access.2022.3140815",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.1109/access.2022.3140815"
+  },
+  {
+    "title": "Multimodal sensor fusion framework for residential building occupancy detection",
+    "authors": [
+      {
+        "given": "Sin Yong",
+        "family": "Tan",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Margarite",
+        "family": "Jacoby",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Homagni",
+        "family": "Saha",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Anthony",
+        "family": "Florita",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Gregor",
+        "family": "Henze",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Soumik",
+        "family": "Sarkar",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "Energy and Buildings",
+    "volume": "258",
+    "issue": "",
+    "pages": "111828",
+    "article": "111828",
+    "doi": "10.1016/j.enbuild.2021.111828",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.1016/j.enbuild.2021.111828"
+  },
+  {
+    "title": "A Semantic Digital Twin Architecture for Smart Building Structural Health Monitoring: WoT-Driven Interoperability and Event\u2013State Workflow Orchestration",
+    "authors": [
+      {
+        "given": "Chia-Hau",
+        "family": "Chen",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Civil Engineering and Environmental Informatics, Minghsin University of Science and Technology, Hsinchu 30401, Taiwan"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          },
+          {
+            "role": "conceptualization",
+            "vocabulary": "credit"
+          },
+          {
+            "role": "resources",
+            "vocabulary": "credit"
+          },
+          {
+            "role": "writing-review-editing",
+            "vocabulary": "credit"
+          }
+        ]
+      },
+      {
+        "given": "Yung-Chi",
+        "family": "Chen",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Computer Science and Information Engineering, National Central University, Taoyuan 32001, Taiwan"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          },
+          {
+            "role": "conceptualization",
+            "vocabulary": "credit"
+          },
+          {
+            "role": "methodology",
+            "vocabulary": "credit"
+          },
+          {
+            "role": "software",
+            "vocabulary": "credit"
+          },
+          {
+            "role": "validation",
+            "vocabulary": "credit"
+          },
+          {
+            "role": "formal-analysis",
+            "vocabulary": "credit"
+          },
+          {
+            "role": "investigation",
+            "vocabulary": "credit"
+          },
+          {
+            "role": "data-curation",
+            "vocabulary": "credit"
+          },
+          {
+            "role": "writing-original-draft",
+            "vocabulary": "credit"
+          },
+          {
+            "role": "writing-review-editing",
+            "vocabulary": "credit"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-2353-5596",
+        "authenticated-orcid": false,
+        "given": "Wei-Lin",
+        "family": "Lee",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Civil Engineering, R.O.C. Military Academy, Kaohsiung 83059, Taiwan"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          },
+          {
+            "role": "resources",
+            "vocabulary": "credit"
+          },
+          {
+            "role": "writing-review-editing",
+            "vocabulary": "credit"
+          }
+        ]
+      },
+      {
+        "given": "Hock-Kiet",
+        "family": "Wong",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Marine Environment and Engineering, National Sun Yat-sen University, Kaohsiung 804201, Taiwan"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          },
+          {
+            "role": "resources",
+            "vocabulary": "credit"
+          },
+          {
+            "role": "writing-review-editing",
+            "vocabulary": "credit"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-1767-2773",
+        "authenticated-orcid": false,
+        "given": "Eric Hsiao-Kuang",
+        "family": "Wu",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Computer Science and Information Engineering, National Central University, Taoyuan 32001, Taiwan"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          },
+          {
+            "role": "conceptualization",
+            "vocabulary": "credit"
+          },
+          {
+            "role": "resources",
+            "vocabulary": "credit"
+          },
+          {
+            "role": "writing-review-editing",
+            "vocabulary": "credit"
+          },
+          {
+            "role": "supervision",
+            "vocabulary": "credit"
+          }
+        ]
+      },
+      {
+        "given": "Shih-Ching",
+        "family": "Yeh",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Computer Science and Information Engineering, National Central University, Taoyuan 32001, Taiwan"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          },
+          {
+            "role": "resources",
+            "vocabulary": "credit"
+          },
+          {
+            "role": "writing-review-editing",
+            "vocabulary": "credit"
+          },
+          {
+            "role": "supervision",
+            "vocabulary": "credit"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-2538-1108",
+        "authenticated-orcid": false,
+        "given": "Tipajin",
+        "family": "Thaipisutikul",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Faculty of Information and Communication Technology, Mahidol University, Nakhon Pathom 73210, Thailand"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          },
+          {
+            "role": "resources",
+            "vocabulary": "credit"
+          },
+          {
+            "role": "writing-review-editing",
+            "vocabulary": "credit"
+          }
+        ]
+      }
+    ],
+    "year": 2026,
+    "venue": "Electronics",
+    "volume": "15",
+    "issue": "18",
+    "pages": "4278",
+    "article": "",
+    "doi": "10.3390/electronics15184278",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.3390/electronics15184278"
+  },
+  {
+    "title": "Digital twin: Data exploration, architecture, implementation and future",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0009-0008-6749-4726",
+        "authenticated-orcid": false,
+        "given": "Md. Shezad",
+        "family": "Dihan",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Anwar Islam",
+        "family": "Akash",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Zinat",
+        "family": "Tasneem",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-6135-5732",
+        "authenticated-orcid": false,
+        "given": "Prangon",
+        "family": "Das",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Sajal Kumar",
+        "family": "Das",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Md. Robiul",
+        "family": "Islam",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Md. Manirul",
+        "family": "Islam",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Faisal R.",
+        "family": "Badal",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Md. Firoj",
+        "family": "Ali",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Md. Hafiz",
+        "family": "Ahamed",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Sarafat Hussain",
+        "family": "Abhi",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Subrata Kumar",
+        "family": "Sarker",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-2872-978X",
+        "authenticated-orcid": false,
+        "given": "Md. Mehedi",
+        "family": "Hasan",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2024,
+    "venue": "Heliyon",
+    "volume": "10",
+    "issue": "5",
+    "pages": "e26503",
+    "article": "e26503",
+    "doi": "10.1016/j.heliyon.2024.e26503",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.1016/j.heliyon.2024.e26503"
+  },
+  {
+    "title": "Towards a Requirement-driven Digital Twin Architecture",
+    "authors": [
+      {
+        "given": "Chukwudi",
+        "family": "Nwogu",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Giovanni",
+        "family": "Lugaresi",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Anastasia",
+        "family": "Anagnostou",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Andrea",
+        "family": "Matta",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Simon J.E.",
+        "family": "Taylor",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "Procedia CIRP",
+    "volume": "107",
+    "issue": "",
+    "pages": "758-763",
+    "article": "",
+    "doi": "10.1016/j.procir.2022.05.058",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.1016/j.procir.2022.05.058"
+  },
+  {
+    "title": "Digital twin-driven smart supply chain",
+    "authors": [
+      {
+        "given": "Lu",
+        "family": "Wang",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Tianhu",
+        "family": "Deng",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Zuo-Jun Max",
+        "family": "Shen",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Hao",
+        "family": "Hu",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Yongzhi",
+        "family": "Qi",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "Frontiers of Engineering Management",
+    "volume": "9",
+    "issue": "1",
+    "pages": "56-70",
+    "article": "",
+    "doi": "10.1007/s42524-021-0186-9",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.1007/s42524-021-0186-9"
+  },
+  {
+    "title": "A Survey on Digital Twins: Architecture, Enabling Technologies, Security and Privacy, and Future Prospects",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0003-3810-7076",
+        "authenticated-orcid": false,
+        "given": "Yuntao",
+        "family": "Wang",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "School of Cyber Science and Engineering, Xi&#x2019;an Jiaotong University, Xi&#x2019;an, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Zhou",
+        "family": "Su",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Cyber Science and Engineering, Xi&#x2019;an Jiaotong University, Xi&#x2019;an, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Shaolong",
+        "family": "Guo",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Cyber Science and Engineering, Xi&#x2019;an Jiaotong University, Xi&#x2019;an, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-9396-5781",
+        "authenticated-orcid": false,
+        "given": "Minghui",
+        "family": "Dai",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "State Key Laboratory of Internet of Things for Smart City, University of Macau, Macau, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-5215-7443",
+        "authenticated-orcid": false,
+        "given": "Tom H.",
+        "family": "Luan",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Cyber Science and Engineering, Xi&#x2019;an Jiaotong University, Xi&#x2019;an, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-6301-6347",
+        "authenticated-orcid": false,
+        "given": "Yiliang",
+        "family": "Liu",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Cyber Science and Engineering, Xi&#x2019;an Jiaotong University, Xi&#x2019;an, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2023,
+    "venue": "IEEE Internet of Things Journal",
+    "volume": "10",
+    "issue": "17",
+    "pages": "14965-14987",
+    "article": "",
+    "doi": "10.1109/jiot.2023.3263909",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.1109/jiot.2023.3263909"
+  },
+  {
+    "title": "A Survey on Digital Twin for Industrial Internet of Things: Applications, Technologies and Tools",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-6930-1624",
+        "authenticated-orcid": false,
+        "given": "Hansong",
+        "family": "Xu",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "School of Electronic Information and Electrical Engineering, Shanghai Jiao Tong University, Shanghai, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-2483-6980",
+        "authenticated-orcid": false,
+        "given": "Jun",
+        "family": "Wu",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Graduate School of Information, Production and Systems, Waseda University, Fukuoka, Japan"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-8093-3377",
+        "authenticated-orcid": false,
+        "given": "Qianqian",
+        "family": "Pan",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "School of Engineering, The University of Tokyo, Tokyo, Japan"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-1858-8538",
+        "authenticated-orcid": false,
+        "given": "Xinping",
+        "family": "Guan",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Automation, School of Electronic Information and Electrical Engineering, Shanghai Jiao Tong University, Shanghai, China"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-8972-8094",
+        "authenticated-orcid": false,
+        "given": "Mohsen",
+        "family": "Guizani",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Machine Learning Department, Mohamed bin Zayed University of Artificial Intelligence, Abu Dhabi, UAE"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2023,
+    "venue": "IEEE Communications Surveys & Tutorials",
+    "volume": "25",
+    "issue": "4",
+    "pages": "2569-2598",
+    "article": "",
+    "doi": "10.1109/comst.2023.3297395",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.1109/comst.2023.3297395"
+  },
+  {
+    "title": "A comprehensive survey on digital twin for future networks and emerging Internet of Things industry",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0001-7151-5499",
+        "authenticated-orcid": false,
+        "given": "Akram",
+        "family": "Hakiri",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Aniruddha",
+        "family": "Gokhale",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0001-8939-8948",
+        "authenticated-orcid": false,
+        "given": "Sadok Ben",
+        "family": "Yahia",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Nedra",
+        "family": "Mellouli",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2024,
+    "venue": "Computer Networks",
+    "volume": "244",
+    "issue": "",
+    "pages": "110350",
+    "article": "110350",
+    "doi": "10.1016/j.comnet.2024.110350",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.1016/j.comnet.2024.110350"
+  },
+  {
+    "title": "A Comprehensive Survey of Digital Twins and Federated Learning for Industrial Internet of Things (IIoT), Internet of Vehicles (IoV) and Internet of Drones (IoD)",
+    "authors": [
+      {
+        "ORCID": "https://orcid.org/0000-0002-7139-7389",
+        "authenticated-orcid": false,
+        "given": "Sonain",
+        "family": "Jamil",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "Department of Electronics Engineering, Sejong University, Seoul 05006, Korea"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-5084-7862",
+        "authenticated-orcid": false,
+        "given": "MuhibUr",
+        "family": "Rahman",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Electrical Engineering, Polytechnique Montreal, Montreal, QC H3T 1J4, Canada"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-3860-2635",
+        "authenticated-orcid": false,
+        "family": "Fawad",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Telecommunication Engineering, University of Engineering and Technology, Taxila 47080, Pakistan"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "Applied System Innovation",
+    "volume": "5",
+    "issue": "3",
+    "pages": "56",
+    "article": "",
+    "doi": "10.3390/asi5030056",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.3390/asi5030056"
+  },
+  {
+    "title": "Digital Twins: A Survey on Enabling Technologies, Challenges, Trends and Future Prospects",
+    "authors": [
+      {
+        "given": "Stefan",
+        "family": "Mihai",
+        "sequence": "first",
+        "affiliation": [
+          {
+            "name": "London Digital Twin Research Centre, Middlesex University, London, U.K"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-0223-6936",
+        "authenticated-orcid": false,
+        "given": "Mahnoor",
+        "family": "Yaqoob",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "London Digital Twin Research Centre, Middlesex University, London, U.K"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-2779-5822",
+        "authenticated-orcid": false,
+        "given": "Dang V.",
+        "family": "Hung",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Civil Engineering, National University of Civil Engineering, Hanoi, Vietnam"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-7834-8758",
+        "authenticated-orcid": false,
+        "given": "William",
+        "family": "Davis",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "London Digital Twin Research Centre, Middlesex University, London, U.K"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Praveer",
+        "family": "Towakel",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "London Digital Twin Research Centre, Middlesex University, London, U.K"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Mohsin",
+        "family": "Raza",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Department of Computer Science, Edge Hill University, Ormskirk, U.K"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-5049-2993",
+        "authenticated-orcid": false,
+        "given": "Mehmet",
+        "family": "Karamanoglu",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "London Digital Twin Research Centre, Middlesex University, London, U.K"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Balbir",
+        "family": "Barn",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "London Digital Twin Research Centre, Middlesex University, London, U.K"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Dattaprasad",
+        "family": "Shetve",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Indian Institute of Information Technology, Sri City, India"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-5349-664X",
+        "authenticated-orcid": false,
+        "given": "Raja V.",
+        "family": "Prasad",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Indian Institute of Information Technology, Sri City, India"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "Hrishikesh",
+        "family": "Venkataraman",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "Indian Institute of Information Technology, Sri City, India"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0003-3315-3081",
+        "authenticated-orcid": false,
+        "given": "Ramona",
+        "family": "Trestian",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "London Digital Twin Research Centre, Middlesex University, London, U.K"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-4105-2558",
+        "authenticated-orcid": false,
+        "given": "Huan X.",
+        "family": "Nguyen",
+        "sequence": "additional",
+        "affiliation": [
+          {
+            "name": "London Digital Twin Research Centre, Middlesex University, London, U.K"
+          }
+        ],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "IEEE Communications Surveys & Tutorials",
+    "volume": "24",
+    "issue": "4",
+    "pages": "2255-2291",
+    "article": "",
+    "doi": "10.1109/comst.2022.3208773",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.1109/comst.2022.3208773"
+  },
+  {
+    "title": "State-of-the-art survey on digital twin implementations",
+    "authors": [
+      {
+        "given": "Y. K.",
+        "family": "Liu",
+        "sequence": "first",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "ORCID": "https://orcid.org/0000-0002-9569-3350",
+        "authenticated-orcid": false,
+        "given": "S. K.",
+        "family": "Ong",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      },
+      {
+        "given": "A. Y. C.",
+        "family": "Nee",
+        "sequence": "additional",
+        "affiliation": [],
+        "role": [
+          {
+            "vocabulary": "crossref",
+            "role": "author"
+          }
+        ]
+      }
+    ],
+    "year": 2022,
+    "venue": "Advances in Manufacturing",
+    "volume": "10",
+    "issue": "1",
+    "pages": "1-23",
+    "article": "",
+    "doi": "10.1007/s40436-021-00375-w",
+    "type": "journal-article",
+    "source": "https://api.crossref.org/works/10.1007/s40436-021-00375-w"
+  }
+]

@@ -8,6 +8,7 @@ Wildlife Sentinel combines real-time **computer vision (YOLOv8)** and **acoustic
 
 See [the interface refresh notes](docs/ui-refresh.md) for changed files, run commands and verification details.
 See [the reliability and security audit](docs/audit-fixes.md) for verified fixes, regression tests and backend restart notes.
+See [the object-recall improvement report](docs/recall-improvement.md) for the detailed still-image scan, measured gains and processing tradeoffs.
 
 ## 1. System Architecture
 
