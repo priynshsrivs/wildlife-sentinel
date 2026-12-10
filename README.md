@@ -13,8 +13,11 @@ Wildlife Sentinel combines real-time **computer vision (YOLOv8)** and **acoustic
 
 ---
 
+**New for the final presentation:** see [the final upgrade notes](docs/final-upgrade.md) for the live microphone sensor, the keyless reserve map, vision–audio fusion, bounded TDOA triangulation, the offline queue bridge, the glass interface and a 5-minute demo script.
+
 See [the interface refresh notes](docs/ui-refresh.md) for changed files, run commands and verification details.
 See [the reliability and security audit](docs/audit-fixes.md) for verified fixes, regression tests and backend restart notes.
+See [the object-recall improvement report](docs/recall-improvement.md) for the detailed still-image scan, measured gains and processing tradeoffs.
 
 ## 1. System Architecture
 
@@ -286,7 +289,7 @@ To also launch the optional local webcam streamer:
 python -m scripts.launch --camera
 ```
 
-Open `http://127.0.0.1:5174` in your browser. Copy your `ADMIN_API_TOKEN` or `OPERATOR_API_TOKEN` from `.env` to sign into the dashboard.
+Open `http://127.0.0.1:5174` in your browser. On this computer the dashboard opens directly, without a token: the backend grants the `LOCAL_OPEN_ACCESS_ROLE` (default `admin`) only to requests from a loopback address with a loopback `Host`, no reverse-proxy forwarding headers, a loopback `Origin` if one is sent, and the dashboard's `X-Sentinel-Client` header (other websites cannot add it without a CORS preflight the backend refuses). Cameras, the audio service and other machines still need role tokens. Set `LOCAL_OPEN_ACCESS=false` in `.env` to bring back the token sign-in screen, for example before serving the dashboard to a network.
 
 ---
 

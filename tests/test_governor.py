@@ -1,4 +1,3 @@
-import pytest
 from ai_service.governor import AIComputeGovernor
 
 

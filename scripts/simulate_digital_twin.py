@@ -9,7 +9,6 @@ Simulates end-to-end operational scenarios:
 """
 
 import sys
-import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -17,13 +16,10 @@ sys.path.insert(0, str(ROOT))
 
 import numpy as np
 from ai_service.acoustic_localization import AcousticSensorNode, AcousticTriangulationSolver
-from ai_service.behavior import BehaviorAnalyzer
-from ai_service.evidence import EvidenceTimeline
 from ai_service.governor import AIComputeGovernor
 from ai_service.multi_camera import MultiCameraCorrelator
 from ai_service.offline_queue import DelayTolerantQueue
 from ai_service.tamper import SensorTamperDetector
-from types import SimpleNamespace
 
 
 def run_digital_twin_simulation():
@@ -100,22 +96,37 @@ def run_digital_twin_simulation():
     # Scenario 4: Edge Offline Resilience & Delay-Tolerant Delivery
     # -------------------------------------------------------------------------
     print("\n[Scenario 4] Edge Offline Resilience & Delay-Tolerant Sync...")
-    offline_queue = DelayTolerantQueue(ROOT / "data" / "sim_edge_queue.db")
-    # Simulate network drop
-    print("  * Network disconnected: enqueuing high-threat detection locally...")
-    item_id = offline_queue.enqueue(
-        payload={"camera_id": "CAM_SOLITARY", "label": "person", "threat": "HIGH"},
-        threat_level="HIGH",
-    )
-    assert offline_queue.pending_count() >= 1
+    import tempfile
+    from ai_service.offline_queue import QueueBridge, RetryableDeliveryError, ACKNOWLEDGED
 
-    # Simulate network reconnection
-    print("  * Network restored: syncing pending alerts with backend...")
-    pending = offline_queue.get_pending()
-    for item in pending:
-        offline_queue.mark_synced(item.item_id)
-    assert offline_queue.pending_count() == 0
-    print("  * Status: PASSED (All offline alerts synced with idempotency verification)")
+    clock = [1000.0]
+    with tempfile.TemporaryDirectory() as tmp:
+        offline_queue = DelayTolerantQueue(
+            Path(tmp) / "sim_edge_queue.db", clock=lambda: clock[0], max_attempts=6
+        )
+        print("  * Network disconnected: enqueuing 3 detections locally (one sent twice)...")
+        for n in range(3):
+            offline_queue.submit({"camera_id": "COMPUTER_1", "label": "person", "n": n}, "HIGH", f"EVT-{n}")
+        duplicate = offline_queue.submit({"camera_id": "COMPUTER_1", "label": "person", "n": 0}, "HIGH", "EVT-0")
+        assert not duplicate.created and offline_queue.pending_count() == 3
+
+        uplink = {"up": False}
+        received = set()
+
+        def send(item):
+            if not uplink["up"]:
+                raise RetryableDeliveryError("uplink down")
+            received.add(item.item_id)  # receiver dedupes by idempotency key
+
+        bridge = QueueBridge(offline_queue, send)
+        report = bridge.drain_once()
+        print(f"  * Drain while offline: retried={report.retried}, acknowledged={report.acknowledged}")
+        uplink["up"] = True
+        clock[0] += 3600  # past every backoff deadline
+        report = bridge.drain_once()
+        print(f"  * Network restored: acknowledged={report.acknowledged}; counts={offline_queue.counts()}")
+        assert offline_queue.counts()[ACKNOWLEDGED] == 3 and received == {"EVT-0", "EVT-1", "EVT-2"}
+    print("  * Status: PASSED (bridge retried with backoff, then delivered each event exactly once)")
 
     # -------------------------------------------------------------------------
     # Scenario 5: Battery Depletion & AI Compute Governor

@@ -9,7 +9,7 @@ Measures Precision, Recall, F1, Stage 0 motion filtering savings, and Stage 2 es
 import sys
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
