@@ -43,6 +43,16 @@ at 1 ms jitter stays under 0.6 m mean (test `test_bounded_solver_meets_objective
   creates a **Fused** incident only when it raises the risk above both inputs,
   so fusion never duplicates an alert.
 
+## No sign-in screen on this computer
+
+The dashboard opens without a token when it runs on the same computer as the
+backend. Token-less requests get `LOCAL_OPEN_ACCESS_ROLE` (default `admin`)
+only if they come from a loopback address with a loopback `Host`, carry no
+reverse-proxy forwarding headers, send a loopback `Origin` (if any) and include
+the `X-Sentinel-Client: dashboard` header. Other websites cannot add that
+header without a CORS preflight the backend refuses. A wrong token never falls
+back to open access. Set `LOCAL_OPEN_ACCESS=false` to restore the token screen.
+
 ## Interface
 
 - Glass panels, a slowly moving aurora background and a scroll progress bar.
@@ -56,7 +66,7 @@ at 1 ms jitter stays under 0.6 m mean (test `test_bounded_solver_meets_objective
 
 ## Demo script (about 5 minutes)
 
-1. `start.bat`, sign in, **Enter Sentinel**. Collapse and expand the sidebar
+1. `start.bat`, then **Enter Sentinel** (no token needed on this computer). Collapse and expand the sidebar
    (Ctrl+B).
 2. **Camera Hub → Live Sensors**: start the camera and the microphone. Clap
    or play a gunshot clip near the laptop. Watch the spectrum, the YAMNet
