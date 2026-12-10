@@ -109,7 +109,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=config.FRONTEND_ORIGINS,
     allow_methods=["GET", "POST", "DELETE"],
-    allow_headers=["Authorization", "Content-Type"],
+    allow_headers=["Authorization", "Content-Type", "Idempotency-Key", "X-Sentinel-Client"],
     expose_headers=["X-Next-Cursor"],
 )
 
@@ -317,8 +317,9 @@ def websocket_ticket(request: Request):
 
 
 @app.get("/api/auth/me")
-def current_identity(role=Depends(identity)):
-    return {"role": role}
+def current_identity(request: Request, role=Depends(identity)):
+    tokenless = not request.headers.get("authorization")
+    return {"role": role, "open_access": tokenless}
 
 
 @app.websocket("/ws/alerts")
