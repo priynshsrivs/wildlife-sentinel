@@ -2,7 +2,7 @@
 
 from starlette.middleware.body_limit import RequestBodyLimitMiddleware
 from starlette.responses import JSONResponse
-from backend.security import token_role
+from backend.security import local_role, token_role
 
 
 class BodyLimitMiddleware(RequestBodyLimitMiddleware):
@@ -18,6 +18,13 @@ class BodyLimitMiddleware(RequestBodyLimitMiddleware):
             header = dict(scope["headers"]).get(b"authorization", b"").decode("latin1")
             scheme, _, credential = header.partition(" ")
             role = token_role(credential.strip() if scheme.lower() == "bearer" else "")
+            if role is None and not header:
+                headers = {
+                    key.decode("latin1").lower(): value.decode("latin1")
+                    for key, value in scope["headers"]
+                }
+                client = scope.get("client") or ("", 0)
+                role = local_role(client[0], headers)
             if role is None:
                 return await JSONResponse(
                     {"detail": "Authentication required"},

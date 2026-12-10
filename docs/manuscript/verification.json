@@ -1,0 +1,26 @@
+{
+  "pdf_pages": 6,
+  "abstract_words": 202,
+  "references_total": 60,
+  "scholarly_sources": 54,
+  "journal_articles": 53,
+  "proceedings_articles": 1,
+  "recent_scholarly_sources": 54,
+  "recent_share_percent": 100,
+  "gap_count": 5,
+  "objective_count": 4,
+  "visual_review": "All six final pages inspected; no clipping observed.",
+  "latex_compile": "Successful using built-in editor compiler.",
+  "pdf_sha256": "ba6f46ea825ff29803c0c8b7d116bad2ed61133d52fa27aa0232c81eb9d7ce32",
+  "code_revision": "9d2be76b9d3ed78e6a799c19aad742fcd72a50b1",
+  "unit_tests": {
+    "passed": 155,
+    "skipped": 1,
+    "warnings": 2,
+    "elapsed_seconds": 16.2
+  },
+  "new_results": "sitl_results.json",
+  "geometric_results": "software_check_results.json",
+  "hardware_available": false,
+  "O4_status": "Partially verified; maximum at concurrency 8 exceeded 500 ms; browser rendering unmeasured."
+}

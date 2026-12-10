@@ -23,6 +23,9 @@ def client(store, monkeypatch):
         {"viewer": "test-viewer", "operator": "test-operator", "admin": "test-admin"},
     )
     monkeypatch.setattr(security, "SERVICE_TOKEN", "test-service")
+    from ai_service.association import EventAssociator
+
+    monkeypatch.setattr(main, "associator", EventAssociator())
     main.limiter.enabled = False
     manager.connections.clear()
     manager.pending.clear()

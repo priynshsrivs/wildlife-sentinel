@@ -33,7 +33,6 @@ import time
 from pathlib import Path
 import numpy as np
 import psutil
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
