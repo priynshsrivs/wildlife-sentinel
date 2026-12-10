@@ -1,4 +1,3 @@
-import pytest
 from ai_service.xai import generate_explainable_alert
 
 

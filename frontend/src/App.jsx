@@ -1,22 +1,20 @@
 import { mergeAlert } from "./utils/alerts";
 import { lazy, Suspense } from "react";
-import markerIcon from "leaflet/dist/images/marker-icon.png";
-import markerRetina from "leaflet/dist/images/marker-icon-2x.png";
-import markerShadow from "leaflet/dist/images/marker-shadow.png";
 import DashboardPage from "./pages/DashboardPage";
-import CameraPage from "./pages/CameraPage";
-import MonitoringPage from "./pages/MonitoringPage";
-import AlertsPage from "./pages/AlertsPage";
+const CameraPage = lazy(() => import("./pages/CameraPage"));
+const MonitoringPage = lazy(() => import("./pages/MonitoringPage"));
+const AlertsPage = lazy(() => import("./pages/AlertsPage"));
 const MapPage = lazy(() => import("./pages/MapPage"));
 const AnalyticsPage = lazy(() => import("./pages/AnalyticsPage"));
-import CamerasPage from "./pages/CamerasPage";
-import SettingsPage from "./pages/SettingsPage";
+const CamerasPage = lazy(() => import("./pages/CamerasPage"));
+const SettingsPage = lazy(() => import("./pages/SettingsPage"));
 import ClearLogsDialog from "./components/ClearLogsDialog";
 import IncidentDialog from "./components/IncidentDialog";
 import ComputeModeBadge from "./components/ComputeModeBadge";
+import Sidebar from "./components/Sidebar";
+import { useScrollReveal, useScrollProgress } from "./hooks/useScrollReveal";
 
 import LandingExperience from "./pages/LandingExperience";
-import StatusBadge from "./components/StatusBadge";
 
 import GlassButton from "./components/GlassButton";
 import GlobalStyles from "./components/GlobalStyles";
@@ -40,7 +38,6 @@ import trespasserImage from "./assets/trespasser.webp";
 import poachingBg from "./assets/poaching-bg.webp";
 import trespasserBg from "./assets/trespasser-bg.webp";
 
-import "leaflet/dist/leaflet.css";
 
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -52,33 +49,16 @@ import {
   BarChart3,
   Video,
   Settings as SettingsIcon,
-  ShieldAlert,
   RefreshCw,
   Trash2,
   Server,
-  LogOut,
-  X,
   Menu,
-  ChevronRight,
 } from "lucide-react";
 
-import L from "leaflet";
 
 /* =========================================================
 CONFIGURATION
 ========================================================= */
-
-/* =========================================================
-LEAFLET ICON FIX
-========================================================= */
-
-delete L.Icon.Default.prototype._getIconUrl;
-
-L.Icon.Default.mergeOptions({
-  iconRetinaUrl: markerRetina,
-  iconUrl: markerIcon,
-  shadowUrl: markerShadow,
-});
 
 /* =========================================================
 ANIMATIONS
@@ -98,6 +78,17 @@ export default function App({ role = "viewer", onSignOut }) {
   const [direction, setDirection] = useState(1);
 
   const [mobileMenu, setMobileMenu] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => {
+    try {
+      return localStorage.getItem("sentinel.sidebar.collapsed") === "1";
+    } catch {
+      return false;
+    }
+  });
+  const [fusionKey, setFusionKey] = useState(0);
+  const [deliveryMs, setDeliveryMs] = useState(null);
+  const mainRef = useRef(null);
+  const scrollProgress = useScrollProgress();
 
   const [alerts, setAlerts] = useState([]);
 
@@ -414,21 +405,36 @@ INITIAL DATA + WEBSOCKET
         }
 
         socket.onopen = () => {
-          console.log("[WS] Connected to alert stream");
-
           setWsConnected(true);
+          // WebSocket delivery is not a durable log: reconcile from the
+          // persisted incidents after every (re)connect so nothing sent
+          // while disconnected is missed.
+          fetchAllData(true);
         };
 
         socket.onmessage = (event) => {
           try {
             const message = JSON.parse(event.data);
-            if (message.event_id)
-              socket.send(
-                JSON.stringify({ type: "ACK", event_id: message.event_id }),
+            const receivedAt = performance.now();
+            // Acknowledge only after React has applied and painted the
+            // update (two animation frames), so the ACK means "displayed"
+            // rather than merely "received by the socket".
+            const acknowledge = () => {
+              if (!message.event_id) return;
+              requestAnimationFrame(() =>
+                requestAnimationFrame(() => {
+                  setDeliveryMs(Math.round(performance.now() - receivedAt));
+                  if (socket.readyState === 1)
+                    socket.send(
+                      JSON.stringify({ type: "ACK", event_id: message.event_id }),
+                    );
+                }),
               );
+            };
             if (message.type === "CLEAR_ALERTS") {
               alertRevision.current++;
               setAlerts([]);
+              acknowledge();
             }
 
             if (["NEW_ALERT", "UPDATE_ALERT"].includes(message.type)) {
@@ -436,11 +442,13 @@ INITIAL DATA + WEBSOCKET
                 message.payload || message.data || message.alert || null;
 
               if (!incomingAlert) {
+                acknowledge();
                 return;
               }
 
               alertRevision.current++;
               setAlerts((prev) => mergeAlert(prev, incomingAlert));
+              acknowledge();
               if (incomingAlert.resolved)
                 showToast("Incident resolved", "success");
               else if (message.type === "NEW_ALERT")
@@ -463,8 +471,6 @@ INITIAL DATA + WEBSOCKET
         };
 
         socket.onclose = () => {
-          console.warn("[WS] Disconnected");
-
           setWsConnected(false);
 
           /*
@@ -579,6 +585,7 @@ WEBCAM AI CAPTURE
         const result = await detectionResponse.json();
 
         setWebcamDetection(result);
+        if (result.fusion) setFusionKey((k) => k + 1);
       } else {
         throw new Error("Inference unavailable");
       }
@@ -881,48 +888,35 @@ ANALYTICS FALLBACK DATA
 NAVIGATION
 ===================================================== */
 
-  const navigation = [
+  const navGroups = [
     {
-      id: "dashboard",
-      label: "Dashboard",
-      icon: <LayoutDashboard size={18} />,
+      title: "Monitor",
+      items: [
+        { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+        { id: "monitoring", label: "Live Monitoring", icon: Video },
+        { id: "map", label: "Reserve Map", icon: MapIcon },
+      ],
     },
     {
-      id: "camera",
-      label: "Camera Hub",
-      icon: <CameraIcon size={18} />,
+      title: "Respond",
+      items: [
+        { id: "alert", label: "Threat Alerts", icon: TriangleAlert },
+        { id: "camera", label: "Camera Hub", icon: CameraIcon },
+      ],
     },
     {
-      id: "monitoring",
-      label: "Live Monitoring",
-      icon: <Video size={18} />,
+      title: "Insights",
+      items: [
+        { id: "analytics", label: "Analytics", icon: BarChart3 },
+        { id: "cameras", label: "Camera Network", icon: Server },
+      ],
     },
     {
-      id: "alert",
-      label: "Threat Alerts",
-      icon: <TriangleAlert size={18} />,
-    },
-    {
-      id: "map",
-      label: "Reserve Map",
-      icon: <MapIcon size={18} />,
-    },
-    {
-      id: "analytics",
-      label: "Analytics",
-      icon: <BarChart3 size={18} />,
-    },
-    {
-      id: "cameras",
-      label: "Camera Network",
-      icon: <Server size={18} />,
-    },
-    {
-      id: "settings",
-      label: "Settings",
-      icon: <SettingsIcon size={18} />,
+      title: "System",
+      items: [{ id: "settings", label: "Settings", icon: SettingsIcon }],
     },
   ];
+  const navigation = navGroups.flatMap((group) => group.items);
 
   const currentTitle =
     navigation.find((item) => item.id === activeTab)?.label || "Dashboard";
@@ -937,6 +931,39 @@ NAVIGATION
     settings: "Detection threshold, geofence and alert delivery",
   };
   const unresolvedCount = alerts.filter((alert) => !alert.resolved).length;
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("sentinel.sidebar.collapsed", collapsed ? "1" : "0");
+    } catch {
+      /* storage unavailable (private mode): keep the in-memory choice */
+    }
+  }, [collapsed]);
+
+  useEffect(() => {
+    const onKey = (event) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "b") {
+        const tag = event.target?.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || event.target?.isContentEditable) return;
+        event.preventDefault();
+        setCollapsed((value) => !value);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }, [activeTab, viewMode]);
+
+  useScrollReveal(mainRef, [activeTab, viewMode]);
+
+  const navigate = (tab, subTab) => {
+    setActiveTab(tab);
+    if (subTab) setCameraSubTab(subTab);
+    setMobileMenu(false);
+  };
 
   /* =====================================================
 LANDING
@@ -963,219 +990,41 @@ MAIN DASHBOARD
         Skip to main content
       </a>
       <div
-        className="sentinel-app"
-        style={{
-          display: "flex",
-          minHeight: "100vh",
-          alignItems: "stretch",
-          background: COLORS.bg,
-          color: COLORS.text,
-          overflow: "visible",
-        }}
+        className={`sentinel-app sx-shell ${collapsed ? "sx-collapsed" : ""}`}
       >
-        {/* =================================================
-        SIDEBAR
-    ================================================= */}
-
-        <aside
-          className="desktop-sidebar"
-          style={{
-            width: 250,
-            flexShrink: 0,
-            background: COLORS.sidebar,
-            borderRight: "1px solid rgba(255,255,255,.07)",
-            padding: "22px 14px",
-            display: "flex",
-            flexDirection: "column",
-            position: "sticky",
-            top: 0,
-            height: "100vh",
-            alignSelf: "flex-start",
-            overflow: "visible",
-            zIndex: 50,
-          }}
-        >
-          {/* Brand */}
-          <div
-            style={{
-              padding: "0 8px 23px",
-              borderBottom: "1px solid rgba(255,255,255,.07)",
-              display: "flex",
-              alignItems: "center",
-              gap: 11,
-            }}
-          >
-            <div
-              style={{
-                width: 39,
-                height: 39,
-                borderRadius: 11,
-                display: "grid",
-                placeItems: "center",
-                background: "rgba(74,222,128,.08)",
-                border: "1px solid rgba(74,222,128,.18)",
-              }}
-            >
-              <ShieldAlert size={22} color="#4ade80" />
-            </div>
-
-            <div className="sidebar-label">
-              <div
-                style={{
-                  fontWeight: 800,
-                  fontSize: 16,
-                }}
-              >
-                SENTINEL
-              </div>
-
-              <div
-                style={{
-                  color: COLORS.dim,
-                  fontSize: 10,
-                  marginTop: 2,
-                }}
-              >
-                COMMAND CENTER
-              </div>
-            </div>
-          </div>
-
-          {/* Navigation */}
-          <div className="sidebar-label nav-caption">WORKSPACE</div>
-          <nav
-            aria-label="Main navigation"
-            style={{
-              marginTop: 17,
-              display: "flex",
-              flexDirection: "column",
-              gap: 4,
-            }}
-          >
-            {navigation.map((item) => {
-              const active = activeTab === item.id;
-
-              return (
-                <button
-                  key={item.id}
-                  title={item.label}
-                  aria-label={item.label}
-                  aria-current={active ? "page" : undefined}
-                  className={`nav-item ${active ? "nav-item-active" : ""}`}
-                  onClick={() => {
-                    setActiveTab(item.id);
-                    setMobileMenu(false);
-                  }}
-                  style={{
-                    width: "100%",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 12,
-                    padding: "11px 13px",
-                    borderRadius: 9,
-                    border: active
-                      ? "1px solid rgba(74,222,128,.18)"
-                      : "1px solid transparent",
-                    background: active ? "rgba(74,222,128,.08)" : "transparent",
-                    color: active ? "#4ade80" : COLORS.muted,
-                    cursor: "pointer",
-                    textAlign: "left",
-                    fontSize: 13,
-                    fontWeight: active ? 700 : 500,
-                    transition: "all .2s ease",
-                  }}
-                >
-                  {item.icon}
-
-                  <span className="sidebar-label">{item.label}</span>
-
-                  {item.id === "alert" && unresolvedCount > 0 && (
-                    <span
-                      className="nav-count sidebar-label"
-                      aria-label={`${unresolvedCount} unresolved`}
-                    >
-                      {unresolvedCount}
-                    </span>
-                  )}
-
-                  {active && item.id !== "alert" && (
-                    <ChevronRight
-                      className="sidebar-label"
-                      size={15}
-                      style={{
-                        marginLeft: "auto",
-                      }}
-                    />
-                  )}
-                </button>
-              );
-            })}
-          </nav>
-
-          {/* Bottom system status */}
-          <div className="sidebar-footer sidebar-label">
-            <ComputeModeBadge
-              variant="panel"
-              mode={health?.compute_mode}
-              reason={health?.compute_mode_reason}
-            />
-            <div className="sidebar-status">
-              <StatusBadge
-                status={wsConnected ? "CONNECTED" : "OFFLINE"}
-                label={wsConnected ? "Telemetry live" : "Stream offline"}
-              />
-              <span className="role-chip" title="Your access level">
-                {role}
-              </span>
-            </div>
-            {onSignOut && (
-              <button className="sidebar-signout" onClick={onSignOut}>
-                <LogOut size={14} />
-                Sign out
-              </button>
-            )}
-          </div>
-        </aside>
+        <div className="sx-aurora" aria-hidden="true">
+          <i />
+          <i />
+          <i />
+        </div>
+        <div
+          className="sx-progress"
+          style={{ transform: `scaleX(${scrollProgress})` }}
+          aria-hidden="true"
+        />
+        <Sidebar
+          groups={navGroups}
+          activeTab={activeTab}
+          onNavigate={navigate}
+          collapsed={collapsed}
+          onToggleCollapsed={() => setCollapsed((value) => !value)}
+          mobileOpen={mobileMenu}
+          onCloseMobile={() => setMobileMenu(false)}
+          unresolvedCount={unresolvedCount}
+          health={health}
+          wsConnected={wsConnected}
+          role={role}
+          onSignOut={onSignOut}
+        />
 
         {/* =================================================
         MAIN
     ================================================= */}
 
-        <main
-          id="main-content"
-          className="main-content"
-          style={{
-            flex: 1,
-            minWidth: 0,
-            overflow: "visible",
-            overflowX: "clip",
-            position: "relative",
-            padding: "27px clamp(20px, 4vw, 48px)",
-
-            backgroundColor: COLORS.bg,
-          }}
-        >
-          <div
-            className="ambient-glow"
-            style={{
-              top: -420,
-              left: "25%",
-            }}
-          />
+        <main id="main-content" className="sx-main" ref={mainRef}>
 
           {/* Header */}
-          <header
-            className="workspace-header"
-            style={{
-              position: "relative",
-              zIndex: 5,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              gap: 20,
-              marginBottom: 28,
-            }}
-          >
+          <header className="workspace-header sx-header">
             <div
               style={{
                 display: "flex",
@@ -1187,16 +1036,8 @@ MAIN DASHBOARD
                 className="mobile-menu-toggle"
                 aria-label={mobileMenu ? "Close navigation" : "Open navigation"}
                 aria-expanded={mobileMenu}
-                aria-controls="mobile-navigation"
+                aria-controls="primary-navigation"
                 onClick={() => setMobileMenu(!mobileMenu)}
-                style={{
-                  display: "none",
-                  background: "rgba(255,255,255,.05)",
-                  color: "#fff",
-                  border: "1px solid rgba(255,255,255,.1)",
-                  borderRadius: 8,
-                  padding: 9,
-                }}
               >
                 <Menu size={18} />
               </button>
@@ -1248,6 +1089,14 @@ MAIN DASHBOARD
                 mode={health?.compute_mode}
                 reason={health?.compute_mode_reason}
               />
+              {deliveryMs != null && (
+                <span
+                  className="glass-panel header-stream header-latency"
+                  title="Time from WebSocket receipt to the update being painted (manuscript O4)"
+                >
+                  RENDER {deliveryMs} ms
+                </span>
+              )}
               <span
                 className="glass-panel header-stream"
                 style={{
@@ -1303,83 +1152,8 @@ MAIN DASHBOARD
             </div>
           </header>
 
-          {/* Mobile nav */}
-          <AnimatePresence>
-            {mobileMenu && (
-              <motion.div
-                id="mobile-navigation"
-                className="mobile-navigation"
-                role="navigation"
-                aria-label="Mobile navigation"
-                initial={{
-                  opacity: 0,
-                  y: -10,
-                }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                exit={{
-                  opacity: 0,
-                  y: -10,
-                }}
-                style={{
-                  position: "absolute",
-                  top: 80,
-                  left: 20,
-                  right: 20,
-                  zIndex: 100,
-                  padding: 12,
-                  background: "#07100b",
-                  border: "1px solid rgba(255,255,255,.1)",
-                  borderRadius: 12,
-                }}
-              >
-                <button
-                  className="mobile-navigation-close"
-                  aria-label="Close navigation"
-                  onClick={() => setMobileMenu(false)}
-                >
-                  <X size={18} />
-                </button>
-                {navigation.map((item) => (
-                  <button
-                    key={item.id}
-                    onClick={() => {
-                      setActiveTab(item.id);
-                      setMobileMenu(false);
-                    }}
-                    style={{
-                      width: "100%",
-                      padding: 12,
-                      display: "flex",
-                      gap: 10,
-                      alignItems: "center",
-                      background:
-                        activeTab === item.id
-                          ? "rgba(74,222,128,.08)"
-                          : "transparent",
-                      color: activeTab === item.id ? "#4ade80" : COLORS.muted,
-                      border: "none",
-                      borderRadius: 8,
-                      textAlign: "left",
-                    }}
-                  >
-                    {item.icon}
-                    {item.label}
-                  </button>
-                ))}
-                {onSignOut && (
-                  <button className="sidebar-signout" onClick={onSignOut}>
-                    <LogOut size={14} />
-                    Sign out
-                  </button>
-                )}
-              </motion.div>
-            )}
-          </AnimatePresence>
-
           {/* Page content */}
+          <Suspense fallback={<div className="page-loading" role="status">Loading view…</div>}>
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}
@@ -1411,11 +1185,7 @@ MAIN DASHBOARD
                 <DashboardPage
                   backendOnline={backendOnline}
                   wsConnected={wsConnected}
-                  onNavigate={(tab, subTab) => {
-                    setActiveTab(tab);
-                    if (subTab) setCameraSubTab(subTab);
-                    setMobileMenu(false);
-                  }}
+                  onNavigate={navigate}
                   activeSlide={activeSlide}
                   alerts={alerts}
                   direction={direction}
@@ -1454,6 +1224,9 @@ MAIN DASHBOARD
                   videoInputRef={videoInputRef}
                   webcamDetection={webcamDetection}
                   webcamRef={webcamRef}
+                  location={location}
+                  fusionKey={fusionKey}
+                  onAudioResult={() => setFusionKey((k) => k + 1)}
                 />
               )}
 
@@ -1493,7 +1266,7 @@ MAIN DASHBOARD
           ================================================= */}
 
               {activeTab === "map" && (
-                <Suspense fallback={<p>Loading view…</p>}>
+                <>
                   <MapPage
                     alerts={alerts}
                     cameras={cameras}
@@ -1503,7 +1276,7 @@ MAIN DASHBOARD
                     rangerHQ={rangerHQ}
                     requestLocation={requestLocation}
                   />
-                </Suspense>
+                </>
               )}
 
               {/* =================================================
@@ -1511,7 +1284,7 @@ MAIN DASHBOARD
           ================================================= */}
 
               {activeTab === "analytics" && (
-                <Suspense fallback={<p>Loading view…</p>}>
+                <>
                   <AnalyticsPage
                     analytics={analytics}
                     hourlyData={hourlyData}
@@ -1519,7 +1292,7 @@ MAIN DASHBOARD
                     speciesData={speciesData}
                     stats={stats}
                   />
-                </Suspense>
+                </>
               )}
 
               {/* =================================================
@@ -1552,6 +1325,7 @@ MAIN DASHBOARD
               )}
             </motion.div>
           </AnimatePresence>
+          </Suspense>
         </main>
       </div>
 
@@ -1610,8 +1384,10 @@ MAIN DASHBOARD
               bottom: 20,
               zIndex: 2000,
               padding: "13px 17px",
-              borderRadius: 10,
-              background: "#07100b",
+              borderRadius: 14,
+              background: "rgba(7,16,11,.72)",
+              backdropFilter: "blur(16px) saturate(140%)",
+              WebkitBackdropFilter: "blur(16px) saturate(140%)",
               border: `1px solid ${
                 toast.type === "danger"
                   ? "rgba(239,68,68,.3)"

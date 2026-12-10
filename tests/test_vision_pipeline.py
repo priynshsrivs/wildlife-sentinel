@@ -1,6 +1,5 @@
 from datetime import datetime, timezone
 import numpy as np
-import pytest
 from PIL import Image
 
 from ai_service.context import (
@@ -12,8 +11,6 @@ from ai_service.context import (
 from ai_service.low_light import analyze_and_enhance_low_light
 from ai_service.motion import MotionDetector
 from ai_service.taxonomy import (
-    ALL_THREAT_CLASSES,
-    WILDLIFE_CLASSES,
     classify_detection_level,
     filter_detections_by_mode,
 )

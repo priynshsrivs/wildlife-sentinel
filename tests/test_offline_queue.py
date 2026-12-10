@@ -1,4 +1,3 @@
-import pytest
 from ai_service.offline_queue import DelayTolerantQueue
 
 
