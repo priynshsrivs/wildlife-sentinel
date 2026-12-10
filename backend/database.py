@@ -8,7 +8,7 @@ import json
 import logging
 import sqlite3
 import uuid
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from sentinel_config import (
@@ -91,7 +91,7 @@ class Store:
     def initialize(self):
         self.path.parent.mkdir(parents=True, exist_ok=True)
         if self.path.exists():
-            with sqlite3.connect(self.path, timeout=15) as source:
+            with closing(sqlite3.connect(self.path, timeout=15)) as source:
                 has_version = source.execute(
                     "SELECT 1 FROM sqlite_master WHERE name='schema_migrations'"
                 ).fetchone()
@@ -105,10 +105,10 @@ class Store:
                 if (version or 0) < 2:
                     backup = self.path.with_name(self.path.name + ".pre-v2.bak")
                     if not backup.exists():
-                        with sqlite3.connect(backup) as target:
+                        with closing(sqlite3.connect(backup)) as target:
                             source.backup(target)
         self.media_dir.mkdir(parents=True, exist_ok=True)
-        with sqlite3.connect(self.path, timeout=15) as db:
+        with closing(sqlite3.connect(self.path, timeout=15)) as db:
             db.execute("PRAGMA journal_mode=WAL")
         with self.connection(write=True) as db:
             db.execute(
@@ -261,6 +261,41 @@ class Store:
                 db.execute(
                     "INSERT INTO schema_migrations VALUES (3,?)", (iso(utcnow()),)
                 )
+            if version < 4:
+                # Idempotency keys from edge queue bridges: a retried delivery
+                # returns the original receipt instead of a second incident.
+                db.execute(
+                    """
+                    CREATE TABLE IF NOT EXISTS edge_receipts (
+                        idempotency_key TEXT PRIMARY KEY,
+                        payload_sha256 TEXT NOT NULL,
+                        alert_id TEXT,
+                        received_at TEXT NOT NULL
+                    )
+                    """
+                )
+                db.execute(
+                    "INSERT INTO schema_migrations VALUES (4,?)", (iso(utcnow()),)
+                )
+
+    def edge_receipt(self, key):
+        with self.connection() as db:
+            row = db.execute(
+                "SELECT * FROM edge_receipts WHERE idempotency_key=?", (key,)
+            ).fetchone()
+        return dict(row) if row else None
+
+    def record_edge_receipt(self, key, digest, alert_id):
+        """Insert-or-ignore; returns the stored row (the first writer wins)."""
+        with self.connection(write=True) as db:
+            db.execute(
+                "INSERT OR IGNORE INTO edge_receipts VALUES (?,?,?,?)",
+                (key, digest, alert_id, iso(utcnow())),
+            )
+            row = db.execute(
+                "SELECT * FROM edge_receipts WHERE idempotency_key=?", (key,)
+            ).fetchone()
+        return dict(row)
 
     def write_image(self, name, data):
         target = self.media_dir / name

@@ -2,22 +2,22 @@
  {
   "trials": 300,
   "clock_sigma_ms": 0.1,
-  "mean_error_m": 0.46,
-  "median_error_m": 0.47,
-  "p90_error_m": 0.69
+  "mean_error_m": 0.12,
+  "median_error_m": 0.07,
+  "p90_error_m": 0.27
  },
  {
   "trials": 300,
   "clock_sigma_ms": 1.0,
-  "mean_error_m": 1.28,
-  "median_error_m": 0.89,
+  "mean_error_m": 1.16,
+  "median_error_m": 0.69,
   "p90_error_m": 2.75
  },
  {
   "trials": 300,
   "clock_sigma_ms": 5.0,
-  "mean_error_m": 5.88,
-  "median_error_m": 3.38,
-  "p90_error_m": 13.97
+  "mean_error_m": 5.83,
+  "median_error_m": 3.42,
+  "p90_error_m": 13.87
  }
 ]

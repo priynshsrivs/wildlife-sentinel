@@ -1,4 +1,3 @@
-import pytest
 from ai_service.acoustic_localization import (
     AcousticSensorNode,
     AcousticTriangulationSolver,

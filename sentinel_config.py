@@ -72,6 +72,9 @@ MAX_VIDEO_SECONDS = 120
 MAX_VIDEO_FRAMES = 7200
 MAX_SAMPLED_FRAMES = 120
 FUSION_CONFIDENCE_THRESHOLD = float(os.getenv("FUSION_CONFIDENCE_THRESHOLD", "0.3"))
+# Event-time association of vision and audio (ai_service/association.py).
+FUSION_WINDOW_SECONDS = float(os.getenv("FUSION_WINDOW_SECONDS", "8.0"))
+FUSION_ALLOWED_LATENESS_SECONDS = float(os.getenv("FUSION_ALLOWED_LATENESS_SECONDS", "4.0"))
 FUSION_WINDOW_SECONDS = 5
 DEFAULT_SETTINGS = {
     "confidence_threshold": 0.45,
@@ -111,6 +114,7 @@ CAMERAS = json.loads(
                 {"id": "CAM_MANUAL_FEED", "name": "Image Upload"},
                 {"id": "CAM_VIDEO_CCTV", "name": "Video Upload"},
                 {"id": "ACOUSTIC_EDGE_SENSOR_01", "name": "Audio Upload"},
+                {"id": "BROWSER_MICROPHONE", "name": "Live Microphone"},
             ]
         ),
     )

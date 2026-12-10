@@ -97,10 +97,6 @@ box-sizing: border-box;
     font-family: inherit;
   }
 
-  /* Direct OpenStreetMap tiles — no API key required. */
-  .sentinel-map .leaflet-tile-pane {
-    filter: brightness(.72) saturate(.72) contrast(1.06);
-  }
 
   .sentinel-map .leaflet-control-zoom {
     border: 0 !important;

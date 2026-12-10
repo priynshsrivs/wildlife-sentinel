@@ -8,7 +8,6 @@ Computes risk(cell, hour) across geographic grid cells based on:
 Protects sensitive wildlife by generalizing raw sightings to cell-level statistics.
 """
 
-from dataclasses import dataclass
 import math
 from typing import TypedDict
 

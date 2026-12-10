@@ -1,5 +1,4 @@
 from types import SimpleNamespace
-import pytest
 from ai_service.behavior import BehaviorAnalyzer
 
 
