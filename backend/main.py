@@ -36,6 +36,13 @@ from ai_service.governor import AIComputeGovernor
 from ai_service.heatmap import RiskHeatmapEngine
 from ai_service.multi_camera import MultiCameraCorrelator
 from ai_service.evidence import EvidenceTimeline
+from ai_service.association import EventAssociator, Observation
+from ai_service.acoustic_localization import (
+    AcousticSensorNode,
+    AcousticTriangulationSolver,
+    simulate_arrivals,
+)
+from ai_service.offline_queue import payload_digest
 from backend.hard_negatives import HardNegativeManager
 from backend import suspicion
 from backend.database import store, utcnow
@@ -59,6 +66,12 @@ heatmap_engine = RiskHeatmapEngine()
 multi_camera_correlator = MultiCameraCorrelator()
 hard_negative_mgr = HardNegativeManager(lambda: store.connection(write=True))
 evidence_timeline = EvidenceTimeline()
+associator = EventAssociator(
+    window_s=config.FUSION_WINDOW_SECONDS,
+    allowed_lateness_s=config.FUSION_ALLOWED_LATENESS_SECONDS,
+)
+ESCALATING = {"HIGH", "CRITICAL"}
+RISK_ORDER = {"LOW": 0, "MONITORED": 1, "MEDIUM": 2, "HIGH": 3, "CRITICAL": 4}
 
 log = logging.getLogger(__name__)
 logging.basicConfig(
@@ -181,6 +194,74 @@ async def ingest(payload, image=None, event_time=None):
     return receipt
 
 
+def _observation(modality, node, risk, confidence, detections, version, provenance, label=None):
+    return Observation(
+        modality=modality,
+        observed_at=utcnow().timestamp(),
+        risk_level=risk,
+        confidence=confidence,
+        latitude=node.latitude,
+        longitude=node.longitude,
+        sensor_id=node.camera_id,
+        label=label or (detections[0]["label"] if detections else None),
+        detections=[
+            {k: d.get(k) for k in ("label", "confidence", "bbox", "kind") if d.get(k) is not None}
+            for d in detections
+        ],
+        model_version=version,
+        provenance=provenance,
+    )
+
+
+async def associate(observation):
+    """Pair with the other modality at the same site; persist escalations.
+
+    Only a pairing that raises the risk above both inputs (for example two
+    confident HIGH inputs -> CRITICAL) creates a Fused incident, so fusion
+    never duplicates an alert one modality already raised.
+    """
+    try:
+        outcomes = await run_in_threadpool(associator.observe, observation)
+    except ValueError:
+        log.exception("association_failed")
+        return None
+    latest = None
+    for outcome in outcomes:
+        data = outcome.to_dict()
+        if outcome.outcome == "PAIRED":
+            latest = data
+            combined = data["combined_risk"]
+            inputs = [outcome.fusion["vision_risk"], outcome.fusion["audio_risk"]]
+            if combined in ESCALATING and RISK_ORDER[combined] > max(
+                RISK_ORDER.get(r, -1) for r in inputs
+            ):
+                vision_obs = outcome.vision or {}
+                detections = [
+                    {"label": d["label"], "confidence": d["confidence"],
+                     "kind": d.get("kind", "object"),
+                     **({"bbox": d["bbox"]} if d.get("bbox") else {})}
+                    for side in (outcome.vision, outcome.audio)
+                    for d in (side or {}).get("detections", [])
+                ][:100]
+                try:
+                    payload = Telemetry(
+                        camera_id=vision_obs.get("sensor_id") or observation.sensor_id,
+                        latitude=observation.latitude,
+                        longitude=observation.longitude,
+                        threat_level=combined,
+                        modality="Fused",
+                        detections=detections,
+                        vision_confidence=outcome.fusion["vision_confidence"],
+                        audio_confidence=outcome.fusion["audio_confidence"],
+                        model_versions={"fusion": outcome.fusion["risk_engine_version"]},
+                    )
+                    receipt = await ingest(payload)
+                    data["fused_alert_id"] = receipt["alert_id"]
+                except (ValidationError, ValueError):
+                    log.exception("fused_ingest_failed")
+    return latest
+
+
 async def process_camera(camera, image):
     async with inference_slots:
         settings = await run_in_threadpool(store.settings)
@@ -278,6 +359,34 @@ async def websocket_alerts(websocket: WebSocket):
 @app.post("/api/edge/telemetry", dependencies=[operate])
 @limiter.limit("60/minute")
 async def telemetry(request: Request, payload: Telemetry):
+    """Ingest edge telemetry. An ``Idempotency-Key`` header makes retries safe.
+
+    A queue bridge retrying after a lost response sends the same key; the
+    original receipt comes back with ``duplicate: true`` and no second incident.
+    Reusing a key for a different payload is rejected with 409.
+    """
+    key = request.headers.get("idempotency-key", "").strip()
+    if key:
+        if len(key) > 128 or not key.isprintable():
+            raise HTTPException(422, "Invalid Idempotency-Key")
+        # Hash what the client sent: server-side defaults such as observed_at
+        # differ between retries of the same event.
+        digest = payload_digest(json.loads(await request.body()))
+        existing = await run_in_threadpool(store.edge_receipt, key)
+        if existing:
+            if existing["payload_sha256"] != digest:
+                raise HTTPException(409, "Idempotency-Key reused with a different payload")
+            return {
+                "accepted": True,
+                "duplicate": True,
+                "persisted": existing["alert_id"] is not None,
+                "alert_id": existing["alert_id"],
+            }
+        receipt = await ingest(payload)
+        stored = await run_in_threadpool(
+            store.record_edge_receipt, key, digest, receipt["alert_id"]
+        )
+        return {**receipt, "duplicate": stored["alert_id"] != receipt["alert_id"]}
     return await ingest(payload)
 
 
@@ -291,6 +400,8 @@ async def detect_feed(
     longitude: float = Form(79.1559),
     persist: bool = Form(True),
     force_escalation: bool = Form(False),
+    high_detail: bool = Form(True),
+    fuse: bool = Form(True),
 ):
     node = sensor(camera_id, latitude, longitude)
     async with inference_slots:
@@ -307,6 +418,7 @@ async def detect_feed(
             geofence_status=geofence_status,
             skip_motion_check=True,
             force_escalation=force_escalation,
+            high_detail=high_detail,
         )
         payload = Telemetry(
             **node.model_dump(),
@@ -323,12 +435,25 @@ async def detect_feed(
             if persist
             else {"persisted": False, "frontend_notified": False, "alert_id": None}
         )
-        return {
-            **prediction,
-            "threat_level": prediction["risk_level"],
-            **receipt,
-            "annotated_image": None,
-        }
+    provenance = "model" if vision.ready else "unavailable"
+    fusion = (
+        await associate(
+            _observation(
+                "vision", node, prediction["risk_level"], prediction["confidence"],
+                prediction["detections"], prediction["model_version"], provenance,
+            )
+        )
+        if fuse
+        else None
+    )
+    return {
+        **prediction,
+        "threat_level": prediction["risk_level"],
+        **receipt,
+        "annotated_image": None,
+        "provenance": provenance,
+        "fusion": fusion,
+    }
 
 
 def process_video(
@@ -376,6 +501,7 @@ def process_video(
                         camera_id=camera_id,
                         geofence_status=geofence_status,
                         skip_motion_check=True,
+                        high_detail=False,
                     )
                     results.append(
                         (
@@ -453,16 +579,25 @@ async def detect_video(
 
 
 @app.post("/api/detect/audio", dependencies=[operate])
-@limiter.limit("20/minute")
+@limiter.limit("40/minute")
 async def detect_audio(
     request: Request,
     audio: UploadFile = File(...),
     camera_id: str = Form("ACOUSTIC_EDGE_SENSOR_01"),
     latitude: float = Form(12.9698),
     longitude: float = Form(79.1559),
+    persist_mode: str = Form("always"),
+    fuse: bool = Form(True),
 ):
+    """Classify an audio clip.
+
+    ``persist_mode="threats"`` (used by live microphone listening) stores only
+    MEDIUM/HIGH/CRITICAL windows so a quiet room does not fill the log.
+    """
     from backend.media import AUDIO_TYPES
 
+    if persist_mode not in {"always", "threats", "never"}:
+        raise HTTPException(422, "persist_mode must be always, threats or never")
     node = sensor(camera_id, latitude, longitude)
     data, _ = await run_in_threadpool(
         read_upload, audio, config.MAX_AUDIO_BYTES, AUDIO_TYPES
@@ -503,7 +638,32 @@ async def detect_audio(
         )
     except (httpx.HTTPError, ValueError, KeyError):
         raise HTTPException(503, "UNAVAILABLE: audio service failed") from None
-    return {**result, "threat_level": result["risk_level"], **await ingest(payload)}
+    store_it = persist_mode == "always" or (
+        persist_mode == "threats" and result["risk_level"] in {"MEDIUM", "HIGH", "CRITICAL"}
+    )
+    receipt = (
+        await ingest(payload)
+        if store_it
+        else {"persisted": False, "frontend_notified": False, "alert_id": None}
+    )
+    fusion = (
+        await associate(
+            _observation(
+                "audio", node, result["risk_level"], result["confidence"],
+                [d.model_dump() for d in payload.detections], result["model_version"],
+                "model", label=result["label"],
+            )
+        )
+        if fuse
+        else None
+    )
+    return {
+        **result,
+        "threat_level": result["risk_level"],
+        **receipt,
+        "provenance": "model",
+        "fusion": fusion,
+    }
 
 
 @app.get("/api/alerts", dependencies=[read_access])
@@ -820,6 +980,106 @@ def explain_alert(alert_id: str):
         },
         "dispatch": delivery,
         "recommended_action": "Review this incident and verify field conditions before responding.",
+    }
+
+
+@app.get("/api/fusion/recent", dependencies=[read_access])
+def fusion_recent(limit: int = Query(30, ge=1, le=200)):
+    """Recent event-time association outcomes and still-open observations."""
+    closed = associator.flush(utcnow().timestamp())
+    return {
+        "window_seconds": associator.window_s,
+        "allowed_lateness_seconds": associator.allowed_lateness_s,
+        "closed_now": len(closed),
+        "pending": associator.pending(),
+        "outcomes": associator.recent(limit),
+    }
+
+
+def acoustic_nodes():
+    return [
+        AcousticSensorNode(c["id"], c["location"]["lat"], c["location"]["lng"])
+        for c in config.CAMERAS
+        if isinstance(c.get("location"), dict)
+    ]
+
+
+def _finite(value, low, high, name):
+    try:
+        value = float(value)
+    except (TypeError, ValueError):
+        raise HTTPException(422, f"{name} must be a number") from None
+    if not math.isfinite(value) or not low <= value <= high:
+        raise HTTPException(422, f"{name} must be between {low} and {high}")
+    return value
+
+
+@app.post("/api/localize/acoustic", dependencies=[read_access])
+@limiter.limit("60/minute")
+async def localize_acoustic(request: Request):
+    """TDOA localization from per-node arrival times ``{"arrivals": {id: t}}``."""
+    body = await request.json()
+    if not isinstance(body, dict) or not isinstance(body.get("arrivals"), dict):
+        raise HTTPException(422, "arrivals must map node IDs to arrival times")
+    arrivals = {
+        str(k): _finite(v, -1e12, 1e12, "arrival time")
+        for k, v in list(body["arrivals"].items())[:32]
+    }
+    bounds = _finite(body.get("bounds_m", 1500), 10, 50000, "bounds_m")
+    sigma = _finite(body.get("timing_sigma_ms", 1.0), 0.001, 1000, "timing_sigma_ms") / 1000
+    settings = await run_in_threadpool(store.settings)
+    hq = settings["ranger_hq"]
+    result = await run_in_threadpool(
+        AcousticTriangulationSolver(acoustic_nodes()).triangulate,
+        arrivals, (hq["lat"], hq["lng"]), bounds, sigma,
+    )
+    if result is None:
+        raise HTTPException(422, "At least three registered acoustic nodes are required")
+    return result.to_dict()
+
+
+@app.post("/api/localize/simulate", dependencies=[read_access])
+@limiter.limit("60/minute")
+async def localize_simulate(request: Request):
+    """Digital-twin check: synthesize arrivals from a source and solve them.
+
+    Uses the field camera nodes as the acoustic array. Ground truth is used
+    only to score the error; the solver sees arrival times alone.
+    """
+    body = await request.json()
+    if not isinstance(body, dict):
+        raise HTTPException(422, "JSON object required")
+    lat = _finite(body.get("latitude"), -90, 90, "latitude")
+    lng = _finite(body.get("longitude"), -180, 180, "longitude")
+    jitter_ms = _finite(body.get("jitter_ms", 1.0), 0, 100, "jitter_ms")
+    bounds = _finite(body.get("bounds_m", 1500), 10, 50000, "bounds_m")
+    nodes = acoustic_nodes()
+    if len(nodes) < 3:
+        raise HTTPException(422, "At least three located field nodes are required")
+    import numpy as np
+
+    arrivals = simulate_arrivals(nodes, lat, lng, jitter_ms / 1000, np.random.default_rng())
+    settings = await run_in_threadpool(store.settings)
+    hq = settings["ranger_hq"]
+    result = await run_in_threadpool(
+        AcousticTriangulationSolver(nodes).triangulate,
+        arrivals, (hq["lat"], hq["lng"]), bounds, max(jitter_ms, 0.01) / 1000,
+    )
+    m_lon = 111_000.0 * math.cos(math.radians(lat))
+    error = math.hypot(
+        (result.estimated_latitude - lat) * 111_000.0,
+        (result.estimated_longitude - lng) * m_lon,
+    )
+    return {
+        **result.to_dict(),
+        "truth": {"lat": lat, "lng": lng},
+        "error_m": round(error, 2),
+        "jitter_ms": jitter_ms,
+        "nodes": [
+            {"id": n.node_id, "lat": n.latitude, "lng": n.longitude,
+             "arrival_offset_ms": round((arrivals[n.node_id] - min(arrivals.values())) * 1000, 3)}
+            for n in nodes
+        ],
     }
 
 
