@@ -8,6 +8,31 @@ export default function AuthGate({ children }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [role, setRole] = useState("viewer");
+  // "checking" until we know whether this computer may open the dashboard
+  // without a token; "token" shows the sign-in form (remote or locked down).
+  const [mode, setMode] = useState("checking");
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const response = await apiFetch(`${API_BASE}/auth/me`);
+        const identity = response.ok ? await response.json() : null;
+        if (cancelled) return;
+        if (identity?.open_access && ["viewer", "operator", "admin"].includes(identity.role)) {
+          setRole(identity.role);
+          setMode("open");
+          setAuthenticated(true);
+          return;
+        }
+      } catch {
+        /* Backend unreachable: fall through to the form, which explains it. */
+      }
+      if (!cancelled) setMode("token");
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
   useEffect(() => {
     const expire = () => {
       setAuthenticated(false);
@@ -46,11 +71,24 @@ export default function AuthGate({ children }) {
     }
   }
   if (authenticated) {
-    const signOut = () => {
-      setToken("");
-      setAuthenticated(false);
-    };
+    const signOut =
+      mode === "open"
+        ? undefined
+        : () => {
+            setToken("");
+            setAuthenticated(false);
+          };
     return typeof children === "function" ? children(role, signOut) : children;
+  }
+  if (mode === "checking") {
+    return (
+      <main className="auth-page auth-checking" role="status" aria-live="polite">
+        <span className="auth-shield">
+          <ShieldCheck size={27} />
+        </span>
+        <p>Connecting to Sentinel…</p>
+      </main>
+    );
   }
   return (
     <main className="auth-page">

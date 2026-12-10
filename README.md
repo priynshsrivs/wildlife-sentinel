@@ -299,7 +299,7 @@ To also launch the local hardware camera streamer:
 python -m scripts.launch --camera
 ```
 
-Open `http://127.0.0.1:5174` in your browser. Copy your `ADMIN_API_TOKEN` or `OPERATOR_API_TOKEN` from `.env` to sign into the dashboard.
+Open `http://127.0.0.1:5174` in your browser. On this computer the dashboard opens directly, without a token: the backend grants the `LOCAL_OPEN_ACCESS_ROLE` (default `admin`) only to requests from a loopback address with a loopback `Host`, no reverse-proxy forwarding headers, a loopback `Origin` if one is sent, and the dashboard's `X-Sentinel-Client` header (other websites cannot add it without a CORS preflight the backend refuses). Cameras, the audio service and other machines still need role tokens. Set `LOCAL_OPEN_ACCESS=false` in `.env` to bring back the token sign-in screen, for example before serving the dashboard to a network.
 
 ---
 

@@ -38,7 +38,12 @@ export async function apiFetch(url, options = {}) {
   const isApi =
     target.origin === backend.origin &&
     target.pathname.startsWith(backend.pathname + "/");
-  if (isApi) headers.set("Authorization", `Bearer ${token}`);
+  if (isApi) {
+    // The backend opens token-less access only to same-computer requests that
+    // carry this header; other websites cannot add it without CORS approval.
+    headers.set("X-Sentinel-Client", "dashboard");
+    if (token) headers.set("Authorization", `Bearer ${token}`);
+  }
   const timeoutMs =
     options.timeoutMs ??
     ((options.method || "GET").toUpperCase() === "GET" ? 10000 : 180000);
