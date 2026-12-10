@@ -1,0 +1,42 @@
+{
+ "estimated_latitude": 12.9672003,
+ "estimated_longitude": 79.1602009,
+ "confidence": 0.99,
+ "uncertainty_radius_m": 1.06,
+ "participating_nodes": [
+  "COMPUTER_1",
+  "COMPUTER_2",
+  "COMPUTER_3"
+ ],
+ "method": "TDOA_HYPERBOLIC_MULTILATERATION",
+ "solver": "bounded_trf",
+ "gdop": 1.263,
+ "residual_rms_m": 0.0,
+ "summary": "Acoustic TDOA (bounded_trf): source at (12.967200, 79.160201) from 3 nodes, 95% radius 1.1 m, GDOP 1.26",
+ "truth": {
+  "lat": 12.9672,
+  "lng": 79.1602
+ },
+ "error_m": 0.1,
+ "jitter_ms": 1.0,
+ "nodes": [
+  {
+   "id": "COMPUTER_1",
+   "lat": 12.9735,
+   "lng": 79.1585,
+   "arrival_offset_ms": 95.013
+  },
+  {
+   "id": "COMPUTER_2",
+   "lat": 12.9642,
+   "lng": 79.1512,
+   "arrival_offset_ms": 986.938
+  },
+  {
+   "id": "COMPUTER_3",
+   "lat": 12.9698,
+   "lng": 79.166,
+   "arrival_offset_ms": 0.0
+  }
+ ]
+}

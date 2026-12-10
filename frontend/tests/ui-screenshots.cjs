@@ -1,6 +1,7 @@
 /*
  * Demo screenshots with a mocked API: no backend, model weights or camera needed.
  * Usage: node tests/ui-screenshots.cjs [output-dir]
+ *        README=1 node tests/ui-screenshots.cjs ../docs/media   (curated README set)
  * Every /api/* call is answered from the fixtures below and the alert
  * WebSocket is accepted locally, so each page renders in its "live" state.
  */
@@ -21,6 +22,10 @@ const person = fs.readFileSync(
 const elephant = fs.readFileSync(
   path.join(repository, "ai_service/test_samples/wildlife/elephant.jpg"),
 );
+// Real outputs of ai_service.association and the bounded TDOA solver,
+// generated once from the project's own code.
+const fusion = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures/fusion.json"), "utf8"));
+const localize = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures/localize.json"), "utf8"));
 
 const alertSpecs = [
   ["CRITICAL", "COMPUTER_1", "Fused", ["person", 0.94, "object"], ["Chainsaw", 0.81, "audio"], 4, false, "person"],
@@ -153,8 +158,11 @@ async function mockApi(page) {
     }
     if (p.startsWith("/cameras/") && p.endsWith("/frame"))
       return route.fulfill({ status: 200, contentType: "image/jpeg", body: p.includes("COMPUTER_2") ? elephant : person });
+    if (p.startsWith("/fusion/recent")) return json(fusion);
     switch (p) {
-      case "/auth/me": return json({ role: "admin" });
+      case "/auth/me": return json({ role: "admin", open_access: true });
+      case "/fusion/recent": return json(fusion);
+      case "/localize/simulate": return json(localize);
       case "/auth/ws-ticket": return json({ ticket: "demo-ticket", expires_in: 30 });
       case "/alerts": return json(alerts);
       case "/stats": return json(stats);
@@ -168,6 +176,81 @@ async function mockApi(page) {
   });
 }
 
+async function enter(page, url) {
+  await page.goto(url);
+  await page.getByRole("button", { name: "Enter Sentinel" }).first().waitFor({ timeout: 90000 });
+  await page.waitForTimeout(1200);
+}
+
+async function openApp(page) {
+  await page.getByRole("button", { name: "Enter Sentinel" }).first().click();
+  await page.getByRole("heading", { name: "Dashboard", exact: true, level: 1 }).waitFor();
+  await page.waitForTimeout(1500);
+}
+
+async function go(page, name, mobile) {
+  if (mobile) {
+    await page.getByRole("button", { name: "Open navigation", exact: true }).click();
+    await page.waitForTimeout(300);
+  }
+  await page.getByRole("navigation", { name: "Main navigation", exact: true }).getByRole("button", { name, exact: true }).click();
+  await page.getByRole("heading", { name, exact: true, level: 1 }).waitFor();
+  await page.waitForTimeout(name === "Reserve Map" ? 2500 : 1200);
+}
+
+/* Scroll so a sticky section sits at a given fraction of its travel. */
+async function scrollScene(page, selector, fraction) {
+  await page.evaluate(([sel, f]) => {
+    const el = document.querySelector(sel);
+    window.scrollTo(0, el.offsetTop + (el.offsetHeight - window.innerHeight) * f);
+  }, [selector, fraction]);
+  await page.waitForTimeout(1200);
+}
+
+async function readme(browser, url) {
+  const shot = (page, name) => page.screenshot({ path: path.join(out, `${name}.png`) });
+  // Landing scenes with motion on, as a visitor sees them.
+  const landing = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });
+  await mockApi(landing);
+  await enter(landing, url);
+  await shot(landing, "landing-hero");
+  await scrollScene(landing, ".lx-lens", 0.97);
+  await shot(landing, "landing-lens-alert");
+  await landing.close();
+
+  const app = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  await mockApi(app);
+  await enter(app, url);
+  await openApp(app);
+  await shot(app, "dashboard");
+  await go(app, "Camera Hub");
+  await app.locator(".live-row").scrollIntoViewIfNeeded();
+  await app.waitForTimeout(1500);
+  await shot(app, "camera-hub-fusion");
+  await go(app, "Reserve Map");
+  await app.getByRole("button", { name: "Acoustic triangulation" }).click();
+  await app.waitForTimeout(400);
+  const map = app.locator(".sentinel-map");
+  await map.scrollIntoViewIfNeeded();
+  const box = await map.boundingBox();
+  await app.mouse.click(box.x + box.width * 0.55, box.y + box.height * 0.55);
+  await app.waitForTimeout(3000);
+  await shot(app, "map-triangulation");
+  await go(app, "Threat Alerts");
+  await shot(app, "threat-alerts");
+  await go(app, "Analytics");
+  await shot(app, "analytics");
+  await app.close();
+
+  const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, reducedMotion: "no-preference", isMobile: true, hasTouch: true });
+  await mockApi(phone);
+  await enter(phone, url);
+  await shot(phone, "mobile-landing");
+  await openApp(phone);
+  await shot(phone, "mobile-dashboard");
+  await phone.close();
+}
+
 (async () => {
   const { createServer } = await import("vite");
   const server = await createServer({ root: frontend, logLevel: "error", server: { host: "127.0.0.1", port: 0 } });
@@ -178,47 +261,35 @@ async function mockApi(page) {
   );
   const errors = [];
   try {
-    for (const viewport of [{ width: 1440, height: 900, tag: "desktop" }, { width: 390, height: 844, tag: "mobile" }]) {
-      const page = await browser.newPage({ viewport, deviceScaleFactor: Number(process.env.SCALE || 1), reducedMotion: "reduce" });
-      page.on("pageerror", (e) => errors.push(`${viewport.tag}: ${e.message}`));
-      await mockApi(page);
-      await page.goto(url);
-      await page.getByLabel("Access token", { exact: true }).waitFor({ timeout: 90000 });
-      await page.waitForTimeout(600);
-      await page.screenshot({ path: path.join(out, `${viewport.tag}-00-sign-in.png`) });
-      await page.getByLabel("Access token", { exact: true }).fill("demo-admin");
-      await page.getByRole("button", { name: "Open command center" }).click();
-      await page.waitForTimeout(1200);
-      await page.screenshot({ path: path.join(out, `${viewport.tag}-01-landing.png`) });
-      await page.getByRole("button", { name: "Enter Sentinel" }).click();
-      await page.getByRole("heading", { name: "Dashboard", exact: true, level: 1 }).waitFor();
-      await page.waitForTimeout(1500);
-      const pages = viewport.tag === "desktop"
-        ? ["Dashboard", "Camera Hub", "Live Monitoring", "Threat Alerts", "Reserve Map", "Analytics", "Camera Network", "Settings"]
-        : ["Dashboard", "Threat Alerts"];
-      for (const [i, name] of pages.entries()) {
-        if (i > 0) {
-          if (viewport.width <= 750) {
-            await page.getByRole("button", { name: "Open navigation", exact: true }).click();
-            await page.locator("#mobile-navigation").getByRole("button", { name, exact: true }).click();
-          } else {
-            await page.getByRole("navigation", { name: "Main navigation", exact: true }).getByRole("button", { name, exact: true }).click();
+    if (process.env.README === "1") {
+      await readme(browser, url);
+    } else {
+      for (const viewport of [{ width: 1440, height: 900, tag: "desktop" }, { width: 390, height: 844, tag: "mobile" }]) {
+        const page = await browser.newPage({ viewport, deviceScaleFactor: Number(process.env.SCALE || 1), reducedMotion: "reduce" });
+        page.on("pageerror", (e) => errors.push(`${viewport.tag}: ${e.message}`));
+        await mockApi(page);
+        await enter(page, url);
+        await page.screenshot({ path: path.join(out, `${viewport.tag}-01-landing.png`) });
+        await openApp(page);
+        const mobile = viewport.width <= 900;
+        const pages = mobile
+          ? ["Dashboard", "Threat Alerts"]
+          : ["Dashboard", "Camera Hub", "Live Monitoring", "Threat Alerts", "Reserve Map", "Analytics", "Camera Network", "Settings"];
+        for (const [i, name] of pages.entries()) {
+          if (i > 0) await go(page, name, mobile);
+          const file = `${viewport.tag}-${String(i + 2).padStart(2, "0")}-${name.toLowerCase().replace(/\s+/g, "-")}.png`;
+          await page.screenshot({ path: path.join(out, file), fullPage: !mobile });
+          if (name === "Dashboard" && !mobile) {
+            await page.locator(".telemetry-card").first().click();
+            await page.getByRole("dialog").waitFor();
+            await page.waitForTimeout(900);
+            await page.screenshot({ path: path.join(out, `${viewport.tag}-02b-incident-details.png`) });
+            await page.keyboard.press("Escape");
+            await page.waitForTimeout(400);
           }
-          await page.getByRole("heading", { name, exact: true, level: 1 }).waitFor();
-          await page.waitForTimeout(name === "Reserve Map" ? 2500 : 1200);
         }
-        const file = `${viewport.tag}-${String(i + 2).padStart(2, "0")}-${name.toLowerCase().replace(/\s+/g, "-")}.png`;
-        await page.screenshot({ path: path.join(out, file), fullPage: viewport.tag === "desktop" });
-        if (name === "Dashboard" && viewport.tag === "desktop") {
-          await page.locator(".telemetry-card").first().click();
-          await page.getByRole("dialog").waitFor();
-          await page.waitForTimeout(900);
-          await page.screenshot({ path: path.join(out, `${viewport.tag}-02b-incident-details.png`) });
-          await page.keyboard.press("Escape");
-          await page.waitForTimeout(400);
-        }
+        await page.close();
       }
-      await page.close();
     }
   } finally {
     await browser.close();

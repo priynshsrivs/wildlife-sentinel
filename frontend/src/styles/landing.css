@@ -317,10 +317,11 @@
   opacity: 0.94;
 }
 
+/* Kept clear of the hero copy and its buttons in the bottom-left corner. */
 .lx-leaf-1 {
-  width: 34vmax;
-  left: -16vmax;
-  bottom: -19vmax;
+  width: 26vmax;
+  left: -17vmax;
+  bottom: -20vmax;
   filter: blur(7px);
 }
 
@@ -332,9 +333,9 @@
 }
 
 .lx-leaf-3 {
-  width: 30vmax;
-  right: -11vmax;
-  top: -17vmax;
+  width: 28vmax;
+  right: -15vmax;
+  top: -20vmax;
   filter: blur(9px);
 }
 
