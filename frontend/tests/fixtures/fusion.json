@@ -1,0 +1,130 @@
+{
+ "window_seconds": 8.0,
+ "allowed_lateness_seconds": 4.0,
+ "closed_now": 0,
+ "pending": [],
+ "outcomes": [
+  {
+   "outcome": "PAIRED",
+   "site": [
+    12.973,
+    79.159
+   ],
+   "combined_risk": "CRITICAL",
+   "degraded": false,
+   "fusion": {
+    "vision_detection": "person",
+    "audio_detection": "Chainsaw",
+    "vision_risk": "HIGH",
+    "audio_risk": "CRITICAL",
+    "vision_confidence": 0.95,
+    "audio_confidence": 0.81,
+    "max_confidence": 0.95,
+    "combined_risk": "CRITICAL",
+    "degraded": false,
+    "risk_engine_version": "fusion-2"
+   },
+   "vision": {
+    "obs_id": "352f0fbfd360",
+    "modality": "vision",
+    "sensor_id": "LAPTOP_WEBCAM_EDGE",
+    "observed_at": 1700000100.0,
+    "risk_level": "HIGH",
+    "confidence": 0.95,
+    "label": "person",
+    "detections": [],
+    "model_version": null,
+    "provenance": "model"
+   },
+   "audio": {
+    "obs_id": "33268cb176f7",
+    "modality": "audio",
+    "sensor_id": "BROWSER_MICROPHONE",
+    "observed_at": 1700000100.44,
+    "risk_level": "CRITICAL",
+    "confidence": 0.81,
+    "label": "Chainsaw",
+    "detections": [],
+    "model_version": null,
+    "provenance": "model"
+   },
+   "missing_modality": null,
+   "time_offset_s": 0.44,
+   "decided_at": 1796913366.6120305
+  },
+  {
+   "outcome": "VISION_ONLY",
+   "site": [
+    12.973,
+    79.159
+   ],
+   "combined_risk": "HIGH",
+   "degraded": true,
+   "fusion": {
+    "vision_detection": "car",
+    "audio_detection": null,
+    "vision_risk": "HIGH",
+    "audio_risk": "UNAVAILABLE",
+    "vision_confidence": 0.88,
+    "audio_confidence": null,
+    "max_confidence": 0.88,
+    "combined_risk": "HIGH",
+    "degraded": true,
+    "risk_engine_version": "fusion-2"
+   },
+   "vision": {
+    "obs_id": "ac12e4bf6b0a",
+    "modality": "vision",
+    "sensor_id": "COMPUTER_1",
+    "observed_at": 1700000040.0,
+    "risk_level": "HIGH",
+    "confidence": 0.88,
+    "label": "car",
+    "detections": [],
+    "model_version": null,
+    "provenance": "model"
+   },
+   "audio": null,
+   "missing_modality": "audio",
+   "time_offset_s": null,
+   "decided_at": 1796913366.6120071
+  },
+  {
+   "outcome": "AUDIO_ONLY",
+   "site": [
+    12.973,
+    79.159
+   ],
+   "combined_risk": "CRITICAL",
+   "degraded": true,
+   "fusion": {
+    "vision_detection": null,
+    "audio_detection": "Gunshot, gunfire",
+    "vision_risk": "UNAVAILABLE",
+    "audio_risk": "CRITICAL",
+    "vision_confidence": null,
+    "audio_confidence": 0.86,
+    "max_confidence": 0.86,
+    "combined_risk": "CRITICAL",
+    "degraded": true,
+    "risk_engine_version": "fusion-2"
+   },
+   "vision": null,
+   "audio": {
+    "obs_id": "ab6ba61da228",
+    "modality": "audio",
+    "sensor_id": "BROWSER_MICROPHONE",
+    "observed_at": 1700000000.0,
+    "risk_level": "CRITICAL",
+    "confidence": 0.86,
+    "label": "Gunshot, gunfire",
+    "detections": [],
+    "model_version": null,
+    "provenance": "model"
+   },
+   "missing_modality": "vision",
+   "time_offset_s": null,
+   "decided_at": 1796913366.611985
+  }
+ ]
+}
