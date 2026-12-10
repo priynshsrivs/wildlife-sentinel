@@ -59,6 +59,15 @@ API_TOKENS = {
     for role in ("viewer", "operator", "admin")
 }
 SERVICE_TOKEN = os.getenv("SERVICE_API_TOKEN", "")
+# Open the browser dashboard without a token, but only for requests made on
+# this computer (loopback client, loopback Host, no proxy forwarding headers)
+# that carry the dashboard's X-Sentinel-Client header, which other websites
+# cannot send without a CORS preflight. Set LOCAL_OPEN_ACCESS=false to require
+# role tokens again (for example when the dashboard is served to a network).
+LOCAL_OPEN_ACCESS = os.getenv("LOCAL_OPEN_ACCESS", "true").strip().lower() in {"1", "true", "yes", "on"}
+LOCAL_OPEN_ACCESS_ROLE = os.getenv("LOCAL_OPEN_ACCESS_ROLE", "admin").strip().lower()
+if LOCAL_OPEN_ACCESS_ROLE not in {"viewer", "operator", "admin"}:
+    LOCAL_OPEN_ACCESS_ROLE = "viewer"
 DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL", "")
 INCIDENT_WINDOW_SECONDS = int(os.getenv("INCIDENT_WINDOW_SECONDS", "30"))
 INCIDENT_IOU = float(os.getenv("INCIDENT_IOU", "0.3"))

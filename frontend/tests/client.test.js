@@ -26,6 +26,20 @@ test("credentials go only to configured API", async () => {
   assert.equal(calls[1].options.headers.has("Authorization"), false);
   assert.equal(calls[2].options.headers.has("Authorization"), false);
 });
+test("dashboard header goes only to the API; empty token sends no Authorization", async () => {
+  globalThis.window = { location: { href: "http://127.0.0.1:5173" } };
+  const calls = [];
+  globalThis.fetch = async (url, options) => {
+    calls.push({ url, options });
+    return { ok: true };
+  };
+  setToken("");
+  await apiFetch(`${API_BASE}/auth/me`);
+  await apiFetch("https://other.example/api/alerts");
+  assert.equal(calls[0].options.headers.get("X-Sentinel-Client"), "dashboard");
+  assert.equal(calls[0].options.headers.has("Authorization"), false);
+  assert.equal(calls[1].options.headers.has("X-Sentinel-Client"), false);
+});
 test("failed responses are not turned into successes", async () => {
   globalThis.fetch = async () => ({ ok: false, status: 403 });
   assert.equal((await apiFetch(`${API_BASE}/settings`)).ok, false);
