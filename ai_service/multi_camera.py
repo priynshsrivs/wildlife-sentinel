@@ -7,7 +7,7 @@ Correlates sequential detections across reserve camera nodes based on:
 Does not make unsupported facial or identity claims; relies on kinematic feasibility.
 """
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 import math
 import time
 from uuid import uuid4

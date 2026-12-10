@@ -1,6 +1,4 @@
 import numpy as np
-import pytest
-from PIL import Image
 from ai_service.tamper import SensorTamperDetector
 
 

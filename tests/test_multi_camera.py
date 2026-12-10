@@ -1,4 +1,3 @@
-import pytest
 from ai_service.multi_camera import MultiCameraCorrelator, haversine_m
 
 

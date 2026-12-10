@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { API_BASE, HEALTH_URL, apiFetch } from "../api/client";
 
-const meterEnabled = import.meta.env.VITE_LIVE_AUDIO_MODE === "meter";
+// The microphone level meter starts on when VITE_LIVE_AUDIO_MODE=meter and can
+// always be toggled from the feed. Audio AI runs from Camera Hub → Live Sensors.
+const meterDefault = import.meta.env.VITE_LIVE_AUDIO_MODE === "meter";
 
 export default function CameraFeed({ title, initialMode = "local", cameraId }) {
   const videoRef = useRef(null);
@@ -10,6 +12,7 @@ export default function CameraFeed({ title, initialMode = "local", cameraId }) {
   const [image, setImage] = useState(null);
   const [level, setLevel] = useState(0);
   const [edgeStats, setEdgeStats] = useState(null);
+  const [meterEnabled, setMeterEnabled] = useState(meterDefault);
 
   // Poll camera edge telemetry and health
   useEffect(() => {
@@ -129,7 +132,12 @@ export default function CameraFeed({ title, initialMode = "local", cameraId }) {
           setError("No remote camera is assigned to this feed");
         }
       } catch (failure) {
-        if (!cancelled) setError(failure.message || "Camera unavailable");
+        if (!cancelled)
+          setError(
+            failure?.name === "NotAllowedError"
+              ? "Camera or microphone permission was blocked. Allow it in the browser's address bar and reselect Local Camera."
+              : failure.message || "Camera unavailable",
+          );
       }
     }
     start();
@@ -142,7 +150,7 @@ export default function CameraFeed({ title, initialMode = "local", cameraId }) {
       context?.close();
       if (objectUrl) URL.revokeObjectURL(objectUrl);
     };
-  }, [mode, cameraId]);
+  }, [mode, cameraId, meterEnabled]);
 
   return (
     <div
@@ -357,12 +365,46 @@ export default function CameraFeed({ title, initialMode = "local", cameraId }) {
             alignItems: "center",
           }}
         >
-          <span>
-            {mode === "local"
-              ? meterEnabled
-                ? `Microphone: ${level}% · Audio meter only`
-                : "Local hardware preview · Microphone muted"
-              : "Decoupled edge video capture with latest-frame-wins inference buffer"}
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+            {mode === "local" ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setMeterEnabled((v) => !v)}
+                  aria-pressed={meterEnabled}
+                  style={{
+                    padding: "2px 8px",
+                    borderRadius: 6,
+                    border: "1px solid #234d3d",
+                    background: meterEnabled ? "#0d281e" : "transparent",
+                    color: meterEnabled ? "#4ade80" : "#94a3b8",
+                    fontSize: "0.72rem",
+                  }}
+                >
+                  {meterEnabled ? "Mic on" : "Mic off"}
+                </button>
+                {meterEnabled ? (
+                  <span aria-live="off">
+                    Level {level}%
+                    <span
+                      aria-hidden="true"
+                      style={{
+                        display: "inline-block",
+                        width: 60,
+                        height: 5,
+                        marginLeft: 6,
+                        borderRadius: 4,
+                        background: `linear-gradient(90deg,#4ade80 ${level}%,#1e293b ${level}%)`,
+                      }}
+                    />
+                  </span>
+                ) : (
+                  "Local camera preview"
+                )}
+              </>
+            ) : (
+              "Decoupled edge video capture with latest-frame-wins inference buffer"
+            )}
           </span>
           <span style={{ fontSize: "0.72rem", color: "#64748b" }}>
             Backend: {edgeStats?.backend || "Unavailable"}

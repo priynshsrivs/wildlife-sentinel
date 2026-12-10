@@ -1,0 +1,51 @@
+{
+  "seed": 20261005,
+  "speed_of_sound_m_s": 343.0,
+  "localization": [
+    {
+      "arrival_jitter_sd_ms": 0.0,
+      "n": 100,
+      "mean_error_m": 2359.675698790098,
+      "median_error_m": 2200.8430182887223,
+      "p95_error_m": 5428.206889918543,
+      "reference_mean_error_m": 2.5707755200542278e-14,
+      "reference_p95_error_m": 5.742428125990772e-14
+    },
+    {
+      "arrival_jitter_sd_ms": 0.1,
+      "n": 100,
+      "mean_error_m": 2359.9800236494707,
+      "median_error_m": 2180.38742050349,
+      "p95_error_m": 5416.6205914831535,
+      "reference_mean_error_m": 0.0470560701246175,
+      "reference_p95_error_m": 0.10881221077122195
+    },
+    {
+      "arrival_jitter_sd_ms": 1.0,
+      "n": 100,
+      "mean_error_m": 2375.3644482509194,
+      "median_error_m": 2167.344520337312,
+      "p95_error_m": 5523.315144165521,
+      "reference_mean_error_m": 0.47248775236905405,
+      "reference_p95_error_m": 1.217384624924731
+    },
+    {
+      "arrival_jitter_sd_ms": 10.0,
+      "n": 100,
+      "mean_error_m": 2348.2502891995437,
+      "median_error_m": 2469.991988241719,
+      "p95_error_m": 5202.634525085887,
+      "reference_mean_error_m": 4.670309932786444,
+      "reference_p95_error_m": 10.86180658451917
+    }
+  ],
+  "queue": {
+    "insert_calls": 2000,
+    "unique_events": 1000,
+    "recovered": 1000,
+    "payload_equality": true,
+    "journal_mode": "delete",
+    "scope": "clean reopen; no crash, power-loss, network or elapsed-outage test"
+  },
+  "limitations": "Ideal range-derived timestamps; no waveform, SNR, reverberation, clock drift or physical device."
+}

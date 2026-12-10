@@ -14,6 +14,9 @@ import { COLORS } from "../constants/theme";
 import Webcam from "react-webcam";
 import SectionHeader from "../components/SectionHeader";
 import StatusBadge from "../components/StatusBadge";
+import LiveMicrophonePanel from "../components/LiveMicrophonePanel";
+import FusionPanel from "../components/FusionPanel";
+import { prettyLabel } from "../utils/display";
 
 export default function CameraPage({
   canOperate = false,
@@ -35,6 +38,9 @@ export default function CameraPage({
   videoInputRef,
   webcamDetection,
   webcamRef,
+  location,
+  fusionKey = 0,
+  onAudioResult,
 }) {
   return (
     <div className="camera-hub-page">
@@ -62,7 +68,7 @@ export default function CameraPage({
           onClick={() => setCameraSubTab("webcam")}
           icon={<CameraIcon size={15} />}
         >
-          Edge Device Simulator
+          Live Sensors
         </GlassButton>
 
         <GlassButton
@@ -70,7 +76,7 @@ export default function CameraPage({
           onClick={() => setCameraSubTab("upload")}
           icon={<Upload size={15} />}
         >
-          Manual Data Ingestion
+          Upload &amp; Analyze
         </GlassButton>
       </div>
 
@@ -104,7 +110,7 @@ export default function CameraPage({
                     fontSize: 15,
                   }}
                 >
-                  Live Sensor Array
+                  Live Camera
                 </div>
 
                 <div
@@ -114,7 +120,7 @@ export default function CameraPage({
                     marginTop: 3,
                   }}
                 >
-                  Laptop webcam → edge AI
+                  Webcam → YOLO edge inference every 1.4 s
                 </div>
               </div>
 
@@ -127,7 +133,7 @@ export default function CameraPage({
                   isWebcamStreaming ? <Square size={14} /> : <Play size={14} />
                 }
               >
-                {isWebcamStreaming ? "Terminate" : "Initialize AI"}
+                {isWebcamStreaming ? "Stop camera" : "Start camera"}
               </GlassButton>
             </div>
 
@@ -146,8 +152,8 @@ export default function CameraPage({
                   <CameraIcon size={36} />
                   <h3>Your camera is on standby</h3>
                   <p>
-                    Initialize AI to start the webcam and analyze incoming
-                    frames.
+                    Press Start camera to stream frames to the detector.
+                    Start the microphone too and both senses fuse.
                   </p>
                 </div>
               )}
@@ -298,6 +304,17 @@ export default function CameraPage({
               </div>
             )}
           </div>
+        </div>
+      )}
+
+      {cameraSubTab === "webcam" && (
+        <div className="camera-grid live-row">
+          <LiveMicrophonePanel
+            canOperate={canOperate}
+            location={location}
+            onResult={onAudioResult}
+          />
+          <FusionPanel refreshKey={fusionKey} />
         </div>
       )}
 
@@ -577,7 +594,7 @@ export default function CameraPage({
                         fontWeight: 800,
                       }}
                     >
-                      {uploadDetection.label}
+                      {prettyLabel(uploadDetection.label)}
                     </div>
 
                     <div
@@ -603,6 +620,23 @@ export default function CameraPage({
                         label={uploadDetection.threat_level}
                       />
                     </div>
+                    {(uploadDetection.detections || []).length > 0 && (
+                      <ul className="detection-list">
+                        {uploadDetection.detections.map((d, i) => (
+                          <li key={i}>
+                            <span>{prettyLabel(d.label)}</span>
+                            <b>{Math.round((d.confidence || 0) * 100)}%</b>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {uploadDetection.alert?.image_url && (
+                      <AlertImage
+                        path={uploadDetection.alert.image_url}
+                        alt="Annotated detection"
+                        style={{ width: "100%", marginTop: 14, borderRadius: 10 }}
+                      />
+                    )}
                   </div>
                 ) : (
                   <div
