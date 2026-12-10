@@ -30,8 +30,11 @@
 **Wildlife Sentinel** watches a reserve with cameras and microphones, fuses what it **sees** (YOLO11) with what it **hears** (YAMNet) into one ordinal risk score, and tells rangers where to go. It detects people, vehicles, gunshots and chainsaws, triangulates sounds across field nodes, and pushes alerts to a live command center in real time. Compute is spent in proportion to suspicion, so a quiet forest costs almost nothing to watch.
 
 <div align="center">
-  <img src="docs/media/landing-lens-alert.webp" alt="Detection lens on the landing page: three people and two rifles boxed on a forest trail" width="100%">
-  <sub><i>The landing page's detection lens. Illustrative scene; detections drawn for demonstration.</i></sub>
+  <a href="docs/media/demo.mp4">
+    <img src="docs/media/demo-preview.gif" alt="Demo: the detection lens on the landing page, a live critical alert arriving on the dashboard, and acoustic triangulation on the reserve map" width="100%">
+  </a>
+  <p><a href="docs/media/demo.mp4"><b>▶ Watch the full 60-second demo</b></a></p>
+  <sub><i>Recorded against a mocked API. Landing scenes are illustrative; the live alert is pushed over the real WebSocket path.</i></sub>
 </div>
 
 ## ✨ Highlights
@@ -121,7 +124,7 @@ Role-based tokens, single-use WebSocket tickets, SSRF allowlists, upload bounds 
 </p>
 </details>
 
-<sub>Screenshots are generated with mocked data by <code>README=1 node frontend/tests/ui-screenshots.cjs docs/media</code>. The fusion and triangulation panels show real outputs of the project's own association and TDOA code.</sub>
+<sub>Screenshots and the demo video are generated with mocked data by <code>README=1 node frontend/tests/ui-screenshots.cjs docs/media</code> and <code>node frontend/tests/demo-video.cjs</code>. The fusion and triangulation panels show real outputs of the project's own association and TDOA code.</sub>
 
 ## ⚙️ How it works
 
