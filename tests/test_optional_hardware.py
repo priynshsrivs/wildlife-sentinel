@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import sys
 
 import pytest
-import hardware_listener as hardware
+from optional.hardware import hardware_listener as hardware
 
 
 def alert(label, threat="HIGH", resolved=False):

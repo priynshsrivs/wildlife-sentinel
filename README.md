@@ -1,8 +1,15 @@
 # Wildlife Sentinel 🦁
 
-**Autonomous AI edge-threat detection, multimodal fusion, and live ranger dispatch network for wildlife sanctuaries.**
+**A software framework for suspicion-adaptive multimodal threat detection, fusion and ranger alerting in wildlife reserves.**
 
 Wildlife Sentinel combines real-time **computer vision (YOLOv8)** and **acoustic event classification (YAMNet)** into an ordinal fused risk score — automatically detecting poachers, unauthorized vehicles, gunshots, chainsaws, or distressed wildlife, and dispatching alerts to field rangers with straight-line response time estimates.
+
+> **Scope: software only.** Wildlife Sentinel is developed and evaluated as software. Inputs are
+> uploaded images, video and audio, public datasets (ENA24 camera traps, ESC-50 audio) and,
+> optionally, a laptop webcam. No field hardware, edge board or sensor deployment is part of the
+> project or its paper. The one hardware integration (an ESP32 alarm bridge) lives in
+> [`optional/hardware/`](optional/hardware/README.md) and is not needed to run, test or evaluate
+> the system. See [docs/software-scope.md](docs/software-scope.md).
 
 ---
 
@@ -16,7 +23,7 @@ See [the object-recall improvement report](docs/recall-improvement.md) for the d
 
 ```
                                   ┌────────────────────────┐
-                                  │   Hardware Camera /    │
+                                  │ Local webcam (optional)│
                                   │   MJPEG Stream (:8080) │
                                   └───────────┬────────────┘
                                               │ (Allowlisted IP)
@@ -38,7 +45,7 @@ Microphone (Audio WAV)     ──→  Audio API    (:5001)   ──→  Audio Re
 - **Backend API**: `http://127.0.0.1:8000` (FastAPI, YOLOv8 vision, incident persistence, rate limits, WebSocket)
 - **Audio AI Service**: `http://127.0.0.1:5001` (FastAPI, YAMNet acoustic classifier, paired fusion runner)
 - **Frontend Dashboard**: `http://127.0.0.1:5174` (Vite, React, Leaflet maps, live alert feeds, telemetry stats)
-- **Camera MJPEG Server**: `http://127.0.0.1:8080` (Waitress, authenticated hardware camera stream)
+- **Camera MJPEG Server**: `http://127.0.0.1:8080` (optional; authenticated local webcam stream)
 
 ---
 
@@ -96,7 +103,8 @@ wildlife-sentinel/
 │
 ├── docs/
 │   └── api_contract.md         # Full API specifications, schemas & contracts
-├── mjpeg_server.py             # Authenticated local camera streamer
+├── optional/hardware/          # Optional ESP32 alarm bridge (not part of the software study)
+├── mjpeg_server.py             # Optional authenticated local webcam streamer
 ├── sentinel_config.py          # Centralized configuration & environment loader
 ├── start.bat                   # Windows one-click service launcher
 └── pyproject.toml              # Pytest configuration
@@ -104,7 +112,7 @@ wildlife-sentinel/
 
 ---
 
-## 3. Edge Vision Pipeline & Model Cascade
+## 3. Vision Pipeline & Model Cascade
 
 ```
 Camera Frame
@@ -139,9 +147,9 @@ Camera Frame
               Alert Dispatch (Only on Confirmed & Contextual Threats)
 ```
 
-### Empirical Benchmark Results (Edge CPU)
+### Empirical Benchmark Results (Laptop CPU)
 
-Measured on Intel/AMD x86_64 CPU (PyTorch 2.14 / Ultralytics 8.4):
+Measured on a laptop Intel/AMD x86_64 CPU (PyTorch 2.14 / Ultralytics 8.4):
 
 | Pipeline Stage / Model | Params | Binary Size | Mean Latency | P95 Latency | Throughput | Process RAM |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -151,7 +159,7 @@ Measured on Intel/AMD x86_64 CPU (PyTorch 2.14 / Ultralytics 8.4):
 | **Stage 2: YOLO11s (Escalation)** | **9.46M** | **18.4 MB** | **77.4 ms** | **86.2 ms** | **12.9 FPS** | **128 MB** |
 | *Legacy: YOLOv8x (Deprecated)* | *68.23M* | *130.5 MB* | *811.3 ms* | *855.7 ms* | *1.2 FPS* | *567 MB* |
 
-### Edge Optimization Gains
+### Model Efficiency Gains
 - **Inference Speedup**: YOLO11n is **24.2x faster** than YOLOv8x.
 - **Binary Footprint**: **24.4x smaller** storage size (5.4 MB vs 130.5 MB).
 - **RAM Efficiency**: Uses **27.7%** of the memory footprint of YOLOv8x.
@@ -160,7 +168,7 @@ Measured on Intel/AMD x86_64 CPU (PyTorch 2.14 / Ultralytics 8.4):
 
 ### Suspicion-Adaptive Compute Policy
 
-The node spends compute in proportion to suspicion: it skips or scans with
+The system spends compute in proportion to suspicion: it skips or scans with
 YOLO11n at 320 px while the forest is quiet, watches at 640 px when audio or
 evidence rises, and escalates to YOLO11s only when there is a visual candidate
 to verify. Audio events wake the camera, visual evidence lowers the audio
@@ -191,10 +199,10 @@ Reproduce with `python -m evaluation.benchmark`.
 | 🟠 `HIGH` | 3 | Vehicle in reserve, person in CORE zone, or high-threat acoustic event (Gunshot, Chainsaw) | Ranger dispatch queued + WebSocket push |
 | 🟡 `MEDIUM` | 2 | Suspicious human activity in buffer zone or acoustic anomaly | Logged & monitored |
 | 🟢 `MONITORED` | 1 | Wildlife sightings (in `WILDLIFE_MONITORING` mode) | Logged & tracked |
-| ⚪ `LOW` | 0 | Ambient environment / static scene | Edge-filtered (not stored) |
+| ⚪ `LOW` | 0 | Ambient environment / static scene | Filtered before storage |
 
 ### Anti-Poaching Taxonomy vs Wildlife Separation
-- **`ANTI_POACHING` Mode (Default)**: Ignores ordinary wildlife (`elephant`, `zebra`, `giraffe`, `bird`, `dog`, etc.) to conserve edge compute and eliminate false alarms. Focuses exclusively on threat targets: `person`, `car`, `motorcycle`, `truck`, `boat`, `firearm`, `chainsaw`, `snare`, `hunting_equipment`.
+- **`ANTI_POACHING` Mode (Default)**: Ignores ordinary wildlife (`elephant`, `zebra`, `giraffe`, `bird`, `dog`, etc.) to conserve compute and eliminate false alarms. Focuses exclusively on threat targets: `person`, `car`, `motorcycle`, `truck`, `boat`, `firearm`, `chainsaw`, `snare`, `hunting_equipment`.
 - **`WILDLIFE_MONITORING` Mode**: Tracks both wildlife and human activity for conservation census studies.
 
 ### Safe Failure Protocol
@@ -224,7 +232,7 @@ Double-click `start.bat` or run from PowerShell:
 .\start.bat --setup                 # Install/refresh dependencies without starting services
 .\start.bat --check                 # Check configuration, dependencies and ports without installing
 .\start.bat --frontend-port 5175     # Use another frontend port through the guarded local proxy
-.\start.bat --camera                # Also start the local camera streamer
+.\start.bat --camera                # Also start the optional local webcam streamer
 .\start.bat --no-browser            # Start services without opening a browser
 ```
 
@@ -238,24 +246,6 @@ models. See the [official YAMNet tutorial](https://www.tensorflow.org/hub/tutori
 Audio uploads accept WAV, MP3, FLAC and OGG recordings of 0.1–30 seconds, up to 20 MB,
 at 8–192 kHz with one or two channels. Camera Hub displays the acoustic label, score, risk and
 persistence receipt after an upload. Restart services after installing a previously missing model.
-
-### ESP32 alarms for vision and audio
-
-With the website running, connect the ESP32 by USB and run `start_hardware.bat` in a second
-terminal. It uses COM7 by default; use `start_hardware.bat --port COM8` for another port,
-or configure `HARDWARE_SERIAL_PORT` in `.env`. Close Arduino Serial Monitor before connecting.
-
-| Unresolved HIGH/CRITICAL detection | Existing ESP32 command | Alarm |
-| --- | --- | --- |
-| Person, gunshot/gunfire, explosion | `PERSON` | Continuous buzzer, red LED |
-| Car, vehicle, engine, chainsaw, sawing | `CAR` | Interval buzzer, red LED |
-| No remaining matching alerts | `SAFE` | Buzzer off, green LED |
-
-Continuous alarms take priority. Speech, wildlife, ambient sounds and uncertain classifications
-do not activate the alarm. Resolve or clear all matching alerts to stop it. The listener scans
-all unresolved alert pages and reconnects after USB interruptions. Backend failures retain the
-last commanded state. Ctrl+C sends `SAFE` and closes the serial port. Firmware must already
-support `SAFE`, `CAR` and `PERSON` at 115200 baud; no firmware change is required for that version.
 
 ---
 
@@ -294,7 +284,7 @@ cd ..
 ```bash
 python -m scripts.launch
 ```
-To also launch the local hardware camera streamer:
+To also launch the optional local webcam streamer:
 ```bash
 python -m scripts.launch --camera
 ```
@@ -315,7 +305,7 @@ python -m uvicorn ai_service.audio.audio_api:app --host 127.0.0.1 --port 5001
 # Frontend Vite Dev Server (Port 5174)
 cd frontend && npm run dev
 
-# Authenticated Camera Streamer (Port 8080)
+# Optional authenticated webcam streamer (Port 8080)
 python mjpeg_server.py
 ```
 
@@ -365,7 +355,7 @@ npm run lint
 npm run build
 ```
 
-### Run Edge Vision Benchmark (Latency, FPS, Memory)
+### Run Vision Benchmark (Latency, FPS, Memory)
 ```bash
 python scripts/benchmark_vision.py
 ```
@@ -397,3 +387,29 @@ Run single-shot CLI multimodal pipeline:
 python -m ai_service.pipeline
 ```
 *(Demo executions are tagged with `mode: DEMO` and do not pollute production databases or dispatch alerts).*
+
+---
+
+## 8. Optional Hardware Integrations (not part of the software study)
+
+Nothing in this section is needed to run, test or evaluate Wildlife Sentinel, and none of it is
+claimed in the paper. It is kept for demos only. Code: [`optional/hardware/`](optional/hardware/README.md).
+
+### ESP32 alarm bridge
+
+With the website running, connect the ESP32 by USB, install `optional/hardware/requirements.txt`, then run
+`optional\hardware\start_hardware.bat` in a second terminal. It uses COM7 by default; use
+`optional\hardware\start_hardware.bat --port COM8` for another port,
+or configure `HARDWARE_SERIAL_PORT` in `.env`. Close Arduino Serial Monitor before connecting.
+
+| Unresolved HIGH/CRITICAL detection | Existing ESP32 command | Alarm |
+| --- | --- | --- |
+| Person, gunshot/gunfire, explosion | `PERSON` | Continuous buzzer, red LED |
+| Car, vehicle, engine, chainsaw, sawing | `CAR` | Interval buzzer, red LED |
+| No remaining matching alerts | `SAFE` | Buzzer off, green LED |
+
+Continuous alarms take priority. Speech, wildlife, ambient sounds and uncertain classifications
+do not activate the alarm. Resolve or clear all matching alerts to stop it. The listener scans
+all unresolved alert pages and reconnects after USB interruptions. Backend failures retain the
+last commanded state. Ctrl+C sends `SAFE` and closes the serial port. Firmware must already
+support `SAFE`, `CAR` and `PERSON` at 115200 baud; no firmware change is required for that version.

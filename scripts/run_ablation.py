@@ -7,7 +7,7 @@ read 0.0 MB). Keep it as a latency smoke test only. Paper and slide numbers
 come from ``python -m evaluation.benchmark`` on real camera-trap images and
 ESC-50 audio (see evaluation/README.md).
 
-Empirically benchmarks 7 system configurations on real edge hardware:
+Benchmarks 7 system configurations on the local machine (software only):
 - Config A: Fixed Single Detector (YOLO only, no cascade/motion filter)
 - Config B: Fixed Nano Only (yolo11n.pt)
 - Config C: Fixed Escalation Only (yolo11s.pt)

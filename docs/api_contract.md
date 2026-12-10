@@ -7,7 +7,7 @@
 | **Backend API** | `http://127.0.0.1:8000` | HTTP/REST, WebSocket | Core API, YOLOv8 vision, incident persistence, WebSocket push, dispatch |
 | **Audio AI Service** | `http://127.0.0.1:5001` | HTTP/REST | YAMNet acoustic classification, paired multimodal fusion orchestration |
 | **Frontend Dashboard** | `http://127.0.0.1:5173` | HTTP (Vite Dev Server) | Modular React dashboard, real-time map, alert feed, telemetry monitoring |
-| **Camera MJPEG Server** | `http://127.0.0.1:8080` | HTTP/MJPEG (Waitress) | Authenticated local camera hardware streamer with single producer |
+| **Camera MJPEG Server** | `http://127.0.0.1:8080` | HTTP/MJPEG (Waitress) | Optional local webcam streamer (authenticated, single producer); not needed for the software evaluation |
 | **WebSocket Alerts** | `ws://127.0.0.1:8000/ws/alerts` | WebSocket | Authenticated single-use ticket real-time alert distribution with ACK |
 
 ---
