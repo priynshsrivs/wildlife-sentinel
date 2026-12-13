@@ -269,11 +269,13 @@ python -m scripts.launch
 Or run each service on its own:
 
 ```bash
-python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
-python -m uvicorn ai_service.audio.audio_api:app --host 127.0.0.1 --port 5001
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --no-proxy-headers
+python -m uvicorn ai_service.audio.audio_api:app --host 127.0.0.1 --port 5001 --no-proxy-headers
 cd frontend && npm run dev
 python mjpeg_server.py            # optional webcam streamer
 ```
+
+Keep `--no-proxy-headers`: without it uvicorn trusts `X-Forwarded-For` from local callers, who could then pick the address that rate limits count against.
 
 `YAMNET_MODEL_PATH` defaults to `models/yamnet`. Audio uploads accept WAV, MP3, FLAC and OGG, 0.1–30 s, up to 20 MB, 8–192 kHz, mono or stereo.
 
