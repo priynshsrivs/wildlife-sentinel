@@ -14,6 +14,21 @@ from sentinel_config import ROOT, DATA_DIR, API_TOKENS, SERVICE_TOKEN
 from scripts.startup import DEFAULT_FRONTEND_PORT, check_ports, service_ports
 
 
+def uvicorn_command(app, port, *options):
+    """uvicorn argv for a local service.
+
+    ``--no-proxy-headers``: uvicorn otherwise trusts X-Forwarded-For from
+    loopback peers, and every request reaches the backend from 127.0.0.1
+    (directly or through the Vite proxy), so any caller could pick the
+    client address that rate limits are keyed on.
+    """
+    return [
+        sys.executable, "-m", "uvicorn", app,
+        "--host", "127.0.0.1", "--port", str(port),
+        "--no-proxy-headers", *options,
+    ]
+
+
 def wait_health(url, process, timeout=120, json_response=True):
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
@@ -130,39 +145,24 @@ def main(argv=None):
         return process
 
     try:
-        common = [sys.executable, "-m", "uvicorn"]
         backend = start(
             "backend",
-            common
-            + [
-                "backend.main:app",
-                "--host",
-                "127.0.0.1",
-                "--port",
-                "8000",
-                "--workers",
-                "1",
-                "--limit-concurrency",
-                "32",
-                "--ws-max-size",
-                "4096",
+            uvicorn_command(
+                "backend.main:app", 8000,
+                "--workers", "1",
+                "--limit-concurrency", "32",
+                "--ws-max-size", "4096",
                 "--no-access-log",
-            ],
+            ),
         )
         wait_health("http://127.0.0.1:8000/health", backend)
         audio = start(
             "audio",
-            common
-            + [
-                "ai_service.audio.audio_api:app",
-                "--host",
-                "127.0.0.1",
-                "--port",
-                "5001",
-                "--limit-concurrency",
-                "16",
+            uvicorn_command(
+                "ai_service.audio.audio_api:app", 5001,
+                "--limit-concurrency", "16",
                 "--no-access-log",
-            ],
+            ),
         )
         wait_health("http://127.0.0.1:5001/health", audio)
         if args.camera:

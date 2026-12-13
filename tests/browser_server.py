@@ -78,5 +78,6 @@ if __name__ == "__main__":
         port=port,
         log_level="warning",
         access_log=False,
+        proxy_headers=False,
         ws_max_size=4096,
     )

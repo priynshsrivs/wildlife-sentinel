@@ -26,8 +26,8 @@ def main():
                                creationflags=subprocess.CREATE_NO_WINDOW if os.name=='nt' else 0)
             processes.append(p);return p
         try:
-            backend=start('backend',[sys.executable,'-m','uvicorn','backend.main:app','--port','18000','--no-access-log'])
-            audio=start('audio',[sys.executable,'-m','uvicorn','ai_service.audio.audio_api:app','--port','15001','--no-access-log'])
+            backend=start('backend',[sys.executable,'-m','uvicorn','backend.main:app','--port','18000','--no-proxy-headers','--no-access-log'])
+            audio=start('audio',[sys.executable,'-m','uvicorn','ai_service.audio.audio_api:app','--port','15001','--no-proxy-headers','--no-access-log'])
             wait_health(env['BACKEND_URL']+'/health',backend);wait_health(env['AUDIO_API_URL']+'/health',audio)
             headers={'Authorization':'Bearer '+env['ADMIN_API_TOKEN']}
             with httpx.Client(timeout=120,headers=headers,trust_env=False) as client:

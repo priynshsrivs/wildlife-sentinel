@@ -1,4 +1,8 @@
-"""Wildlife Sentinel API. Start from project root: python -m uvicorn backend.main:app."""
+"""Wildlife Sentinel API. Start from project root:
+python -m uvicorn backend.main:app --no-proxy-headers
+(without the flag uvicorn trusts X-Forwarded-For from loopback peers, which
+lets any local caller choose the address rate limits are keyed on).
+"""
 
 import asyncio
 import io
@@ -1097,4 +1101,4 @@ def get_ablation_results():
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run("backend.main:app", host="127.0.0.1", port=8000)
+    uvicorn.run("backend.main:app", host="127.0.0.1", port=8000, proxy_headers=False)

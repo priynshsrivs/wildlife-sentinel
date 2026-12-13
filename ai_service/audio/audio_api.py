@@ -220,4 +220,6 @@ async def run_full_pipeline(
 if __name__ == "__main__":
     import uvicorn
 
-    uvicorn.run("ai_service.audio.audio_api:app", host="127.0.0.1", port=5001)
+    uvicorn.run(
+        "ai_service.audio.audio_api:app", host="127.0.0.1", port=5001, proxy_headers=False
+    )
